@@ -133,7 +133,8 @@ export default function WelcomeBanner() {
   };
 
   return (
-    <section className="relative isolate min-h-[760px] overflow-hidden bg-[#080807] text-[#FAF5ED] sm:min-h-[790px] lg:min-h-[820px]">
+    <section className="relative isolate h-[580px] min-h-[580px] overflow-hidden bg-[#080807] text-[#FAF5ED] sm:h-[600px] sm:min-h-[600px] lg:h-[620px] lg:min-h-[620px]">
+
       {/* BACKGROUND SLIDESHOW */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <img
@@ -160,11 +161,13 @@ export default function WelcomeBanner() {
       <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[450px] w-[450px] rounded-full bg-[#EFE8A8]/10 blur-[140px]" />
 
       {/* MAIN CONTENT */}
-      <div className="relative mx-auto flex min-h-[760px] max-w-[1500px] flex-col justify-center px-5 pb-28 pt-24 sm:min-h-[790px] sm:px-10 lg:min-h-[820px] lg:px-16">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-center px-5 pb-28 pt-16 sm:px-10 sm:pt-16 lg:px-16 lg:pt-16">
+
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+
           {/* LEFT CONTENT */}
           <div className="relative z-10 max-w-3xl">
-            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#C9A45C]/60 bg-[#080807]/90 px-5 py-2.5 shadow-[0_0_20px_rgba(201,164,92,0.15)] backdrop-blur-md">
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#C9A45C]/60 bg-[#080807]/90 px-5 py-2.5 shadow-[0_0_20px_rgba(201,164,92,0.15)] backdrop-blur-md">
               <Sparkles size={16} className="text-[#EFE8A8]" />
               <span className="text-[10px] font-semibold tracking-[0.32em] text-[#EFE8A8] sm:text-xs">
                 KBC SALOON ACADEMY
@@ -175,35 +178,35 @@ export default function WelcomeBanner() {
               key={`content-${activeSlide}`}
               className="welcome-content-enter"
             >
-              <p className="mb-5 text-xs font-semibold tracking-[0.35em] text-[#EFE8A8] sm:text-sm">
+              <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-[#EFE8A8] sm:text-sm">
                 {currentSlide.category}
               </p>
 
-              <h1 className="max-w-3xl font-serif text-5xl font-medium leading-[1.08] tracking-tight text-[#FAF5ED] sm:text-6xl md:text-7xl lg:text-[82px]">
+              <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#FAF5ED] sm:text-5xl md:text-6xl lg:text-[72px]">
                 Welcome to the
                 <span className="mt-2 block bg-gradient-to-r from-[#EFE8A8] via-[#C9A45C] to-[#F8E7B0] bg-clip-text text-transparent">
                   Art of Beauty.
                 </span>
-                <span className="mt-3 block text-3xl leading-tight text-[#FAF5ED]/90 sm:text-4xl md:text-5xl lg:text-6xl">
+                <span className="mt-3 block text-2xl leading-tight text-[#FAF5ED]/90 sm:text-3xl md:text-4xl lg:text-5xl">
                   Where Excellence Begins.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-sm leading-8 text-[#FAF5ED]/75 sm:text-base sm:leading-9">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#FAF5ED]/75 sm:text-base sm:leading-8">
                 {currentSlide.description}
               </p>
 
-              <div className="mt-5 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#EFE8A8]">
+              <div className="mt-4 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-[#EFE8A8]">
                 <span className="h-px w-10 bg-[#C9A45C]" />
                 {currentSlide.title}
               </div>
             </div>
 
             {/* ACTION BUTTONS */}
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 href="/courses"
-                className="group inline-flex items-center gap-3 rounded-full border border-[#EFE8A8] bg-gradient-to-r from-[#EFE8A8] to-[#C9A45C] px-7 py-4 text-sm font-bold tracking-wide text-[#121414] shadow-[0_0_25px_rgba(201,164,92,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_45px_rgba(201,164,92,0.65)]"
+                className="group inline-flex items-center gap-3 rounded-full border border-[#EFE8A8] bg-gradient-to-r from-[#EFE8A8] to-[#C9A45C] px-7 py-3.5 text-sm font-bold tracking-wide text-[#121414] shadow-[0_0_25px_rgba(201,164,92,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_45px_rgba(201,164,92,0.65)]"
               >
                 Explore Courses
                 <ArrowUpRight
@@ -214,7 +217,7 @@ export default function WelcomeBanner() {
 
               <Link
                 href="/login"
-                className="inline-flex items-center gap-3 rounded-full border border-[#C9A45C]/80 bg-[#080807]/90 px-7 py-4 text-sm font-semibold tracking-wide text-[#FAF5ED] shadow-[0_0_18px_rgba(201,164,92,0.12)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[#EFE8A8] hover:bg-[#1A1812] hover:shadow-[0_0_30px_rgba(201,164,92,0.4)]"
+                className="inline-flex items-center gap-3 rounded-full border border-[#C9A45C]/80 bg-[#080807]/90 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FAF5ED] shadow-[0_0_18px_rgba(201,164,92,0.12)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-[#EFE8A8] hover:bg-[#1A1812] hover:shadow-[0_0_30px_rgba(201,164,92,0.4)]"
               >
                 <Play size={15} className="text-[#EFE8A8]" />
                 Student Login
@@ -223,14 +226,14 @@ export default function WelcomeBanner() {
           </div>
 
           {/* RIGHT COURSE SHOWCASE CARD */}
-          <div className="relative mx-auto hidden w-full max-w-[460px] lg:block">
+          <div className="relative mx-auto hidden w-full max-w-[420px] lg:block">
             <div className="absolute -inset-8 rounded-[40px] bg-[#C9A45C]/20 blur-[65px] transition-all duration-500 group-hover:bg-[#EFE8A8]/35" />
 
             <div
               key={`showcase-${activeSlide}`}
               className={`welcome-showcase group relative overflow-hidden rounded-[30px] border border-[#C9A45C]/80 bg-[#080807] p-3 text-[#FAF5ED] shadow-[0_0_25px_rgba(201,164,92,0.25),0_20px_80px_rgba(0,0,0,0.75)] ${goldHover}`}
             >
-              <div className="relative h-[430px] overflow-hidden rounded-[23px] border border-[#C9A45C]/40">
+              <div className="relative h-[370px] overflow-hidden rounded-[23px] border border-[#C9A45C]/40">
                 <img
                   src={currentSlide.image}
                   alt={currentSlide.category}
@@ -255,7 +258,7 @@ export default function WelcomeBanner() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between rounded-b-[20px] bg-[#080807] px-4 py-4 transition-colors duration-500 group-hover:bg-transparent group-active:bg-transparent">
+              <div className="flex items-center justify-between rounded-b-[20px] bg-[#080807] px-4 py-3 transition-colors duration-500 group-hover:bg-transparent group-active:bg-transparent">
                 <div>
                   <p className="text-[10px] tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D] group-active:text-[#76551D]">
                     DISCOVER YOUR POTENTIAL
@@ -278,7 +281,7 @@ export default function WelcomeBanner() {
         </div>
 
         {/* SLIDE INDICATORS */}
-        <div className="absolute bottom-[118px] left-5 flex items-center gap-3 sm:left-10 lg:left-16">
+      <div className="absolute bottom-[135px] left-5 z-30 flex items-center gap-3 sm:left-10 lg:left-16">
           {slides.map((slide, index) => (
             <button
               key={slide.category}
@@ -299,7 +302,8 @@ export default function WelcomeBanner() {
         </div>
 
         {/* BOTTOM INFORMATION CARDS */}
-        <div className="absolute bottom-0 left-0 right-0 grid grid-cols-1 gap-3 border-t border-[#C9A45C]/50 bg-[#080807]/95 px-4 py-3 backdrop-blur-xl sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <div className="absolute bottom-0 left-0 right-0 grid grid-cols-1 gap-2 border-t border-[#C9A45C]/50 bg-[#080807]/95 px-4 py-2 backdrop-blur-xl sm:grid-cols-3 sm:gap-3 sm:px-6">
+
           {/* TODAY CARD */}
           <div className={infoCard}>
             <div className={infoIcon}>

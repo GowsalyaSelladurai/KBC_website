@@ -32,9 +32,12 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
     let animationFrame = 0;
     let particles: Particle[] = [];
     let ambient: Particle[] = [];
+
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let startTime = performance.now();
+
+    const startTime = performance.now();
+
     let imageReady = false;
     let disposed = false;
 
@@ -58,6 +61,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
 
       canvas.width = width * ratio;
       canvas.height = height * ratio;
+
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
@@ -113,14 +117,11 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
 
           if (alpha < 90) continue;
 
-          const targetX = offsetX + x;
-          const targetY = offsetY + y;
-
           particles.push({
             x: Math.random() * width,
             y: height + Math.random() * height,
-            targetX,
-            targetY,
+            targetX: offsetX + x,
+            targetY: offsetY + y,
             speed: 0.035 + Math.random() * 0.055,
             size: 0.7 + Math.random() * 1.6,
             alpha: 0.55 + Math.random() * 0.45,
@@ -152,20 +153,19 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
       glow: boolean
     ) => {
       const flicker =
-        0.65 + Math.sin(performance.now() * 0.008 + particle.phase) * 0.3;
+        0.65 +
+        Math.sin(
+          performance.now() * 0.008 + particle.phase
+        ) * 0.3;
 
       context.globalAlpha = particle.alpha * flicker;
 
-      if (glow) {
-        context.shadowBlur = 15;
-        context.shadowColor = particle.color;
-      } else {
-        context.shadowBlur = 8;
-        context.shadowColor = particle.color;
-      }
+      context.shadowBlur = glow ? 15 : 8;
+      context.shadowColor = particle.color;
 
       context.fillStyle = particle.color;
       context.beginPath();
+
       context.arc(
         particle.x,
         particle.y,
@@ -173,6 +173,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
         0,
         Math.PI * 2
       );
+
       context.fill();
 
       context.shadowBlur = 0;
@@ -187,10 +188,11 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / 2600, 1);
 
-      // Ambient floating fire sparks.
       ambient.forEach((particle) => {
         particle.y -= particle.speed * 0.45;
-        particle.x += Math.sin(now * 0.001 + particle.phase) * 0.25;
+
+        particle.x +=
+          Math.sin(now * 0.001 + particle.phase) * 0.25;
 
         if (particle.y < -10) {
           particle.y = height + 10;
@@ -200,7 +202,6 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
         drawParticle(particle, false);
       });
 
-      // Particles assemble the actual logo shape.
       if (imageReady) {
         particles.forEach((particle) => {
           const dx = particle.targetX - particle.x;
@@ -213,6 +214,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
             context.globalAlpha = 0.22;
             context.strokeStyle = particle.color;
             context.lineWidth = 0.7;
+
             context.beginPath();
             context.moveTo(
               particle.x,
@@ -223,6 +225,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
               particle.y + 13
             );
             context.stroke();
+
             context.globalAlpha = 1;
           }
 
@@ -230,7 +233,6 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
         });
       }
 
-      // Central golden light burst.
       if (elapsed > 1600 && elapsed < 3300) {
         const burstProgress = (elapsed - 1600) / 1700;
         const radius = 25 + burstProgress * 240;
@@ -244,9 +246,20 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
           radius
         );
 
-        gradient.addColorStop(0, "rgba(255, 202, 105, 0.12)");
-        gradient.addColorStop(0.4, "rgba(255, 139, 48, 0.045)");
-        gradient.addColorStop(1, "rgba(255, 139, 48, 0)");
+        gradient.addColorStop(
+          0,
+          "rgba(255, 202, 105, 0.12)"
+        );
+
+        gradient.addColorStop(
+          0.4,
+          "rgba(255, 139, 48, 0.045)"
+        );
+
+        gradient.addColorStop(
+          1,
+          "rgba(255, 139, 48, 0)"
+        );
 
         context.fillStyle = gradient;
         context.fillRect(0, 0, width, height);
@@ -268,10 +281,21 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
     };
 
     logo.onload = () => {
-      createLogoParticles();
+      if (!disposed) {
+        createLogoParticles();
+      }
+    };
+
+    logo.onerror = () => {
+      console.error("KBC intro logo could not be loaded.");
     };
 
     window.addEventListener("resize", handleResize);
+
+    // Handle an image already available in browser cache.
+    if (logo.complete && logo.naturalWidth) {
+      createLogoParticles();
+    }
 
     animationFrame = requestAnimationFrame(animate);
 
@@ -285,22 +309,24 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
 
     return () => {
       disposed = true;
+
       cancelAnimationFrame(animationFrame);
+
       window.clearTimeout(assembleTimer);
       window.clearTimeout(completeTimer);
+
       window.removeEventListener("resize", handleResize);
     };
   }, [onComplete]);
 
   return (
     <div
-      className={`kbc-cinematic-intro ${assembled ? "is-assembled" : ""}`}
+      className={`kbc-cinematic-intro ${
+        assembled ? "is-assembled" : ""
+      }`}
       style={{
         position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
+        inset: 0,
         width: "100vw",
         height: "100vh",
         minHeight: "100dvh",
@@ -327,13 +353,16 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
           src="/kavyas-logo.png"
           alt="Kavyas Beauty Centre"
           className="kbc-assembled-logo"
+          fetchPriority="high"
         />
 
         <div className="kbc-logo-ring kbc-logo-ring-one" />
         <div className="kbc-logo-ring kbc-logo-ring-two" />
 
         <div className="kbc-intro-brand">
-          <span className="kbc-brand-small">WELCOME TO</span>
+          <span className="kbc-brand-small">
+            WELCOME TO
+          </span>
 
           <h1>KBC SALON ACADEMY</h1>
 
@@ -349,7 +378,10 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
 
       <div className="kbc-intro-bottom">
         <span>EST. KAVYAS BEAUTY CENTRE</span>
-        <span className="kbc-intro-loading">ILLUMINATING YOUR EXPERIENCE</span>
+
+        <span className="kbc-intro-loading">
+          ILLUMINATING YOUR EXPERIENCE
+        </span>
       </div>
 
       <button

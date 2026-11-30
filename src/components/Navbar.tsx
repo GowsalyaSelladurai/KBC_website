@@ -34,121 +34,35 @@ export const navigation = [
   {
     title: "MAIN MENU",
     items: [
-      {
-        label: "Dashboard",
-        href: "/admin",
-        icon: LayoutDashboard,
-      },
-      {
-        label: "Appointments",
-        href: "/admin/appointments",
-        icon: CalendarDays,
-      },
-      {
-        label: "Salon Services",
-        href: "/admin/salon-services",
-        icon: Scissors,
-      },
-      {
-        label: "Students",
-        href: "/students",
-        icon: Users,
-      },
-      {
-        label: "Courses & Programs",
-        href: "/courses",
-        icon: GraduationCap,
-      },
-      {
-        label: "Video Library",
-        href: "/videos",
-        icon: Video,
-      },
-      {
-        label: "Live Classes",
-        href: "/live-classes",
-        icon: Radio,
-      },
-      {
-        label: "Enrollments",
-        href: "/enrollments",
-        icon: ClipboardList,
-      },
+      { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+      { label: "Appointments", href: "/admin/appointments", icon: CalendarDays },
+      { label: "Salon Services", href: "/admin/salon-services", icon: Scissors },
+      { label: "Students", href: "/students", icon: Users },
+      { label: "Courses & Programs", href: "/courses", icon: GraduationCap },
+      { label: "Video Library", href: "/videos", icon: Video },
+      { label: "Live Classes", href: "/live-classes", icon: Radio },
+      { label: "Enrollments", href: "/enrollments", icon: ClipboardList },
     ],
   },
-
-  // ==========================================
-  // BUSINESS MANAGEMENT
-  // ==========================================
-
   {
     title: "BUSINESS MANAGEMENT",
     items: [
-      {
-        label: "Revenue & Income",
-        href: "/admin/revenue",
-        icon: Wallet,
-      },
-      {
-        label: "Expenses & Payments",
-        href: "/admin/expenses-payments",
-        icon: Receipt,
-      },
-      {
-        label: "Staff & Instructors",
-        href: "/admin/staff",
-        icon: UserRoundCog,
-      },
-      {
-        label: "Inventory & Products",
-        href: "/admin/inventory",
-        icon: Package,
-      },
-      {
-        label: "Customers",
-        href: "/admin/customers",
-        icon: Users,
-      },
-      {
-        label: "Reports & Analytics",
-        href: "/admin/reports",
-        icon: ChartNoAxesCombined,
-      },
+      { label: "Revenue & Income", href: "/admin/revenue", icon: Wallet },
+      { label: "Expenses & Payments", href: "/admin/expenses-payments", icon: Receipt },
+      { label: "Staff & Instructors", href: "/admin/staff", icon: UserRoundCog },
+      { label: "Inventory & Products", href: "/admin/inventory", icon: Package },
+      { label: "Customers", href: "/admin/customers", icon: Users },
+      { label: "Reports & Analytics", href: "/admin/reports", icon: ChartNoAxesCombined },
     ],
   },
-
-  // ==========================================
-  // SYSTEM MANAGEMENT
-  // ==========================================
-
   {
     title: "SYSTEM MANAGEMENT",
     items: [
-      {
-        label: "Notifications",
-        href: "/admin/notifications",
-        icon: Bell,
-      },
-      {
-        label: "Security & Devices",
-        href: "/admin/security",
-        icon: ShieldCheck,
-      },
-      {
-        label: "Certificates & Documents",
-        href: "/admin/documents",
-        icon: Award,
-      },
-      {
-        label: "Enquiries & Leads",
-        href: "/admin/enquiries",
-        icon: MessageSquareText,
-      },
-      {
-        label: "Settings",
-        href: "/admin/settings",
-        icon: Settings,
-      },
+      { label: "Notifications", href: "/admin/notifications", icon: Bell },
+      { label: "Security & Devices", href: "/admin/security", icon: ShieldCheck },
+      { label: "Certificates & Documents", href: "/admin/documents", icon: Award },
+      { label: "Enquiries & Leads", href: "/admin/enquiries", icon: MessageSquareText },
+      { label: "Settings", href: "/admin/settings", icon: Settings },
     ],
   },
 ];
@@ -160,7 +74,6 @@ export const navigation = [
 const pub = [
   ["/", "Home"],
   ["/courses", "Courses"],
-  ["/live", "Live Classes"],
   ["/login", "Student Login"],
 ];
 
@@ -170,7 +83,6 @@ const pub = [
 
 const stu = [
   ["/student", "My Learning"],
-  ["/live", "Live Classes"],
 ];
 
 // ==========================================
@@ -185,46 +97,79 @@ export default function Navbar() {
     p.startsWith("/student") || p.startsWith("/watch");
 
   return (
-    <nav className="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
-      <div className="wrap flex h-16 items-center justify-between">
+    <nav className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-md">
+      <div className="wrap flex h-20 items-center justify-between gap-3">
 
-        {/* BRAND LOGO */}
+        {/* =====================================
+            BRAND LOGO
+        ===================================== */}
 
         <Link
           href="/"
-          className="flex items-center gap-2 font-serif font-bold text-gold"
+          className="group flex min-w-0 shrink-0 items-center gap-3 font-serif font-bold text-gold"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-gold">
-            👑
+          {/* TRANSPARENT LOGO WITH GOLDEN GLOW */}
+
+          <span
+            className="
+              relative grid h-16 w-16 shrink-0
+              place-items-center
+              overflow-visible
+              rounded-full
+              bg-transparent
+              transition-all duration-300
+              group-hover:scale-110
+              sm:h-20 sm:w-20
+            "
+          >
+            <img
+              src="/kavyas-logo.png"
+              alt="KBC Saloon Academy Logo"
+              className="
+                h-full w-full
+                object-contain
+                drop-shadow-[0_0_8px_rgba(239,232,168,0.75)]
+                transition-all duration-300
+                group-hover:drop-shadow-[0_0_16px_rgba(239,232,168,1)]
+              "
+            />
           </span>
 
-          KBC Saloon Academy
+          {/* BRAND NAME */}
+
+          <span className="truncate text-base font-bold tracking-wide sm:text-lg">
+            KBC Saloon Academy
+          </span>
         </Link>
 
-        {/* MOBILE MENU BUTTON */}
+        {/* =====================================
+            MOBILE MENU BUTTON
+        ===================================== */}
 
         <button
           aria-label="Menu"
           aria-expanded={o}
-          className="rounded-lg border border-line px-3 py-1.5 md:hidden"
+          className="rounded-lg border border-line px-3 py-1.5 transition-colors hover:border-gold hover:text-gold md:hidden"
           onClick={() => setO(!o)}
         >
           ☰
         </button>
 
-        {/* NAVIGATION LINKS */}
+        {/* =====================================
+            NAVIGATION LINKS
+        ===================================== */}
 
         <div
           className={`${
             o ? "flex" : "hidden"
-          } absolute left-0 right-0 top-16 flex-col gap-1 border-b border-line bg-ink p-4 md:static md:flex md:flex-row md:items-center md:border-0 md:p-0`}
+          } absolute left-0 right-0 top-20 flex-col gap-1 border-b border-line bg-ink p-4 md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
         >
           {(inStu ? stu : pub).map(([h, l]) => (
             <Link
               key={h}
               href={h}
               onClick={() => setO(false)}
-              className={`rounded-lg px-3 py-2 text-sm ${
+              className={`rounded-lg px-3 py-2 text-sm transition-colors ${
                 p === h
                   ? "text-gold"
                   : "text-mute hover:text-gold"
@@ -234,14 +179,24 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {/* STUDENT LOGOUT / ENROLLMENT */}
+          {/* =====================================
+              STUDENT LOGOUT / ENROLLMENT
+          ===================================== */}
 
           {inStu ? (
-            <Link href="/" className="btn-o btn-sm">
+            <Link
+              href="/"
+              className="btn-o btn-sm"
+              onClick={() => setO(false)}
+            >
               Log out
             </Link>
           ) : (
-            <Link href="/courses" className="btn btn-sm">
+            <Link
+              href="/courses"
+              className="btn btn-sm"
+              onClick={() => setO(false)}
+            >
               Enroll Now
             </Link>
           )}
