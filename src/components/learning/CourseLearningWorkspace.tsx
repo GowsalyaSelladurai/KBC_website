@@ -6,10 +6,66 @@ import type {
   CourseProgressionResult,
   LessonProgressionItem,
 } from "@/lib/learning/progression";
-import { getDevStudentKey } from "@/lib/learning/devStudentSession";
+import type { WatchVerificationState } from "@/lib/learning/watchVerification";
 import { formatVideoDuration } from "@/lib/videoDuration";
 import CurriculumSidebar from "./CurriculumSidebar";
-import StudentVideoPlayer, { type PlaybackPayload } from "./StudentVideoPlayer";
+import StudentVideoPlayer, {
+  type PlaybackPayload,
+  type PlayerPlaybackState,
+} from "./StudentVideoPlayer";
+
+function getWatchStorageKey(courseId: string, lessonId: string): string {
+  return `kbc_watch:${courseId}:${lessonId}`;
+}
+
+function readStoredWatchState(
+  courseId: string,
+  lessonId: string,
+): WatchVerificationState | null {
+  try {
+    const raw = window.sessionStorage.getItem(
+      getWatchStorageKey(courseId, lessonId),
+    );
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<WatchVerificationState>;
+    if (
+      typeof parsed?.token === "string" &&
+      parsed.token.length > 0 &&
+      typeof parsed.watchedSeconds === "number" &&
+      typeof parsed.requiredSeconds === "number" &&
+      typeof parsed.canComplete === "boolean" &&
+      typeof parsed.heartbeatIntervalSeconds === "number"
+    ) {
+      return parsed as WatchVerificationState;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredWatchState(
+  courseId: string,
+  lessonId: string,
+  state: WatchVerificationState,
+): void {
+  try {
+    window.sessionStorage.setItem(
+      getWatchStorageKey(courseId, lessonId),
+      JSON.stringify(state),
+    );
+  } catch {
+    // Ignore storage quota / privacy mode errors.
+  }
+}
+
+function clearStoredWatchState(courseId: string, lessonId: string): void {
+  try {
+    window.sessionStorage.removeItem(getWatchStorageKey(courseId, lessonId));
+  } catch {
+    // Ignore storage errors.
+  }
+}
 
 export type LearningCourseMeta = {
   id: string;
@@ -24,7 +80,6 @@ export default function CourseLearningWorkspace({
 }: {
   course: LearningCourseMeta;
 }) {
-  const [studentKey, setStudentKey] = useState<string | null>(null);
   const [progression, setProgression] =
     useState<CourseProgressionResult | null>(null);
   const [loadingProgression, setLoadingProgression] = useState(true);
@@ -35,14 +90,25 @@ export default function CourseLearningWorkspace({
   const [loadingPlayback, setLoadingPlayback] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
 
+  const [watchState, setWatchState] = useState<WatchVerificationState | null>(
+    null,
+  );
+  const [watchError, setWatchError] = useState<string | null>(null);
+  const [playerState, setPlayerState] = useState<PlayerPlaybackState>({
+    isPlaying: false,
+    isSeeking: false,
+  });
+
   const [completing, setCompleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const playbackRequestIdRef = useRef(0);
+  const watchTokenRef = useRef<string | null>(null);
+  const heartbeatInFlightRef = useRef(false);
 
   useEffect(() => {
-    setStudentKey(getDevStudentKey());
-  }, []);
+    watchTokenRef.current = watchState?.token ?? null;
+  }, [watchState?.token]);
 
   const allLessons = useMemo(
     () => (progression ? progression.modules.flatMap((m) => m.lessons) : []),
@@ -82,13 +148,13 @@ export default function CourseLearningWorkspace({
   );
 
   const fetchProgression = useCallback(
-    async (activeStudentKey: string, preserveSelection = true) => {
+    async (preserveSelection = true) => {
       setLoadingProgression(true);
       setProgressionError(null);
 
       try {
         const res = await fetch(
-          `/api/learning/courses/${encodeURIComponent(course.id)}/progress?studentKey=${encodeURIComponent(activeStudentKey)}`,
+          `/api/learning/courses/${encodeURIComponent(course.id)}/progress`,
           { cache: "no-store" },
         );
         const data = await res.json().catch(() => ({}));
@@ -130,22 +196,19 @@ export default function CourseLearningWorkspace({
   );
 
   useEffect(() => {
-    if (!studentKey) return;
-    fetchProgression(studentKey, false);
-  }, [studentKey, fetchProgression]);
+    fetchProgression(false);
+  }, [fetchProgression]);
 
   const fetchPlayback = useCallback(
-    async (
-      activeStudentKey: string,
-      lessonId: string,
-      isEligible: boolean,
-      isUnlocked: boolean,
-    ) => {
+    async (lessonId: string, isEligible: boolean, isUnlocked: boolean) => {
       const requestId = ++playbackRequestIdRef.current;
 
-      // Clear previous playback immediately so switching lessons stops the video.
+      // Clear previous playback and watch state immediately when switching lessons.
       setPlayback(null);
       setPlaybackError(null);
+      setWatchState(null);
+      setWatchError(null);
+      setPlayerState({ isPlaying: false, isSeeking: false });
 
       if (!isEligible || !isUnlocked) {
         setLoadingPlayback(false);
@@ -155,7 +218,7 @@ export default function CourseLearningWorkspace({
       setLoadingPlayback(true);
       try {
         const res = await fetch(
-          `/api/learning/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lessonId)}/playback?studentKey=${encodeURIComponent(activeStudentKey)}`,
+          `/api/learning/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lessonId)}/playback`,
           { cache: "no-store" },
         );
         if (requestId !== playbackRequestIdRef.current) return;
@@ -170,6 +233,23 @@ export default function CourseLearningWorkspace({
           return;
         }
         setPlayback(data.playback as PlaybackPayload);
+
+        const serverWatch = data.watchVerification as
+          | WatchVerificationState
+          | undefined;
+        if (serverWatch?.token) {
+          const stored = readStoredWatchState(course.id, lessonId);
+          if (
+            stored &&
+            stored.requiredSeconds === serverWatch.requiredSeconds &&
+            stored.watchedSeconds > serverWatch.watchedSeconds
+          ) {
+            setWatchState(stored);
+          } else {
+            writeStoredWatchState(course.id, lessonId, serverWatch);
+            setWatchState(serverWatch);
+          }
+        }
       } catch {
         if (requestId !== playbackRequestIdRef.current) return;
         setPlaybackError("Network error while loading lesson playback.");
@@ -187,22 +267,110 @@ export default function CourseLearningWorkspace({
   );
 
   useEffect(() => {
-    if (!studentKey || !selectedLessonId) {
+    if (!selectedLessonId) {
       playbackRequestIdRef.current++;
       setPlayback(null);
       setPlaybackError(null);
+      setWatchState(null);
+      setWatchError(null);
+      setPlayerState({ isPlaying: false, isSeeking: false });
       setLoadingPlayback(false);
       return;
     }
     fetchPlayback(
-      studentKey,
       selectedLessonId,
       Boolean(selectedLesson?.isEligible),
       Boolean(selectedLesson?.isUnlocked),
     );
     // Intentionally keyed on ID and playability so marking complete doesn't reload the iframe.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [studentKey, selectedLessonId, selectedCanPlay, fetchPlayback]);
+  }, [selectedLessonId, selectedCanPlay, fetchPlayback]);
+
+  useEffect(() => {
+    if (
+      !selectedLesson ||
+      selectedLesson.isCompleted ||
+      !selectedCanPlay ||
+      !watchState?.token ||
+      !playerState.isPlaying ||
+      playerState.isSeeking
+    ) {
+      return;
+    }
+
+    const lessonId = selectedLesson.id;
+    const intervalMs = Math.max(
+      5000,
+      (watchState.heartbeatIntervalSeconds || 10) * 1000,
+    );
+
+    const sendHeartbeat = async () => {
+      const currentToken = watchTokenRef.current;
+      if (!currentToken || heartbeatInFlightRef.current) return;
+
+      heartbeatInFlightRef.current = true;
+      try {
+        const res = await fetch(
+          `/api/learning/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lessonId)}/watch-heartbeat`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              watchToken: currentToken,
+              isPlaying: true,
+              isSeeking: false,
+            }),
+          },
+        );
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) {
+            clearStoredWatchState(course.id, lessonId);
+            setWatchError(
+              data?.error ||
+                "Watch session expired. Reloading lesson verification...",
+            );
+            fetchPlayback(lessonId, true, true);
+          } else {
+            setWatchError(data?.error || "Unable to verify watch progress.");
+          }
+          return;
+        }
+
+        if (data?.token) {
+          const nextWatch: WatchVerificationState = {
+            token: data.token,
+            watchedSeconds: data.watchedSeconds,
+            requiredSeconds: data.requiredSeconds,
+            canComplete: Boolean(data.canComplete),
+            heartbeatIntervalSeconds: data.heartbeatIntervalSeconds || 10,
+          };
+          setWatchError(null);
+          writeStoredWatchState(course.id, lessonId, nextWatch);
+          setWatchState(nextWatch);
+        }
+      } catch {
+        setWatchError("Network error while verifying watch progress.");
+      } finally {
+        heartbeatInFlightRef.current = false;
+      }
+    };
+
+    const timer = window.setInterval(sendHeartbeat, intervalMs);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [
+    course.id,
+    selectedLesson,
+    selectedCanPlay,
+    watchState?.token,
+    watchState?.heartbeatIntervalSeconds,
+    playerState.isPlaying,
+    playerState.isSeeking,
+    fetchPlayback,
+  ]);
 
   const handleSelectLesson = (lesson: LessonProgressionItem) => {
     if (!lesson.isEligible || !lesson.isUnlocked) return;
@@ -212,9 +380,15 @@ export default function CourseLearningWorkspace({
   };
 
   const handleMarkComplete = async () => {
-    if (!studentKey || !selectedLesson || completing) return;
+    if (!selectedLesson || completing) return;
     if (!selectedLesson.isEligible || !selectedLesson.isUnlocked) return;
     if (selectedLesson.isCompleted) return;
+    if (!watchState?.token || !watchState.canComplete) {
+      setActionError(
+        "Please watch the required lesson duration before marking it complete.",
+      );
+      return;
+    }
 
     setCompleting(true);
     setActionError(null);
@@ -226,7 +400,7 @@ export default function CourseLearningWorkspace({
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ studentKey }),
+          body: JSON.stringify({ watchToken: watchState.token }),
         },
       );
       const data = await res.json().catch(() => ({}));
@@ -235,7 +409,8 @@ export default function CourseLearningWorkspace({
         return;
       }
 
-      const refreshed = await fetchProgression(studentKey, true);
+      clearStoredWatchState(course.id, selectedLesson.id);
+      const refreshed = await fetchProgression(true);
       if (refreshed?.summary.completionPercentage === 100) {
         setActionNotice(
           "Congratulations! You have completed all available lessons in this course.",
@@ -302,15 +477,13 @@ export default function CourseLearningWorkspace({
       ) : progressionError ? (
         <div className="kbc-gold-card space-y-3 rounded-2xl py-12 text-center">
           <p className="text-sm text-rose-300">{progressionError}</p>
-          {studentKey && (
-            <button
-              type="button"
-              onClick={() => fetchProgression(studentKey, false)}
-              className="kbc-outline-btn !rounded-full"
-            >
-              Retry
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => fetchProgression(false)}
+            className="kbc-outline-btn !rounded-full"
+          >
+            Retry
+          </button>
         </div>
       ) : (
         <div className="grid items-start gap-7 lg:grid-cols-[1fr_380px]">
@@ -328,10 +501,10 @@ export default function CourseLearningWorkspace({
               playback={playback}
               loading={loadingPlayback}
               error={playbackError}
+              onPlaybackStateChange={setPlayerState}
               onRetry={() => {
-                if (studentKey && selectedLesson) {
+                if (selectedLesson) {
                   fetchPlayback(
-                    studentKey,
                     selectedLesson.id,
                     selectedLesson.isEligible,
                     selectedLesson.isUnlocked,
@@ -372,6 +545,32 @@ export default function CourseLearningWorkspace({
                   </p>
                 )}
 
+                {watchError && (
+                  <p className="rounded-xl border border-rose-500/30 bg-rose-950/40 px-4 py-2.5 text-xs text-rose-300">
+                    {watchError}
+                  </p>
+                )}
+                {!selectedLesson.isCompleted && selectedCanPlay && watchState && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D6AD65]/20 bg-[#15120F] px-4 py-2.5 text-xs text-[#BDB4A7]">
+                    <span>
+                      {watchState.canComplete
+                        ? "Watch requirement met — you can now mark this lesson as completed."
+                        : `Watch progress: ${watchState.watchedSeconds}s / ${watchState.requiredSeconds}s required`}
+                    </span>
+                    <span className="font-medium text-[#D6AD65]">
+                      {Math.min(
+                        100,
+                        Math.round(
+                          (watchState.watchedSeconds /
+                            Math.max(1, watchState.requiredSeconds)) *
+                            100,
+                        ),
+                      )}
+                      %
+                    </span>
+                  </div>
+                )}
+
                 {actionError && (
                   <p className="rounded-xl border border-rose-500/30 bg-rose-950/40 px-4 py-2.5 text-xs text-rose-300">
                     {actionError}
@@ -407,10 +606,11 @@ export default function CourseLearningWorkspace({
                       disabled={
                         completing ||
                         !selectedLesson.isEligible ||
-                        !selectedLesson.isUnlocked
+                        !selectedLesson.isUnlocked ||
+                        !watchState?.canComplete
                       }
                       onClick={handleMarkComplete}
-                      className="kbc-gold-btn !rounded-full !px-6 !py-2.5"
+                      className="kbc-gold-btn !rounded-full !px-6 !py-2.5 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <span>{completing ? "Saving..." : "Mark as Completed"}</span>
                       {!completing && <span>✓</span>}

@@ -37,63 +37,60 @@ type Course = {
 };
 
 function getCategory(course: Course): { name: string; style: string } {
-  const text = `${course.title} ${course.courseCode} ${course.description || ""}`.toLowerCase();
+  const text =
+    `${course.title} ${course.courseCode} ${course.description || ""}`.toLowerCase();
+
+  const neutralPill = "border-[#C9A45C]/40 bg-[#FAF5ED] text-[#765A2A]";
+
   if (text.includes("hair")) {
-    return {
-      name: "Hair Styling",
-      style: "border-purple-400/30 bg-purple-950/60 text-purple-200",
-    };
+    return { name: "Hair Styling", style: neutralPill };
   }
+
   if (text.includes("nail")) {
-    return {
-      name: "Nail Art",
-      style: "border-[#D6AD65]/35 bg-[#211A12]/80 text-[#F1D69A]",
-    };
+    return { name: "Nail Art", style: neutralPill };
   }
+
   if (text.includes("skin") || text.includes("facial")) {
-    return {
-      name: "Skincare",
-      style: "border-emerald-400/30 bg-emerald-950/60 text-emerald-200",
-    };
+    return { name: "Skincare", style: neutralPill };
   }
+
   if (text.includes("bridal") || text.includes("wedding")) {
-    return {
-      name: "Bridal Makeup",
-      style: "border-rose-400/30 bg-rose-950/60 text-rose-200",
-    };
+    return { name: "Bridal Makeup", style: neutralPill };
   }
-  if (text.includes("saree") || text.includes("drape") || text.includes("styling")) {
-    return {
-      name: "Styling & Draping",
-      style: "border-sky-400/30 bg-sky-950/60 text-sky-200",
-    };
+
+  if (
+    text.includes("saree") ||
+    text.includes("drape") ||
+    text.includes("styling")
+  ) {
+    return { name: "Styling & Draping", style: neutralPill };
   }
-  return {
-    name: "Makeup",
-    style: "border-[#D6AD65]/40 bg-[#211A12]/80 text-[#F1D69A]",
-  };
+
+  return { name: "Makeup", style: neutralPill };
 }
 
 function StatusBadge({ status }: { status: CourseStatus }) {
   if (status === "PUBLISHED") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-950/75 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#43835B] shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#43835B]" />
         Published
       </span>
     );
   }
+
   if (status === "DRAFT") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6AD65]/40 bg-[#211A12]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#F1D69A] backdrop-blur-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D6AD65]" />
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#765A2A] shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#C9A45C]" />
         Draft
       </span>
     );
   }
+
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-500/30 bg-zinc-900/80 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300 backdrop-blur-sm">
-      <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" />
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-stone-600 shadow-sm">
+      <span className="h-1.5 w-1.5 rounded-full bg-stone-500" />
       Archived
     </span>
   );
@@ -101,7 +98,9 @@ function StatusBadge({ status }: { status: CourseStatus }) {
 
 function formatPrice(value: number | string) {
   const num = Number(value);
+
   if (Number.isNaN(num)) return "₹0";
+
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -111,6 +110,7 @@ function formatPrice(value: number | string) {
 
 export default function CourseManager() {
   const router = useRouter();
+
   const [courses, setCourses] = useState<Course[]>([]);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
@@ -120,19 +120,22 @@ export default function CourseManager() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [deleteTarget, setDeleteTarget] = useState<{
     id: string;
     title: string;
   } | null>(null);
+
   const [deleteMessage, setDeleteMessage] = useState("");
 
-  async function fetchCourses() {
+  async function fetchCourses(signal?: AbortSignal) {
     setLoading(true);
     setError("");
 
     try {
       const response = await fetch(`/api/admin/courses?_t=${Date.now()}`, {
         cache: "no-store",
+        signal,
       });
 
       if (!response.ok) {
@@ -140,30 +143,52 @@ export default function CourseManager() {
       }
 
       const data: Course[] = await response.json();
+
+      if (signal?.aborted) return;
+
       setCourses(data);
     } catch (err) {
+      if (
+        signal?.aborted ||
+        (err instanceof Error && err.name === "AbortError")
+      ) {
+        return;
+      }
+
       console.error("Error loading courses:", err);
       setError("Unable to load courses right now. Please try again.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) {
+        setLoading(false);
+      }
     }
   }
 
   useEffect(() => {
-    fetchCourses();
+    const controller = new AbortController();
+
+    fetchCourses(controller.signal);
+
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
     if (!openMenuId) return;
+
     const close = () => setOpenMenuId(null);
+
     window.addEventListener("click", close);
+
     return () => window.removeEventListener("click", close);
   }, [openMenuId]);
 
   const stats = useMemo(() => {
     const activeCourses = courses.filter((c) => c.status !== "ARCHIVED");
+
     const published = courses.filter((c) => c.status === "PUBLISHED").length;
+
     const draft = courses.filter((c) => c.status === "DRAFT").length;
+
     const totalLessons = activeCourses.reduce(
       (sum, c) =>
         sum +
@@ -184,6 +209,7 @@ export default function CourseManager() {
     let result = [...courses];
 
     const term = query.trim().toLowerCase();
+
     if (term) {
       result = result.filter(
         (c) =>
@@ -201,7 +227,9 @@ export default function CourseManager() {
 
     if (categoryFilter !== "ALL") {
       result = result.filter((c) =>
-        getCategory(c).name.toLowerCase().includes(categoryFilter.toLowerCase()),
+        getCategory(c)
+          .name.toLowerCase()
+          .includes(categoryFilter.toLowerCase()),
       );
     }
 
@@ -224,237 +252,402 @@ export default function CourseManager() {
     return result;
   }, [courses, query, statusFilter, categoryFilter, sortBy]);
 
+  const courseGridClass =
+    "grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3";
+
   return (
-    <div className="animate-kbc-in mx-auto max-w-[1440px] space-y-6">
-      {/* Page Heading */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-wide text-white sm:text-4xl">
-            Our Courses
-          </h1>
-          <p className="mt-1 text-xs text-[#BDB4A7] sm:text-sm">
-            Empower your skills with expert-led beauty education
-          </p>
-        </div>
+    <div className="animate-kbc-in relative mx-auto w-full min-w-0 max-w-[1600px] overflow-hidden space-y-7 rounded-t-[48px] bg-[#FAF5ED] px-4 py-5 text-[#121414] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+      {/* HERO HEADER */}
+      <div className="relative space-y-6">
+        <div className="relative isolate min-h-[230px] overflow-hidden rounded-[24px] border border-[#E8D8C5] bg-[#FAF5ED] shadow-[0_4px_20px_rgba(201,164,92,0.06)] sm:min-h-[260px] lg:min-h-[290px]">
+          {/* RIGHT SIDE HERO IMAGE */}
+          <div className="absolute inset-y-0 right-0 w-[58%] overflow-hidden sm:w-[55%] lg:w-[57%]">
+            <img
+              src="/images/courses-header.png"
+              alt=""
+              className="h-full w-full object-cover object-[center_30%]"
+            />
 
-        <Link href="/admin/courses/new" className="kbc-gold-btn">
-          <span className="text-sm leading-none">+</span>
-          <span>Add Course</span>
-        </Link>
-      </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF5ED]/10 via-transparent to-transparent" />
+          </div>
 
-      {/* Statistics Row */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="kbc-gold-card flex items-center gap-4 rounded-2xl p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6AD65]/35 bg-[#211A12] text-[#F1D69A]">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-            </svg>
-          </div>
-          <div>
-            <p className="text-xs text-[#BDB4A7]">Total Courses</p>
-            <p className="mt-0.5 font-serif text-2xl font-semibold text-white">
-              {stats.total}
-            </p>
-          </div>
-        </div>
-
-        <div className="kbc-gold-card flex items-center gap-4 rounded-2xl p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-950/50 text-emerald-300">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <p className="text-xs text-[#BDB4A7]">Published</p>
-            <p className="mt-0.5 font-serif text-2xl font-semibold text-white">
-              {stats.published}
-            </p>
-          </div>
-        </div>
-
-        <div className="kbc-gold-card flex items-center gap-4 rounded-2xl p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6AD65]/35 bg-[#211A12] text-[#D6AD65]">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
-            </svg>
-          </div>
-          <div>
-            <p className="text-xs text-[#BDB4A7]">Draft</p>
-            <p className="mt-0.5 font-serif text-2xl font-semibold text-white">
-              {stats.draft}
-            </p>
-          </div>
-        </div>
-
-        <div className="kbc-gold-card flex items-center gap-4 rounded-2xl p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6AD65]/35 bg-[#211A12] text-[#F1D69A]">
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
-            </svg>
-          </div>
-          <div>
-            <p className="text-xs text-[#BDB4A7]">Total Lessons</p>
-            <p className="mt-0.5 font-serif text-2xl font-semibold text-white">
-              {stats.lessons}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Filter, Sort & View Toggle Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#D6AD65]/20 bg-[#15120F] p-3.5 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
+          {/* CURVED IVORY OVERLAY */}
           <svg
-            className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#BDB4A7]/70"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1600 300"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+              d="M0 0 H690
+                 C820 145 1030 230 1260 225
+                 C1390 222 1510 235 1600 250
+                 V300 H0 Z"
+              fill="#FAF5ED"
+            />
+
+            <path
+              d="M690 0
+                 C820 145 1030 230 1260 225
+                 C1390 222 1510 235 1600 250"
+              fill="none"
+              stroke="#C9A45C"
+              strokeWidth="5"
+              vectorEffect="non-scaling-stroke"
             />
           </svg>
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search courses by name or code..."
-            className="w-full rounded-xl border border-[#D6AD65]/20 bg-[#090807] py-2 pl-10 pr-4 text-xs text-white outline-none placeholder:text-[#BDB4A7]/60 transition focus:border-[#D6AD65]"
-          />
+
+          {/* HERO CONTENT */}
+          <div className="relative z-10 flex min-h-[230px] flex-col justify-between gap-6 px-6 py-7 sm:min-h-[260px] sm:px-9 sm:py-9 lg:min-h-[290px] lg:flex-row lg:items-center lg:px-12 lg:py-10">
+            <div className="max-w-[70%] min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#98702E] sm:text-[11px]">
+                ACADEMY MANAGEMENT / COURSES
+              </p>
+
+              <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#121414] sm:text-5xl lg:text-[64px] lg:leading-[1.05]">
+                Courses
+              </h1>
+
+              <p className="mt-3 max-w-md font-serif text-sm text-[#62594E] sm:text-base lg:text-lg">
+                Manage your beauty education programs
+              </p>
+
+              <div className="mt-5 h-[2px] w-16 rounded-full bg-[#C9A45C]" />
+            </div>
+
+            {/* ADD COURSE BUTTON */}
+            <div className="flex shrink-0 lg:mr-1 lg:self-start lg:pt-5">
+              <Link
+                href="/admin/courses/new"
+                className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#A77A2E]/50 bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-5 py-3.5 text-sm font-bold text-[#121414] shadow-[0_6px_18px_rgba(151,108,34,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <span className="text-xl leading-none">+</span>
+                <span>Add Course</span>
+              </Link>
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-xl border border-[#D6AD65]/20 bg-[#090807] px-3.5 py-2 text-xs text-white outline-none transition focus:border-[#D6AD65]"
-          >
-            <option value="ALL">All Categories</option>
-            <option value="makeup">Makeup</option>
-            <option value="hair">Hair</option>
-            <option value="nail">Nails</option>
-            <option value="skin">Skincare</option>
-            <option value="bridal">Bridal</option>
-          </select>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-xl border border-[#D6AD65]/20 bg-[#090807] px-3.5 py-2 text-xs text-white outline-none transition focus:border-[#D6AD65]"
-          >
-            <option value="ALL">All Status</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="DRAFT">Draft</option>
-            <option value="ARCHIVED">Archived</option>
-          </select>
-
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="rounded-xl border border-[#D6AD65]/20 bg-[#090807] px-3.5 py-2 text-xs text-white outline-none transition focus:border-[#D6AD65]"
-          >
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-
-          <div
-            className="flex items-center rounded-xl border border-[#D6AD65]/25 bg-[#090807] p-0.5"
-            role="group"
-            aria-label="View mode"
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              aria-label="Grid view"
-              className={`rounded-lg p-1.5 transition ${
-                viewMode === "grid"
-                  ? "bg-gradient-to-r from-[#D6AD65] to-[#F1D69A] text-[#090807]"
-                  : "text-[#BDB4A7] hover:text-white"
-              }`}
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        {/* STATISTICS CARDS */}
+        <div className="grid min-w-0 grid-cols-1 gap-4 min-[420px]:grid-cols-2 xl:grid-cols-4">
+          {/* TOTAL COURSES */}
+          <div className="flex min-w-0 items-center gap-4 rounded-[20px] border border-[#EADCC4] bg-white p-5 shadow-[0_8px_24px_rgba(18,20,20,0.05)] transition hover:shadow-[0_12px_28px_rgba(18,20,20,0.08)] sm:p-6">
+            <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-[#E9D5B0] bg-[#FAF1E2] text-[#98702E]">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.8}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
+                />
               </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              aria-label="List view"
-              className={`rounded-lg p-1.5 transition ${
-                viewMode === "list"
-                  ? "bg-gradient-to-r from-[#D6AD65] to-[#F1D69A] text-[#090807]"
-                  : "text-[#BDB4A7] hover:text-white"
-              }`}
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </div>
+
+            <div className="h-12 w-px shrink-0 bg-[#E8D5B4]" />
+
+            <div className="min-w-0">
+              <p className="font-serif text-[32px] font-semibold leading-none text-[#121414]">
+                {String(stats.total).padStart(2, "0")}
+              </p>
+              <p className="mt-2 truncate text-sm font-medium text-[#777064]">
+                Total Courses
+              </p>
+            </div>
+          </div>
+
+          {/* PUBLISHED */}
+          <div className="flex min-w-0 items-center gap-4 rounded-[20px] border border-[#EADCC4] bg-white p-5 shadow-[0_8px_24px_rgba(18,20,20,0.05)] transition hover:shadow-[0_12px_28px_rgba(18,20,20,0.08)] sm:p-6">
+            <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-[#E9D5B0] bg-[#FAF1E2] text-[#43835B]">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.8}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
-            </button>
+            </div>
+
+            <div className="h-12 w-px shrink-0 bg-[#E8D5B4]" />
+
+            <div className="min-w-0">
+              <p className="font-serif text-[32px] font-semibold leading-none text-[#121414]">
+                {String(stats.published).padStart(2, "0")}
+              </p>
+              <p className="mt-2 truncate text-sm font-medium text-[#777064]">
+                Published
+              </p>
+            </div>
+          </div>
+
+          {/* DRAFT COURSES */}
+          <div className="flex min-w-0 items-center gap-4 rounded-[20px] border border-[#EADCC4] bg-white p-5 shadow-[0_8px_24px_rgba(18,20,20,0.05)] transition hover:shadow-[0_12px_28px_rgba(18,20,20,0.08)] sm:p-6">
+            <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-[#E9D5B0] bg-[#FAF1E2] text-[#98702E]">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.8}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"
+                />
+              </svg>
+            </div>
+
+            <div className="h-12 w-px shrink-0 bg-[#E8D5B4]" />
+
+            <div className="min-w-0">
+              <p className="font-serif text-[32px] font-semibold leading-none text-[#121414]">
+                {String(stats.draft).padStart(2, "0")}
+              </p>
+              <p className="mt-2 truncate text-sm font-medium text-[#777064]">
+                Draft Courses
+              </p>
+            </div>
+          </div>
+
+          {/* TOTAL LESSONS */}
+          <div className="flex min-w-0 items-center gap-4 rounded-[20px] border border-[#EADCC4] bg-white p-5 shadow-[0_8px_24px_rgba(18,20,20,0.05)] transition hover:shadow-[0_12px_28px_rgba(18,20,20,0.08)] sm:p-6">
+            <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-[#E9D5B0] bg-[#FAF1E2] text-[#98702E]">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={1.8}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"
+                />
+              </svg>
+            </div>
+
+            <div className="h-12 w-px shrink-0 bg-[#E8D5B4]" />
+
+            <div className="min-w-0">
+              <p className="font-serif text-[32px] font-semibold leading-none text-[#121414]">
+                {String(stats.lessons).padStart(2, "0")}
+              </p>
+              <p className="mt-2 truncate text-sm font-medium text-[#777064]">
+                Total Lessons
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* SEARCH AND FILTER TOOLBAR */}
+      <div className="rounded-[20px] border border-[#EADCC4] bg-white p-3.5 shadow-[0_8px_25px_rgba(18,20,20,0.04)] sm:p-4">
+        <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center">
+          {/* SEARCH */}
+          <div className="relative min-w-0 flex-1 xl:min-w-[220px]">
+            <svg
+              className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777064]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+              />
+            </svg>
+
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search courses by name or code..."
+              className="w-full min-w-0 rounded-[12px] border border-[#E8D5B4] bg-[#FBF6EE] py-3 pl-11 pr-4 text-sm text-[#121414] outline-none placeholder:text-[#777064] transition focus:border-[#C9A45C] focus:ring-[3px] focus:ring-[#C9A45C]/15"
+            />
+          </div>
+
+          {/* FILTERS */}
+          <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 xl:flex xl:flex-nowrap xl:shrink-0">
+            <select
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="w-full min-w-0 rounded-[12px] border border-[#E8D5B4] bg-[#FBF6EE] px-3 py-3 text-sm text-[#121414] outline-none transition focus:border-[#C9A45C] sm:px-4 xl:w-[170px] xl:shrink-0"
+            >
+              <option value="ALL">All Categories</option>
+              <option value="makeup">Makeup</option>
+              <option value="hair">Hair</option>
+              <option value="nail">Nails</option>
+              <option value="skin">Skincare</option>
+              <option value="bridal">Bridal</option>
+            </select>
+
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="w-full min-w-0 rounded-[12px] border border-[#E8D5B4] bg-[#FBF6EE] px-3 py-3 text-sm text-[#121414] outline-none transition focus:border-[#C9A45C] sm:px-4 xl:w-[160px] xl:shrink-0"
+            >
+              <option value="ALL">All Status</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="DRAFT">Draft</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-full min-w-0 rounded-[12px] border border-[#E8D5B4] bg-[#FBF6EE] px-3 py-3 text-sm text-[#121414] outline-none transition focus:border-[#C9A45C] sm:px-4 xl:w-[185px] xl:shrink-0"
+            >
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+
+            {/* VIEW TOGGLE */}
+            <div
+              className="flex min-h-[46px] items-center justify-center rounded-[12px] border border-[#E8D5B4] bg-[#FBF6EE] p-1 xl:w-[96px] xl:shrink-0"
+              role="group"
+              aria-label="View mode"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                aria-label="Grid view"
+                aria-pressed={viewMode === "grid"}
+                className={`rounded-lg p-2 transition ${
+                  viewMode === "grid"
+                    ? "bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] text-[#121414] shadow-sm"
+                    : "text-[#777064] hover:text-[#121414]"
+                }`}
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2v-2z"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                aria-label="List view"
+                aria-pressed={viewMode === "list"}
+                className={`rounded-lg p-2 transition ${
+                  viewMode === "list"
+                    ? "bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] text-[#121414] shadow-sm"
+                    : "text-[#777064] hover:text-[#121414]"
+                }`}
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* DELETE SUCCESS MESSAGE */}
       {deleteMessage && (
-        <div className="animate-kbc-in flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-950/50 px-4 py-3 text-xs text-emerald-300">
-          <span>✓ {deleteMessage}</span>
+        <div className="animate-kbc-in flex min-w-0 items-center justify-between gap-3 rounded-[12px] border border-[#C9A45C]/50 bg-white px-4 py-3 text-xs font-semibold text-[#43835B] shadow-sm">
+          <span className="min-w-0 break-words">✓ {deleteMessage}</span>
           <button
             type="button"
             onClick={() => setDeleteMessage("")}
-            className="text-emerald-300/80 hover:text-white"
+            className="shrink-0 text-[#777064] hover:text-[#121414]"
           >
             ✕
           </button>
         </div>
       )}
 
-      {/* Course Cards / List */}
+      {/* COURSE CONTENT */}
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={courseGridClass}>
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="animate-pulse overflow-hidden rounded-2xl border border-[#D6AD65]/15 bg-[#1B1713]"
+              className="w-full min-w-0 animate-pulse overflow-hidden rounded-[20px] border border-[#EADCC4] bg-white"
             >
-              <div className="h-44 w-full bg-[#211A12]" />
+              <div className="aspect-[16/9] w-full bg-[#FAF5ED]" />
               <div className="space-y-3 p-5">
-                <div className="h-4 w-3/4 rounded bg-[#211A12]" />
-                <div className="h-3 w-full rounded bg-[#15120F]" />
-                <div className="h-8 rounded bg-[#15120F]" />
+                <div className="h-4 w-3/4 rounded bg-[#FAF5ED]" />
+                <div className="h-3 w-full rounded bg-[#FAF5ED]" />
+                <div className="h-8 rounded bg-[#FAF5ED]" />
               </div>
             </div>
           ))}
         </div>
       ) : error ? (
-        <div className="kbc-gold-card rounded-2xl p-12 text-center">
-          <p className="text-sm font-medium text-rose-300">{error}</p>
-          <button onClick={fetchCourses} className="kbc-outline-btn mt-4">
+        <div className="rounded-[20px] border border-[#EADCC4] bg-white p-12 text-center shadow-[0_10px_28px_rgba(18,20,20,0.05)]">
+          <p className="text-sm font-medium text-rose-700">{error}</p>
+          <button
+            onClick={() => fetchCourses()}
+            className="mt-4 rounded-[12px] border border-[#C9A45C]/55 bg-white px-4 py-2.5 text-xs font-semibold text-[#765A2A] transition hover:bg-[#FAF5ED]"
+          >
             Try Again
           </button>
         </div>
       ) : filteredCourses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#D6AD65]/30 bg-[#15120F] p-14 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#211A12] text-xl text-[#D6AD65]">
+        <div className="rounded-[20px] border border-dashed border-[#EADCC4] bg-white p-10 text-center sm:p-14">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#C9A45C]/35 bg-[#FAF5ED] text-xl text-[#C9A45C]">
             ✦
           </div>
-          <h3 className="font-serif text-xl font-medium text-white">
+
+          <h3 className="font-serif text-xl font-semibold text-[#121414]">
             {courses.length === 0
               ? "No Courses Created Yet"
               : "No Matching Courses Found"}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-xs text-[#BDB4A7]">
+
+          <p className="mx-auto mt-2 max-w-md text-xs text-[#777064]">
             {courses.length === 0
               ? "Create your first luxury beauty course to start building modules and video lessons."
               : "Try clearing your search or switching your filters."}
           </p>
+
           <div className="mt-5">
             {courses.length === 0 ? (
-              <Link href="/admin/courses/new" className="kbc-gold-btn">
+              <Link
+                href="/admin/courses/new"
+                className="inline-flex items-center justify-center gap-2 rounded-[12px] border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-5 py-2.5 text-xs font-bold text-[#121414] shadow-sm transition hover:from-[#EFE8A8] hover:to-white"
+              >
                 <span>+</span>
                 <span>Create First Course</span>
               </Link>
@@ -465,7 +658,7 @@ export default function CourseManager() {
                   setStatusFilter("ALL");
                   setCategoryFilter("ALL");
                 }}
-                className="kbc-outline-btn"
+                className="rounded-[12px] border border-[#C9A45C]/55 bg-white px-4 py-2.5 text-xs font-semibold text-[#765A2A] transition hover:bg-[#FAF5ED]"
               >
                 Reset Filters
               </button>
@@ -473,9 +666,11 @@ export default function CourseManager() {
           </div>
         </div>
       ) : viewMode === "list" ? (
-        <div className="space-y-3">
+        /* LIST VIEW */
+        <div className="w-full min-w-0 space-y-4">
           {filteredCourses.map((course, idx) => {
             const cat = getCategory(course);
+
             const lessonCount =
               course.modules?.reduce(
                 (acc, m) => acc + (m.lessons?.length || 0),
@@ -486,10 +681,10 @@ export default function CourseManager() {
               <div
                 key={course.id}
                 style={{ animationDelay: `${Math.min(idx * 35, 250)}ms` }}
-                className="animate-kbc-in group flex flex-col justify-between gap-4 rounded-2xl border border-[#D6AD65]/20 bg-[#1B1713] p-4 transition-all duration-200 hover:border-[#D6AD65]/55 hover:bg-[#211A12] sm:flex-row sm:items-center"
+                className="animate-kbc-in group flex w-full min-w-0 flex-col justify-between gap-4 rounded-[20px] border border-[#EADCC4] bg-white p-4 shadow-[0_8px_24px_rgba(18,20,20,0.04)] transition-all duration-200 hover:border-[#C9A45C] sm:flex-row sm:items-center sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <div className="h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-[#D6AD65]/20 bg-[#090807]">
+                  <div className="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#FAF5ED] sm:w-36">
                     {course.imageUrl ? (
                       <img
                         src={course.imageUrl}
@@ -497,62 +692,74 @@ export default function CourseManager() {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-xl text-[#D6AD65]/40">
+                      <div className="flex h-full w-full items-center justify-center text-xl text-[#C9A45C]">
                         ✦
                       </div>
                     )}
                   </div>
+
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={course.status} />
                       <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${cat.style}`}
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${cat.style}`}
                       >
                         {cat.name}
                       </span>
-                      <span className="font-mono text-[10px] text-[#D6AD65]">
+                      <span className="font-mono text-[10px] text-[#765A2A]">
                         {course.courseCode}
                       </span>
                     </div>
+
                     <Link
                       href={`/admin/courses/${course.id}`}
-                      className="block truncate font-serif text-lg font-medium text-white transition group-hover:text-[#F1D69A]"
+                      className="block truncate font-serif text-lg font-semibold text-[#121414] transition group-hover:text-[#765A2A]"
                     >
                       {course.title}
                     </Link>
-                    <p className="text-xs text-[#BDB4A7]">
+
+                    <p className="text-xs text-[#777064]">
                       {course.duration || "Self-paced"} · {lessonCount}{" "}
                       {lessonCount === 1 ? "Lesson" : "Lessons"} ·{" "}
-                      <span className="font-semibold text-[#F1D69A]">
+                      <span className="font-semibold text-[#765A2A]">
                         {formatPrice(course.price)}
                       </span>
                     </p>
                   </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                {/* LIST ACTIONS */}
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {/* VIEW DETAILS */}
                   <button
                     type="button"
                     onClick={() => router.push(`/admin/courses/${course.id}`)}
-                    className="kbc-outline-btn !px-3 !py-1.5"
+                    className="rounded-[10px] border border-[#E8D5B4] bg-white px-3.5 py-2 text-xs font-semibold text-[#765A2A] transition hover:bg-[#FAF5ED]"
                   >
-                    Curriculum
+                    View Details
                   </button>
+
+                  {/* MANAGE - OPEN EDIT FORM */}
                   <button
                     type="button"
                     onClick={() =>
                       router.push(`/admin/courses/${course.id}/edit`)
                     }
-                    className="kbc-outline-btn !px-3 !py-1.5"
+                    className="rounded-[12px] border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-5 py-2.5 text-xs font-bold text-[#121414] shadow-[0_2px_8px_rgba(201,164,92,0.18)] transition hover:from-[#EFE8A8] hover:to-white"
                   >
-                    Edit
+                    Manage
                   </button>
+
+                  {/* DELETE */}
                   <button
                     type="button"
                     onClick={() =>
-                      setDeleteTarget({ id: course.id, title: course.title })
+                      setDeleteTarget({
+                        id: course.id,
+                        title: course.title,
+                      })
                     }
-                    className="rounded-xl border border-rose-500/30 bg-[#090807] px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/10"
+                    className="rounded-[10px] border border-rose-200 bg-white px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
                   >
                     Delete
                   </button>
@@ -562,105 +769,67 @@ export default function CourseManager() {
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        /* GRID VIEW */
+        <div className={courseGridClass}>
           {filteredCourses.map((course, idx) => {
             const cat = getCategory(course);
+
             const lessonCount =
               course.modules?.reduce(
                 (acc, m) => acc + (m.lessons?.length || 0),
                 0,
               ) || 0;
+
             const menuOpen = openMenuId === course.id;
 
             return (
               <div
                 key={course.id}
                 style={{ animationDelay: `${Math.min(idx * 40, 280)}ms` }}
-                className="animate-kbc-in group relative flex flex-col overflow-hidden rounded-2xl border border-[#D6AD65]/25 bg-[#1B1713] shadow-[0_8px_28px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6AD65]/60 hover:shadow-[0_14px_34px_rgba(214,173,101,0.14)]"
+                className="animate-kbc-in group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#EADCC4] bg-white shadow-[0_8px_24px_rgba(18,20,20,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A45C] hover:shadow-[0_16px_35px_rgba(55,40,20,0.10)]"
               >
-                {/* Thumbnail */}
-                <div className="relative h-44 w-full overflow-hidden bg-[#090807]">
-                  {course.imageUrl ? (
-                    <img
-                      src={course.imageUrl}
-                      alt={course.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#211A12] via-[#15120F] to-[#090807]">
-                      <span className="text-4xl text-[#D6AD65]/30 transition-transform duration-500 group-hover:scale-110">
-                        ✦
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1B1713] via-transparent to-black/35" />
-
-                  <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium backdrop-blur-md ${cat.style}`}
-                    >
-                      {cat.name}
-                    </span>
-                    <StatusBadge status={course.status} />
+                {/* COURSE THUMBNAIL */}
+                <div className="relative aspect-[16/9] w-full min-w-0 bg-[#F3EBDD]">
+                  <div className="absolute inset-0 overflow-hidden">
+                    {course.imageUrl ? (
+                      <img
+                        src={course.imageUrl}
+                        alt={course.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#FAF5ED]">
+                        <span className="text-4xl text-[#C9A45C]/60 transition-transform duration-500 group-hover:scale-110">
+                          ✦
+                        </span>
+                      </div>
+                    )}
                   </div>
-                </div>
 
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col justify-between space-y-3.5 p-5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <Link
-                        href={`/admin/courses/${course.id}`}
-                        className="line-clamp-1 block font-serif text-lg font-medium text-white transition group-hover:text-[#F1D69A]"
-                      >
-                        {course.title}
-                      </Link>
-                      <p className="mt-1 line-clamp-2 min-h-[32px] text-xs leading-relaxed text-[#BDB4A7]">
-                        {course.description ||
-                          "Master professional beauty and salon techniques with KBC Academy."}
-                      </p>
-                    </div>
+                  {/* STATUS AND MENU */}
+                  <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+                    <StatusBadge status={course.status} />
 
-                    {/* More actions menu */}
                     <div className="relative shrink-0">
                       <button
                         type="button"
                         aria-label={`More actions for ${course.title}`}
+                        aria-expanded={menuOpen}
                         onClick={(e) => {
                           e.stopPropagation();
                           setOpenMenuId(menuOpen ? null : course.id);
                         }}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D6AD65]/20 bg-[#15120F] text-[#BDB4A7] transition hover:border-[#D6AD65]/50 hover:text-[#F1D69A]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D5B4] bg-white/95 text-[#121414] shadow-sm transition hover:bg-[#FAF5ED]"
                       >
                         •••
                       </button>
 
+                      {/* THREE DOT MENU - DELETE ONLY */}
                       {menuOpen && (
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="animate-kbc-modal absolute right-0 top-9 z-20 w-44 overflow-hidden rounded-xl border border-[#D6AD65]/30 bg-[#15120F] py-1 shadow-2xl"
+                          className="animate-kbc-modal absolute right-0 top-10 z-30 w-44 overflow-hidden rounded-xl border border-[#E8D5B4] bg-white py-1 shadow-xl"
                         >
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setOpenMenuId(null);
-                              router.push(`/admin/courses/${course.id}`);
-                            }}
-                            className="block w-full px-3.5 py-2 text-left text-xs text-white transition hover:bg-[#211A12] hover:text-[#F1D69A]"
-                          >
-                            Manage Curriculum
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setOpenMenuId(null);
-                              router.push(`/admin/courses/${course.id}/edit`);
-                            }}
-                            className="block w-full px-3.5 py-2 text-left text-xs text-white transition hover:bg-[#211A12] hover:text-[#F1D69A]"
-                          >
-                            Edit Course
-                          </button>
                           <button
                             type="button"
                             onClick={() => {
@@ -670,7 +839,7 @@ export default function CourseManager() {
                                 title: course.title,
                               });
                             }}
-                            className="block w-full px-3.5 py-2 text-left text-xs text-rose-300 transition hover:bg-rose-500/10"
+                            className="block w-full px-3.5 py-2.5 text-left text-xs text-rose-700 transition hover:bg-rose-50"
                           >
                             Delete Course
                           </button>
@@ -678,39 +847,55 @@ export default function CourseManager() {
                       )}
                     </div>
                   </div>
+                </div>
 
-                  {/* Specs + Price */}
-                  <div className="flex items-center justify-between border-t border-[#D6AD65]/15 pt-3 text-xs text-[#BDB4A7]">
-                    <div className="flex items-center gap-3">
-                      <span>{course.duration || "Self-paced"}</span>
-                      <span>·</span>
+                {/* CARD BODY */}
+                <div className="flex min-w-0 flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+                  <div className="min-w-0">
+                    <Link
+                      href={`/admin/courses/${course.id}`}
+                      className="line-clamp-1 block font-serif text-xl font-semibold leading-snug text-[#121414] transition-colors duration-200 group-hover:text-[#98702E]"
+                    >
+                      {course.title}
+                    </Link>
+
+                    <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-xs text-[#777064]">
+                      <span>{cat.name}</span>
+                      <span>•</span>
                       <span>
-                        {lessonCount}{" "}
-                        {lessonCount === 1 ? "Lesson" : "Lessons"}
+                        {lessonCount} {lessonCount === 1 ? "Lesson" : "Lessons"}
                       </span>
-                    </div>
-                    <span className="font-serif text-base font-semibold text-[#F1D69A]">
-                      {formatPrice(course.price)}
-                    </span>
+
+                      {course.duration && (
+                        <>
+                          <span>•</span>
+                          <span>{course.duration}</span>
+                        </>
+                      )}
+                    </p>
                   </div>
 
-                  {/* Quick Actions (fade in cleanly on hover / visible on touch) */}
-                  <div className="flex items-center gap-2 pt-1 transition-opacity duration-200 sm:opacity-90 sm:group-hover:opacity-100">
+                  {/* BOTTOM ACTIONS */}
+                  <div className="flex min-w-0 items-center justify-between gap-3 border-t border-[#EDE3D3] pt-4">
+                    {/* VIEW DETAILS - READ ONLY */}
                     <button
                       type="button"
                       onClick={() => router.push(`/admin/courses/${course.id}`)}
-                      className="kbc-outline-btn flex-1 !py-2"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#765A2A] transition hover:text-[#121414]"
                     >
-                      Manage
+                      <span>View Details</span>
+                      <span aria-hidden="true">›</span>
                     </button>
+
+                    {/* MANAGE - OPEN COURSE EDITOR FORM */}
                     <button
                       type="button"
                       onClick={() =>
                         router.push(`/admin/courses/${course.id}/edit`)
                       }
-                      className="kbc-outline-btn flex-1 !py-2"
+                      className="rounded-[12px] border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-5 py-2.5 text-xs font-bold text-[#121414] shadow-[0_2px_8px_rgba(201,164,92,0.18)] transition hover:from-[#EFE8A8] hover:to-white"
                     >
-                      Edit
+                      Manage
                     </button>
                   </div>
                 </div>
@@ -720,6 +905,7 @@ export default function CourseManager() {
         </div>
       )}
 
+      {/* DELETE COURSE MODAL */}
       {deleteTarget && (
         <DeleteCourseModal
           courseId={deleteTarget.id}
@@ -728,9 +914,13 @@ export default function CourseManager() {
           onDeleted={() => {
             const deletedTitle = deleteTarget.title;
             const deletedId = deleteTarget.id;
+
             setDeleteTarget(null);
+
             setCourses((prev) => prev.filter((c) => c.id !== deletedId));
+
             setDeleteMessage(`Course "${deletedTitle}" deleted successfully.`);
+
             router.refresh();
           }}
         />

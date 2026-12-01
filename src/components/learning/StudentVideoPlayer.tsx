@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { LessonProgressionItem } from "@/lib/learning/progression";
 
 export type PlaybackPayload = {
@@ -9,19 +10,147 @@ export type PlaybackPayload = {
   securityNote?: string;
 };
 
+export type PlayerPlaybackState = {
+  isPlaying: boolean;
+  isSeeking: boolean;
+};
+
+const BUNNY_EMBED_ORIGIN = "https://iframe.mediadelivery.net";
+
 export default function StudentVideoPlayer({
   lesson,
   playback,
   loading,
   error,
   onRetry,
+  onPlaybackStateChange,
 }: {
   lesson: LessonProgressionItem | null;
   playback: PlaybackPayload | null;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  onPlaybackStateChange?: (state: PlayerPlaybackState) => void;
 }) {
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const stateRef = useRef<PlayerPlaybackState>({
+    isPlaying: false,
+    isSeeking: false,
+  });
+  const seekTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const updateState = (next: PlayerPlaybackState) => {
+      if (
+        stateRef.current.isPlaying === next.isPlaying &&
+        stateRef.current.isSeeking === next.isSeeking
+      ) {
+        return;
+      }
+      stateRef.current = next;
+      onPlaybackStateChange?.(next);
+    };
+
+    const clearSeekTimer = () => {
+      if (seekTimeoutRef.current !== null) {
+        window.clearTimeout(seekTimeoutRef.current);
+        seekTimeoutRef.current = null;
+      }
+    };
+
+    updateState({ isPlaying: false, isSeeking: false });
+
+    if (!lesson || !playback?.embedUrl || !lesson.isEligible || !lesson.isUnlocked) {
+      return;
+    }
+
+    const subscribeToPlayerEvents = () => {
+      const targetWindow = iframeRef.current?.contentWindow;
+      if (!targetWindow) return;
+      for (const eventName of ["play", "pause", "ended", "seeked", "timeupdate"]) {
+        targetWindow.postMessage(
+          JSON.stringify({
+            context: "player.js",
+            version: "0.0.11",
+            method: "addEventListener",
+            value: eventName,
+          }),
+          BUNNY_EMBED_ORIGIN,
+        );
+      }
+    };
+
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== BUNNY_EMBED_ORIGIN) return;
+      if (
+        iframeRef.current?.contentWindow &&
+        event.source !== iframeRef.current.contentWindow
+      ) {
+        return;
+      }
+
+      let data: Record<string, unknown> | null = null;
+      if (typeof event.data === "string") {
+        try {
+          const parsed = JSON.parse(event.data);
+          if (parsed && typeof parsed === "object") {
+            data = parsed as Record<string, unknown>;
+          }
+        } catch {
+          return;
+        }
+      } else if (event.data && typeof event.data === "object") {
+        data = event.data as Record<string, unknown>;
+      }
+
+      if (!data) return;
+      const eventName =
+        typeof data.event === "string"
+          ? data.event
+          : typeof data.type === "string"
+            ? data.type
+            : null;
+
+      if (!eventName) return;
+
+      if (eventName === "ready") {
+        subscribeToPlayerEvents();
+      } else if (eventName === "play" || eventName === "playing") {
+        clearSeekTimer();
+        updateState({ isPlaying: true, isSeeking: false });
+      } else if (eventName === "pause" || eventName === "ended") {
+        clearSeekTimer();
+        updateState({ isPlaying: false, isSeeking: false });
+      } else if (eventName === "seeking") {
+        clearSeekTimer();
+        updateState({ ...stateRef.current, isSeeking: true });
+      } else if (eventName === "seeked") {
+        clearSeekTimer();
+        updateState({ ...stateRef.current, isSeeking: true });
+        seekTimeoutRef.current = window.setTimeout(() => {
+          updateState({ ...stateRef.current, isSeeking: false });
+          seekTimeoutRef.current = null;
+        }, 1200);
+      } else if (eventName === "timeupdate" && !stateRef.current.isSeeking) {
+        if (!stateRef.current.isPlaying) {
+          updateState({ isPlaying: true, isSeeking: false });
+        }
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      clearSeekTimer();
+      updateState({ isPlaying: false, isSeeking: false });
+    };
+  }, [
+    lesson?.id,
+    lesson?.isEligible,
+    lesson?.isUnlocked,
+    playback?.embedUrl,
+    onPlaybackStateChange,
+  ]);
   if (!lesson) {
     return (
       <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-[#D6AD65]/25 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
@@ -115,6 +244,7 @@ export default function StudentVideoPlayer({
     <div className="overflow-hidden rounded-2xl border border-[#D6AD65]/30 bg-black shadow-[0_18px_48px_rgba(0,0,0,0.65)]">
       <div className="aspect-video w-full">
         <iframe
+          ref={iframeRef}
           key={`${lesson.id}:${playback.embedUrl}`}
           src={playback.embedUrl}
           title={lesson.title}

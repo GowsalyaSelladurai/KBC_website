@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getBunnyConfig, getBunnyEmbedUrl } from "@/lib/bunny";
+import { getAuthorizedBunnyPlayback } from "@/lib/bunny";
+import { parsePositiveIntId } from "@/lib/learning/accessBoundary";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -8,13 +9,32 @@ export async function GET(
   _req: Request,
   { params }: { params: { id: string; lessonId: string } },
 ) {
+  const courseCheck = parsePositiveIntId(params.id, "courseId");
+  if (courseCheck.valid === false) {
+    return NextResponse.json(
+      { error: courseCheck.error },
+      { status: courseCheck.status },
+    );
+  }
+
+  const lessonCheck = parsePositiveIntId(params.lessonId, "lessonId");
+  if (lessonCheck.valid === false) {
+    return NextResponse.json(
+      { error: lessonCheck.error },
+      { status: lessonCheck.status },
+    );
+  }
+
   try {
     const lesson = await prisma.lesson.findFirst({
       where: {
-        id: params.lessonId,
+        id: lessonCheck.value,
         module: {
-          courseId: params.id,
-          course: { status: "PUBLISHED" },
+          courseId: courseCheck.value,
+          course: {
+            status: "PUBLISHED",
+            active: true,
+          },
         },
       },
       select: {
@@ -40,20 +60,24 @@ export async function GET(
       );
     }
 
-    if (lesson.videoStatus !== "READY" || !lesson.bunnyVideoId) {
+    const bunnyVideoId = lesson.bunnyVideoId?.trim();
+    if (lesson.videoStatus !== "READY" || !bunnyVideoId) {
       return NextResponse.json(
         { error: "Preview video is not ready" },
         { status: 409 },
       );
     }
 
-    const { libraryId } = getBunnyConfig();
-    const embedUrl = getBunnyEmbedUrl(libraryId, lesson.bunnyVideoId);
+    const playback = getAuthorizedBunnyPlayback(bunnyVideoId, {
+      ttlSeconds: 900,
+    });
 
     return NextResponse.json({
       lessonId: lesson.id,
       title: lesson.title,
-      embedUrl,
+      embedUrl: playback.embedUrl,
+      tokenProtected: playback.tokenProtected,
+      expiresAt: playback.expiresAt,
     });
   } catch (err) {
     console.error("Failed to load lesson preview:", err);

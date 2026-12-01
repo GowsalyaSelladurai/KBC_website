@@ -47,7 +47,7 @@ export default function AdminLogin() {
         <label className="label" htmlFor="admin-identifier">Admin email or phone</label>
         <input
           id="admin-identifier"
-          className="input"
+          className="input text-white placeholder:text-gray-400t"
           value={identifier}
           onChange={(event) => setIdentifier(event.target.value)}
           autoComplete="username"
@@ -57,7 +57,7 @@ export default function AdminLogin() {
         <label className="label" htmlFor="admin-password">Password</label>
         <input
           id="admin-password"
-          className="input"
+          className="input text-white placeholder:text-gray-400"
           type="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}

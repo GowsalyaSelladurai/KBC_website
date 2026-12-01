@@ -1,4 +1,7 @@
+import crypto from "node:crypto";
+
 const BUNNY_API_BASE = "https://video.bunnycdn.com";
+const DEFAULT_EMBED_TOKEN_TTL_SECONDS = 3600;
 
 export function getBunnyConfig() {
   const libraryId = process.env.BUNNY_STREAM_LIBRARY_ID;
@@ -26,25 +29,54 @@ export type BunnyPlaybackInfo = {
  * Builds a playback embed URL for an already-authorized lesson video.
  * Keeps Bunny Stream credentials strictly server-side.
  *
- * Note: Bunny Stream Token Authentication (`BUNNY_STREAM_TOKEN_SECURITY_KEY`)
- * is not configured yet, so `tokenProtected` is explicitly `false`.
+ * When `BUNNY_STREAM_TOKEN_SECURITY_KEY` (or `BUNNY_TOKEN_KEY`) is configured,
+ * signs the Bunny Stream Embed View URL with SHA-256(`key + videoId + expires`).
  */
-export function getAuthorizedBunnyPlayback(videoId: string): BunnyPlaybackInfo {
+export function getAuthorizedBunnyPlayback(
+  videoId: string,
+  options?: { ttlSeconds?: number; maxExpiresAt?: Date | null },
+): BunnyPlaybackInfo {
   const { libraryId } = getBunnyConfig();
-  const hasTokenKey = Boolean(
-    process.env.BUNNY_STREAM_TOKEN_SECURITY_KEY?.trim(),
-  );
+  const tokenKey =
+    process.env.BUNNY_STREAM_TOKEN_SECURITY_KEY?.trim() ||
+    process.env.BUNNY_TOKEN_KEY?.trim() ||
+    "";
 
-  // Token signing is intentionally not fabricated when BUNNY_STREAM_TOKEN_SECURITY_KEY
-  // is absent. Once enabled in Bunny Stream and configured in .env, signed embed
-  // URLs with expiration can be generated here without changing callers.
+  if (!tokenKey) {
+    return {
+      embedUrl: getBunnyEmbedUrl(libraryId, videoId),
+      tokenProtected: false,
+      expiresAt: null,
+      securityNote:
+        "Bunny Stream Token Authentication is not configured; playback URL is not token-signed.",
+    };
+  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const ttl = Math.max(
+    60,
+    Math.floor(options?.ttlSeconds ?? DEFAULT_EMBED_TOKEN_TTL_SECONDS),
+  );
+  let expires = nowSec + ttl;
+
+  if (options?.maxExpiresAt instanceof Date) {
+    const maxSec = Math.floor(options.maxExpiresAt.getTime() / 1000);
+    if (Number.isFinite(maxSec)) {
+      expires = Math.max(nowSec + 60, Math.min(expires, maxSec));
+    }
+  }
+
+  const token = crypto
+    .createHash("sha256")
+    .update(`${tokenKey}${videoId}${expires}`)
+    .digest("hex");
+
   return {
-    embedUrl: getBunnyEmbedUrl(libraryId, videoId),
-    tokenProtected: false,
-    expiresAt: null,
-    securityNote: hasTokenKey
-      ? "Token key detected, but token signing is not yet enabled in getAuthorizedBunnyPlayback."
-      : "Bunny Stream Token Authentication is not configured; playback URL is not token-signed.",
+    embedUrl: `https://iframe.mediadelivery.net/embed/${libraryId}/${videoId}?token=${token}&expires=${expires}&autoplay=false&preload=true`,
+    tokenProtected: true,
+    expiresAt: new Date(expires * 1000).toISOString(),
+    securityNote:
+      "Bunny Stream Embed View Token Authentication is enabled for this playback URL.",
   };
 }
 

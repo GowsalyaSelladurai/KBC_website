@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  validateIdentifier,
+  parsePositiveIntId,
   verifyCourseLearningAccess,
 } from "@/lib/learning/accessBoundary";
 import {
   completeLessonForStudent,
+  getCourseProgression,
   LearningRuleError,
 } from "@/lib/learning/progression";
+import {
+  assertWatchCompletionEligible,
+  WatchVerificationError,
+} from "@/lib/learning/watchVerification";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +20,7 @@ export async function POST(
   { params }: { params: { id: string; lessonId: string } },
 ) {
   try {
-    const lessonCheck = validateIdentifier(params.lessonId, "lessonId");
+    const lessonCheck = parsePositiveIntId(params.lessonId, "lessonId");
     if (lessonCheck.valid === false) {
       return NextResponse.json(
         { error: lessonCheck.error },
@@ -23,27 +28,7 @@ export async function POST(
       );
     }
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return NextResponse.json(
-        { error: "Invalid JSON request body." },
-        { status: 400 },
-      );
-    }
-
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
-      return NextResponse.json(
-        { error: "Request body must be a JSON object." },
-        { status: 400 },
-      );
-    }
-
-    const { studentKey } = body as { studentKey?: unknown };
-
     const access = await verifyCourseLearningAccess({
-      studentKey,
       courseId: params.id,
     });
 
@@ -54,9 +39,66 @@ export async function POST(
       );
     }
 
+    const progression = await getCourseProgression({
+      userId: access.userId,
+      courseId: access.numericCourseId,
+    });
+
+    const targetLesson = progression.modules
+      .flatMap((m) => m.lessons)
+      .find((l) => l.id === String(lessonCheck.value));
+
+    if (!targetLesson) {
+      return NextResponse.json(
+        { error: "Lesson not found in this published course." },
+        { status: 404 },
+      );
+    }
+
+    if (!targetLesson.isEligible) {
+      return NextResponse.json(
+        { error: "Lesson video is not ready for learning." },
+        { status: 409 },
+      );
+    }
+
+    if (!targetLesson.isUnlocked) {
+      return NextResponse.json(
+        { error: "Previous lesson must be completed before completing this lesson." },
+        { status: 403 },
+      );
+    }
+
+    if (!targetLesson.isCompleted) {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return NextResponse.json(
+          { error: "Watch verification token is required to complete this lesson." },
+          { status: 400 },
+        );
+      }
+
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return NextResponse.json(
+          { error: "Request body must be a JSON object." },
+          { status: 400 },
+        );
+      }
+
+      const { watchToken } = body as { watchToken?: unknown };
+      await assertWatchCompletionEligible({
+        token: watchToken,
+        userId: access.userId,
+        courseId: access.numericCourseId,
+        lessonId: lessonCheck.value,
+      });
+    }
+
     const result = await completeLessonForStudent({
-      studentKey: access.studentKey,
-      courseId: access.courseId,
+      userId: access.userId,
+      courseId: access.numericCourseId,
       lessonId: lessonCheck.value,
     });
 
@@ -65,7 +107,7 @@ export async function POST(
       accessMode: access.mode,
     });
   } catch (err) {
-    if (err instanceof LearningRuleError) {
+    if (err instanceof WatchVerificationError || err instanceof LearningRuleError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
     console.error("Failed to complete lesson:", err);

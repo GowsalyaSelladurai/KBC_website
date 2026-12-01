@@ -60,7 +60,7 @@ export class LearningRuleError extends Error {
 type DbClient = Prisma.TransactionClient | typeof prisma;
 
 type RawLesson = {
-  id: string;
+  id: number;
   title: string;
   description: string | null;
   sortOrder: number;
@@ -78,11 +78,12 @@ function isLessonEligibleForLearning(lesson: RawLesson): boolean {
   );
 }
 
-async function loadOrderedPublishedCourse(courseId: string, db: DbClient) {
+async function loadOrderedPublishedCourse(courseId: number, db: DbClient) {
   return db.course.findFirst({
     where: {
       id: courseId,
       status: "PUBLISHED",
+      active: true,
     },
     select: {
       id: true,
@@ -112,19 +113,45 @@ async function loadOrderedPublishedCourse(courseId: string, db: DbClient) {
   });
 }
 
+type CompletedLessonRecord = {
+  lessonId: number;
+  completed: boolean;
+  completedAt: Date | null;
+};
+
+async function getCompletedLessonRecords(
+  db: DbClient,
+  userId: number,
+  lessonIds: number[],
+): Promise<CompletedLessonRecord[]> {
+  if (lessonIds.length === 0) return [];
+  return db.videoProgress.findMany({
+    where: {
+      userId,
+      completed: true,
+      lessonId: { in: lessonIds },
+    },
+    select: {
+      lessonId: true,
+      completed: true,
+      completedAt: true,
+    },
+  });
+}
+
 function buildProgression(params: {
   course: NonNullable<Awaited<ReturnType<typeof loadOrderedPublishedCourse>>>;
-  studentKey: string;
-  completedRecords: Array<{ lessonId: string; completedAt: Date }>;
+  userId: number;
+  completedRecords: CompletedLessonRecord[];
 }): {
   progression: CourseProgressionResult;
   orderedLessons: LessonProgressionItem[];
 } {
-  const { course, studentKey, completedRecords } = params;
+  const { course, userId, completedRecords } = params;
 
-  const completedMap = new Map<string, Date>();
+  const completedMap = new Map<number, CompletedLessonRecord>();
   for (const row of completedRecords) {
-    completedMap.set(row.lessonId, row.completedAt);
+    completedMap.set(row.lessonId, row);
   }
 
   const orderedLessons: LessonProgressionItem[] = [];
@@ -138,8 +165,9 @@ function buildProgression(params: {
     const lessons: LessonProgressionItem[] = mod.lessons.map((lesson) => {
       totalLessons++;
       const isEligible = isLessonEligibleForLearning(lesson);
-      const completedAtDate = completedMap.get(lesson.id) ?? null;
-      const isCompleted = completedAtDate !== null;
+      const record = completedMap.get(lesson.id);
+      const isCompleted = Boolean(record?.completed);
+      const completedAtDate = isCompleted ? (record?.completedAt ?? null) : null;
 
       if (isEligible) {
         totalEligibleLessons++;
@@ -158,8 +186,8 @@ function buildProgression(params: {
           : "PREVIOUS_LESSON_INCOMPLETE";
 
       const item: LessonProgressionItem = {
-        id: lesson.id,
-        moduleId: mod.id,
+        id: String(lesson.id),
+        moduleId: String(mod.id),
         moduleTitle: mod.title,
         title: lesson.title,
         description: lesson.description,
@@ -188,7 +216,7 @@ function buildProgression(params: {
     });
 
     return {
-      id: mod.id,
+      id: String(mod.id),
       title: mod.title,
       sortOrder: mod.sortOrder,
       lessons,
@@ -202,9 +230,9 @@ function buildProgression(params: {
 
   return {
     progression: {
-      courseId: course.id,
+      courseId: String(course.id),
       courseTitle: course.title,
-      studentKey,
+      studentKey: String(userId),
       modules,
       currentUnlockableLesson,
       summary: {
@@ -220,8 +248,8 @@ function buildProgression(params: {
 }
 
 export async function getCourseProgression(params: {
-  studentKey: string;
-  courseId: string;
+  userId: number;
+  courseId: number;
   db?: DbClient;
 }): Promise<CourseProgressionResult> {
   const db = params.db ?? prisma;
@@ -231,34 +259,31 @@ export async function getCourseProgression(params: {
     throw new LearningRuleError(404, "Published course not found.");
   }
 
-  const completedRecords = await db.lessonProgress.findMany({
-    where: {
-      studentKey: params.studentKey,
-      courseId: course.id,
-      completed: true,
-    },
-    select: {
-      lessonId: true,
-      completedAt: true,
-    },
-  });
+  const courseLessonIds = course.modules.flatMap((mod) =>
+    mod.lessons.map((lesson) => lesson.id),
+  );
+  const completedRecords = await getCompletedLessonRecords(
+    db,
+    params.userId,
+    courseLessonIds,
+  );
 
   return buildProgression({
     course,
-    studentKey: params.studentKey,
+    userId: params.userId,
     completedRecords,
   }).progression;
 }
 
 export async function completeLessonForStudent(params: {
-  studentKey: string;
-  courseId: string;
-  lessonId: string;
+  userId: number;
+  courseId: number;
+  lessonId: number;
 }) {
   return prisma.$transaction(async (tx) => {
-    // Serialize progression writes per (studentKey, courseId) so simultaneous
+    // Serialize progression writes per (userId, courseId) so simultaneous
     // duplicate or adjacent-lesson requests cannot read stale completion state.
-    const lockKey = `kbc_learning:${params.studentKey}:${params.courseId}`;
+    const lockKey = `kbc_learning:${params.userId}:${params.courseId}`;
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
 
     const course = await loadOrderedPublishedCourse(params.courseId, tx);
@@ -289,25 +314,23 @@ export async function completeLessonForStudent(params: {
       );
     }
 
-    const completedRecords = await tx.lessonProgress.findMany({
-      where: {
-        studentKey: params.studentKey,
-        courseId: course.id,
-        completed: true,
-      },
-      select: {
-        lessonId: true,
-        completedAt: true,
-      },
-    });
+    const courseLessonIds = course.modules.flatMap((mod) =>
+      mod.lessons.map((lesson) => lesson.id),
+    );
+    const completedRecords = await getCompletedLessonRecords(
+      tx,
+      params.userId,
+      courseLessonIds,
+    );
 
     const { progression, orderedLessons } = buildProgression({
       course,
-      studentKey: params.studentKey,
+      userId: params.userId,
       completedRecords,
     });
 
-    const targetItem = orderedLessons.find((l) => l.id === params.lessonId);
+    const targetLessonIdStr = String(params.lessonId);
+    const targetItem = orderedLessons.find((l) => l.id === targetLessonIdStr);
     if (!targetItem) {
       throw new LearningRuleError(
         404,
@@ -331,25 +354,28 @@ export async function completeLessonForStudent(params: {
       );
     }
 
-    await tx.lessonProgress.upsert({
+    const now = new Date();
+    await tx.videoProgress.upsert({
       where: {
-        studentKey_courseId_lessonId: {
-          studentKey: params.studentKey,
-          courseId: course.id,
+        userId_lessonId: {
+          userId: params.userId,
           lessonId: params.lessonId,
         },
       },
       create: {
-        studentKey: params.studentKey,
-        courseId: course.id,
+        userId: params.userId,
         lessonId: params.lessonId,
         completed: true,
+        completedAt: now,
       },
-      update: {},
+      update: {
+        completed: true,
+        completedAt: now,
+      },
     });
 
     const updatedProgression = await getCourseProgression({
-      studentKey: params.studentKey,
+      userId: params.userId,
       courseId: course.id,
       db: tx,
     });
@@ -357,7 +383,7 @@ export async function completeLessonForStudent(params: {
     const completedLesson =
       updatedProgression.modules
         .flatMap((m) => m.lessons)
-        .find((l) => l.id === params.lessonId) ?? targetItem;
+        .find((l) => l.id === targetLessonIdStr) ?? targetItem;
 
     return {
       alreadyCompleted: false,
@@ -377,9 +403,9 @@ export type LessonPlaybackResult = {
 };
 
 export async function getLessonPlaybackForStudent(params: {
-  studentKey: string;
-  courseId: string;
-  lessonId: string;
+  userId: number;
+  courseId: number;
+  lessonId: number;
 }): Promise<LessonPlaybackResult> {
   const course = await loadOrderedPublishedCourse(params.courseId, prisma);
   if (!course) {
@@ -409,25 +435,23 @@ export async function getLessonPlaybackForStudent(params: {
     );
   }
 
-  const completedRecords = await prisma.lessonProgress.findMany({
-    where: {
-      studentKey: params.studentKey,
-      courseId: course.id,
-      completed: true,
-    },
-    select: {
-      lessonId: true,
-      completedAt: true,
-    },
-  });
+  const courseLessonIds = course.modules.flatMap((mod) =>
+    mod.lessons.map((lesson) => lesson.id),
+  );
+  const completedRecords = await getCompletedLessonRecords(
+    prisma,
+    params.userId,
+    courseLessonIds,
+  );
 
   const { orderedLessons } = buildProgression({
     course,
-    studentKey: params.studentKey,
+    userId: params.userId,
     completedRecords,
   });
 
-  const targetItem = orderedLessons.find((l) => l.id === params.lessonId);
+  const targetLessonIdStr = String(params.lessonId);
+  const targetItem = orderedLessons.find((l) => l.id === targetLessonIdStr);
   if (!targetItem) {
     throw new LearningRuleError(
       404,
@@ -445,9 +469,9 @@ export async function getLessonPlaybackForStudent(params: {
   const playback = getAuthorizedBunnyPlayback(foundLesson.bunnyVideoId!);
 
   return {
-    courseId: course.id,
+    courseId: String(course.id),
     courseTitle: course.title,
-    studentKey: params.studentKey,
+    studentKey: String(params.userId),
     lesson: targetItem,
     playback,
   };
