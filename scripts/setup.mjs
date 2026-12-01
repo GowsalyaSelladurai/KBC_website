@@ -1,19 +1,19 @@
 import pg from "pg";
 import bcrypt from "bcryptjs";
- 
+
 const c = new pg.Client({
   connectionString: process.env.DATABASE_URL,
 });
- 
+
 async function main() {
   await c.connect();
- 
+
   try {
     // Check whether courses already exist
     const { rows: [{ n }] } = await c.query(
       "SELECT COUNT(*)::int AS n FROM courses"
     );
- 
+
     // Seed courses only when the courses table is empty
     if (n === 0) {
       const seed = [
@@ -63,7 +63,7 @@ async function main() {
           ],
         ],
       ];
- 
+
       for (const [name, icon, days, price, lessons] of seed) {
         // Create course
         const { rows: [course] } = await c.query(
@@ -73,7 +73,7 @@ async function main() {
           RETURNING id`,
           [name, icon, days, price]
         );
- 
+
         // Create module
         const { rows: [module] } = await c.query(
           `INSERT INTO modules
@@ -82,7 +82,7 @@ async function main() {
           RETURNING id`,
           ["Course Curriculum", 1, course.id]
         );
- 
+
         // Create lessons/videos
         for (const [i, title] of lessons.entries()) {
           await c.query(
@@ -93,27 +93,27 @@ async function main() {
           );
         }
       }
- 
+
       console.log("Courses and lessons created successfully");
     } else {
       console.log("Courses already exist. Skipping course seeding.");
     }
- 
+
     // Create or update the primary (Super Administrator) account.
     // Extra admins are added with `npm run admin:create` — no code or .env change needed.
     const { ADMIN_EMAIL: email, ADMIN_PASSWORD: password } = process.env;
     const adminName = (process.env.ADMIN_NAME || "").trim();
- 
+
     if (email && password) {
       const passwordHash = await bcrypt.hash(password, 10);
- 
+
       const { rows: [existingAdmin] } = await c.query(
         `SELECT id FROM users
          WHERE LOWER(email) = LOWER($1)
          LIMIT 1`,
         [email]
       );
- 
+
       if (existingAdmin) {
         // ADMIN_NAME (optional) sets the display name; without it the stored name is left unchanged.
         await c.query(
@@ -127,7 +127,7 @@ async function main() {
            WHERE id = $2`,
           [passwordHash, existingAdmin.id, adminName]
         );
- 
+
         console.log("Admin account updated successfully");
       } else {
         await c.query(
@@ -136,21 +136,20 @@ async function main() {
           VALUES ($1, $2, $3, 'admin', 'super_admin', 'active', NOW(), NOW())`,
           [adminName || "Admin", email, passwordHash]
         );
- 
+
         console.log("Admin account created successfully");
       }
     } else {
       console.log("Admin credentials not configured. Skipping admin creation.");
     }
- 
+
     console.log("Database setup completed successfully");
   } finally {
     await c.end();
   }
 }
- 
+
 main().catch((error) => {
   console.error("Database setup failed:", error);
   process.exitCode = 1;
 });
- 

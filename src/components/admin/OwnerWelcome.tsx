@@ -3,8 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { Sparkles, CalendarDays } from "lucide-react";
+import { useAdminSession } from "./AdminSession";
 
 export default function OwnerWelcome() {
+  const admin = useAdminSession();
   const [greeting, setGreeting] = useState("Welcome");
   const [date, setDate] = useState("");
 
@@ -74,7 +76,7 @@ export default function OwnerWelcome() {
           {greeting}
           <br className="sm:hidden" />
           <span className="kbc-welcome-name">
-            {" "}Kavya!
+            {" "}{admin.name}!
           </span>
         </h1>
 

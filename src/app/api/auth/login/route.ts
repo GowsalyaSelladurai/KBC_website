@@ -1,9 +1,9 @@
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { route, ok, HttpError } from "@/lib/api";
-import { q } from "@/lib/db";
+import { q, pool } from "@/lib/db";
 import { createSession } from "@/lib/auth";
-import { isEmail, phoneKey } from "@/modules/auth";
+import { isEmail, phoneKey, isRemovedStudentIdentifier, STUDENT_REMOVED_MESSAGE } from "@/modules/auth";
 import { enrollmentAccessState } from "@/modules/enrollment";
 
 const S = z.object({
@@ -16,7 +16,7 @@ export const POST = route(async (req) => {
   const body = S.parse(await req.json());
   const id = body.identifier;
 
-  const cols = "id,name,role,status,password_hash";
+  const cols = "id,name,role,admin_role,status,password_hash";
   const [user] = isEmail(id)
     ? await q(`select ${cols} from users where lower(email)=lower($1)`, [id])
     : phoneKey(id).length >= 8
@@ -26,6 +26,11 @@ export const POST = route(async (req) => {
   // Account created by enrolment but not yet activated: tell the student what to do instead of "wrong password".
   if (user && user.role === "student" && user.status === "pending") {
     throw new HttpError(403, "Your account is not activated yet. Please verify your mobile number to activate it.", "NOT_ACTIVATED");
+  }
+
+  // No live account for these details: if they belonged to a student the admin removed, say so (checked on the server).
+  if (!user && body.expectedRole === "student" && (await isRemovedStudentIdentifier(pool, id))) {
+    throw new HttpError(403, STUDENT_REMOVED_MESSAGE, "STUDENT_REMOVED");
   }
 
   if (!user || !user.password_hash || !(await bcrypt.compare(body.password, user.password_hash))) {
@@ -49,5 +54,5 @@ export const POST = route(async (req) => {
   }
 
   await createSession(user.id, user.role);
-  return ok({ role: user.role, name: user.name });
+  return ok({ role: user.role, name: user.name, ...(user.role === "admin" ? { adminRole: user.admin_role } : {}) });
 });

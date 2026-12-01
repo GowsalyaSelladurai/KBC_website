@@ -9,6 +9,7 @@ import styles from "./dashboard.module.css";
 import DashboardAnimations from "@/components/admin/DashboardAnimations";
 import KBCIntro from "@/components/admin/KBCIntro";
 import GoldenFireCard from "@/components/admin/GoldenFireCard";
+import { useAdminSession } from "@/components/admin/AdminSession";
 
 type ModalType =
   | "Add student"
@@ -61,6 +62,9 @@ const chartData = {
 };
 
 export default function AdminDashboard() {
+  // Signed-in admin (same source as the sidebar profile block).
+  const admin = useAdminSession();
+
   // INTRO STATES
   const [introState, setIntroState] = useState<
     "checking" | "show" | "hidden"
@@ -263,7 +267,7 @@ export default function AdminDashboard() {
               </span>
 
               <span className="kbc-owner-name">
-                Kavya!
+                {admin.name}!
               </span>
             </h1>
 

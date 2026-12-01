@@ -41,6 +41,7 @@ export type UserMinAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   role: $Enums.UserRole | null
+  adminRole: $Enums.AdminRole | null
   sessionId: string | null
   status: $Enums.UserStatus | null
   phoneVerifiedAt: Date | null
@@ -57,6 +58,7 @@ export type UserMaxAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   role: $Enums.UserRole | null
+  adminRole: $Enums.AdminRole | null
   sessionId: string | null
   status: $Enums.UserStatus | null
   phoneVerifiedAt: Date | null
@@ -73,6 +75,7 @@ export type UserCountAggregateOutputType = {
   phone: number
   passwordHash: number
   role: number
+  adminRole: number
   sessionId: number
   status: number
   phoneVerifiedAt: number
@@ -99,6 +102,7 @@ export type UserMinAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  adminRole?: true
   sessionId?: true
   status?: true
   phoneVerifiedAt?: true
@@ -115,6 +119,7 @@ export type UserMaxAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  adminRole?: true
   sessionId?: true
   status?: true
   phoneVerifiedAt?: true
@@ -131,6 +136,7 @@ export type UserCountAggregateInputType = {
   phone?: true
   passwordHash?: true
   role?: true
+  adminRole?: true
   sessionId?: true
   status?: true
   phoneVerifiedAt?: true
@@ -234,6 +240,7 @@ export type UserGroupByOutputType = {
   phone: string | null
   passwordHash: string | null
   role: $Enums.UserRole
+  adminRole: $Enums.AdminRole | null
   sessionId: string | null
   status: $Enums.UserStatus
   phoneVerifiedAt: Date | null
@@ -273,6 +280,7 @@ export type UserWhereInput = {
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  adminRole?: Prisma.EnumAdminRoleNullableFilter<"User"> | $Enums.AdminRole | null
   sessionId?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -284,6 +292,7 @@ export type UserWhereInput = {
   videoProgress?: Prisma.VideoProgressListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   otpCodes?: Prisma.OtpCodeListRelationFilter
+  removedCredentials?: Prisma.RemovedCredentialListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -293,6 +302,7 @@ export type UserOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
+  adminRole?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,6 +314,7 @@ export type UserOrderByWithRelationInput = {
   videoProgress?: Prisma.VideoProgressOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   otpCodes?: Prisma.OtpCodeOrderByRelationAggregateInput
+  removedCredentials?: Prisma.RemovedCredentialOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -316,6 +327,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  adminRole?: Prisma.EnumAdminRoleNullableFilter<"User"> | $Enums.AdminRole | null
   sessionId?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -327,6 +339,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   videoProgress?: Prisma.VideoProgressListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   otpCodes?: Prisma.OtpCodeListRelationFilter
+  removedCredentials?: Prisma.RemovedCredentialListRelationFilter
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -336,6 +349,7 @@ export type UserOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
+  adminRole?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,6 +374,7 @@ export type UserScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+  adminRole?: Prisma.EnumAdminRoleNullableWithAggregatesFilter<"User"> | $Enums.AdminRole | null
   sessionId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -375,6 +390,7 @@ export type UserCreateInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -386,6 +402,7 @@ export type UserCreateInput = {
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -395,6 +412,7 @@ export type UserUncheckedCreateInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -406,6 +424,7 @@ export type UserUncheckedCreateInput = {
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUpdateInput = {
@@ -414,6 +433,7 @@ export type UserUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -425,6 +445,7 @@ export type UserUpdateInput = {
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -434,6 +455,7 @@ export type UserUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -445,6 +467,7 @@ export type UserUncheckedUpdateInput = {
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -454,6 +477,7 @@ export type UserCreateManyInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -469,6 +493,7 @@ export type UserUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -485,6 +510,7 @@ export type UserUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -501,6 +527,7 @@ export type UserCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  adminRole?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   phoneVerifiedAt?: Prisma.SortOrder
@@ -521,6 +548,7 @@ export type UserMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  adminRole?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   phoneVerifiedAt?: Prisma.SortOrder
@@ -537,6 +565,7 @@ export type UserMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  adminRole?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   phoneVerifiedAt?: Prisma.SortOrder
@@ -570,6 +599,10 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type EnumUserRoleFieldUpdateOperationsInput = {
   set?: $Enums.UserRole
+}
+
+export type NullableEnumAdminRoleFieldUpdateOperationsInput = {
+  set?: $Enums.AdminRole | null
 }
 
 export type EnumUserStatusFieldUpdateOperationsInput = {
@@ -650,12 +683,29 @@ export type UserUpdateOneRequiredWithoutOtpCodesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOtpCodesInput, Prisma.UserUpdateWithoutOtpCodesInput>, Prisma.UserUncheckedUpdateWithoutOtpCodesInput>
 }
 
+export type UserCreateNestedOneWithoutRemovedCredentialsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRemovedCredentialsInput, Prisma.UserUncheckedCreateWithoutRemovedCredentialsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemovedCredentialsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutRemovedCredentialsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRemovedCredentialsInput, Prisma.UserUncheckedCreateWithoutRemovedCredentialsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRemovedCredentialsInput
+  upsert?: Prisma.UserUpsertWithoutRemovedCredentialsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRemovedCredentialsInput, Prisma.UserUpdateWithoutRemovedCredentialsInput>, Prisma.UserUncheckedUpdateWithoutRemovedCredentialsInput>
+}
+
 export type UserCreateWithoutEnrollmentsInput = {
   name: string
   email: string
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -666,6 +716,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -675,6 +726,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -685,6 +737,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -709,6 +762,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -719,6 +773,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -728,6 +783,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -738,6 +794,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutVideoProgressInput = {
@@ -746,6 +803,7 @@ export type UserCreateWithoutVideoProgressInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -756,6 +814,7 @@ export type UserCreateWithoutVideoProgressInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutVideoProgressInput = {
@@ -765,6 +824,7 @@ export type UserUncheckedCreateWithoutVideoProgressInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -775,6 +835,7 @@ export type UserUncheckedCreateWithoutVideoProgressInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutVideoProgressInput = {
@@ -799,6 +860,7 @@ export type UserUpdateWithoutVideoProgressInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -809,6 +871,7 @@ export type UserUpdateWithoutVideoProgressInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVideoProgressInput = {
@@ -818,6 +881,7 @@ export type UserUncheckedUpdateWithoutVideoProgressInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -828,6 +892,7 @@ export type UserUncheckedUpdateWithoutVideoProgressInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -836,6 +901,7 @@ export type UserCreateWithoutPaymentsInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -846,6 +912,7 @@ export type UserCreateWithoutPaymentsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -855,6 +922,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -865,6 +933,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -889,6 +958,7 @@ export type UserUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -899,6 +969,7 @@ export type UserUpdateWithoutPaymentsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -908,6 +979,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -918,6 +990,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateWithoutOtpCodesInput = {
@@ -926,6 +999,7 @@ export type UserCreateWithoutOtpCodesInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -936,6 +1010,7 @@ export type UserCreateWithoutOtpCodesInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserUncheckedCreateWithoutOtpCodesInput = {
@@ -945,6 +1020,7 @@ export type UserUncheckedCreateWithoutOtpCodesInput = {
   phone?: string | null
   passwordHash?: string | null
   role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
   sessionId?: string | null
   status?: $Enums.UserStatus
   phoneVerifiedAt?: Date | string | null
@@ -955,6 +1031,7 @@ export type UserUncheckedCreateWithoutOtpCodesInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
 }
 
 export type UserCreateOrConnectWithoutOtpCodesInput = {
@@ -979,6 +1056,7 @@ export type UserUpdateWithoutOtpCodesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -989,6 +1067,7 @@ export type UserUpdateWithoutOtpCodesInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtpCodesInput = {
@@ -998,6 +1077,7 @@ export type UserUncheckedUpdateWithoutOtpCodesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1008,6 +1088,105 @@ export type UserUncheckedUpdateWithoutOtpCodesInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserCreateWithoutRemovedCredentialsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRemovedCredentialsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRemovedCredentialsInput, Prisma.UserUncheckedCreateWithoutRemovedCredentialsInput>
+}
+
+export type UserUpsertWithoutRemovedCredentialsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRemovedCredentialsInput, Prisma.UserUncheckedUpdateWithoutRemovedCredentialsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRemovedCredentialsInput, Prisma.UserUncheckedCreateWithoutRemovedCredentialsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRemovedCredentialsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRemovedCredentialsInput, Prisma.UserUncheckedUpdateWithoutRemovedCredentialsInput>
+}
+
+export type UserUpdateWithoutRemovedCredentialsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1020,6 +1199,7 @@ export type UserCountOutputType = {
   videoProgress: number
   payments: number
   otpCodes: number
+  removedCredentials: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1027,6 +1207,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   videoProgress?: boolean | UserCountOutputTypeCountVideoProgressArgs
   payments?: boolean | UserCountOutputTypeCountPaymentsArgs
   otpCodes?: boolean | UserCountOutputTypeCountOtpCodesArgs
+  removedCredentials?: boolean | UserCountOutputTypeCountRemovedCredentialsArgs
 }
 
 /**
@@ -1067,6 +1248,13 @@ export type UserCountOutputTypeCountOtpCodesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.OtpCodeWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRemovedCredentialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RemovedCredentialWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1075,6 +1263,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  adminRole?: boolean
   sessionId?: boolean
   status?: boolean
   phoneVerifiedAt?: boolean
@@ -1086,6 +1275,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   videoProgress?: boolean | Prisma.User$videoProgressArgs<ExtArgs>
   payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
+  removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1096,6 +1286,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  adminRole?: boolean
   sessionId?: boolean
   status?: boolean
   phoneVerifiedAt?: boolean
@@ -1112,6 +1303,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  adminRole?: boolean
   sessionId?: boolean
   status?: boolean
   phoneVerifiedAt?: boolean
@@ -1128,6 +1320,7 @@ export type UserSelectScalar = {
   phone?: boolean
   passwordHash?: boolean
   role?: boolean
+  adminRole?: boolean
   sessionId?: boolean
   status?: boolean
   phoneVerifiedAt?: boolean
@@ -1137,12 +1330,13 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "role" | "sessionId" | "status" | "phoneVerifiedAt" | "emailVerifiedAt" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "role" | "adminRole" | "sessionId" | "status" | "phoneVerifiedAt" | "emailVerifiedAt" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   videoProgress?: boolean | Prisma.User$videoProgressArgs<ExtArgs>
   payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
+  removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1155,6 +1349,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     videoProgress: Prisma.$VideoProgressPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     otpCodes: Prisma.$OtpCodePayload<ExtArgs>[]
+    removedCredentials: Prisma.$RemovedCredentialPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1163,6 +1358,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     phone: string | null
     passwordHash: string | null
     role: $Enums.UserRole
+    adminRole: $Enums.AdminRole | null
     sessionId: string | null
     status: $Enums.UserStatus
     phoneVerifiedAt: Date | null
@@ -1568,6 +1764,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   videoProgress<T extends Prisma.User$videoProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$videoProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.User$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   otpCodes<T extends Prisma.User$otpCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$otpCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OtpCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  removedCredentials<T extends Prisma.User$removedCredentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$removedCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RemovedCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1603,6 +1800,7 @@ export interface UserFieldRefs {
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
+  readonly adminRole: Prisma.FieldRef<"User", 'AdminRole'>
   readonly sessionId: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly phoneVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -2091,6 +2289,30 @@ export type User$otpCodesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.OtpCodeScalarFieldEnum | Prisma.OtpCodeScalarFieldEnum[]
+}
+
+/**
+ * User.removedCredentials
+ */
+export type User$removedCredentialsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RemovedCredential
+   */
+  select?: Prisma.RemovedCredentialSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RemovedCredential
+   */
+  omit?: Prisma.RemovedCredentialOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RemovedCredentialInclude<ExtArgs> | null
+  where?: Prisma.RemovedCredentialWhereInput
+  orderBy?: Prisma.RemovedCredentialOrderByWithRelationInput | Prisma.RemovedCredentialOrderByWithRelationInput[]
+  cursor?: Prisma.RemovedCredentialWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RemovedCredentialScalarFieldEnum | Prisma.RemovedCredentialScalarFieldEnum[]
 }
 
 /**

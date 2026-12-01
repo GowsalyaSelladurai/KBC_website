@@ -13,9 +13,15 @@ export async function createSession(uid: number, role: string) {
 }
 export async function getUser() {
   const t = cookies().get("kbc")?.value; if (!t) return null;
-  try { const { payload } = await jwtVerify(t, key()); const [u] = await q("select id,name,email,phone,role,status,session_id from users where id=$1", [payload.sub]); return u && u.status === "active" && u.session_id === payload.sid ? u : null; } catch { return null; }
+  try { const { payload } = await jwtVerify(t, key()); const [u] = await q("select id,name,email,phone,role,admin_role,status,session_id from users where id=$1", [payload.sub]); return u && u.status === "active" && u.session_id === payload.sid ? u : null; } catch { return null; }
 }
 export async function requireUser(admin = false) {
   const u = await getUser(); if (!u) throw new HttpError(401, "Please log in again");
   if (admin && u.role !== "admin") throw new HttpError(403, "Admins only"); return u;
+}
+// Creating / listing other admin accounts is limited to Super Administrators.
+export async function requireSuperAdmin() {
+  const u = await requireUser(true);
+  if (u.admin_role !== "super_admin") throw new HttpError(403, "Only a Super Administrator can manage admin accounts");
+  return u;
 }

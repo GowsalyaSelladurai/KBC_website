@@ -63,7 +63,8 @@ export const ModelName = {
   LiveRecording: 'LiveRecording',
   LiveAttendance: 'LiveAttendance',
   Payment: 'Payment',
-  OtpCode: 'OtpCode'
+  OtpCode: 'OtpCode',
+  RemovedCredential: 'RemovedCredential'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -89,6 +90,7 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
+  adminRole: 'adminRole',
   sessionId: 'sessionId',
   status: 'status',
   phoneVerifiedAt: 'phoneVerifiedAt',
@@ -335,6 +337,16 @@ export const OtpCodeScalarFieldEnum = {
 } as const
 
 export type OtpCodeScalarFieldEnum = (typeof OtpCodeScalarFieldEnum)[keyof typeof OtpCodeScalarFieldEnum]
+
+
+export const RemovedCredentialScalarFieldEnum = {
+  id: 'id',
+  identifierHash: 'identifierHash',
+  removedAt: 'removedAt',
+  removedById: 'removedById'
+} as const
+
+export type RemovedCredentialScalarFieldEnum = (typeof RemovedCredentialScalarFieldEnum)[keyof typeof RemovedCredentialScalarFieldEnum]
 
 
 export const SortOrder = {

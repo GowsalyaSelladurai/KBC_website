@@ -151,6 +151,7 @@ model User {
   videoProgress VideoProgress[]
   payments      Payment[]
   otpCodes      OtpCode[]
+  removedCredentials RemovedCredential[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz

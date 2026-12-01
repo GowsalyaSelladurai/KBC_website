@@ -404,7 +404,8 @@ export const ModelName = {
   LiveRecording: 'LiveRecording',
   LiveAttendance: 'LiveAttendance',
   Payment: 'Payment',
-  OtpCode: 'OtpCode'
+  OtpCode: 'OtpCode',
+  RemovedCredential: 'RemovedCredential'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "course" | "courseLearningPoint" | "module" | "lesson" | "enrollment" | "videoProgress" | "liveClass" | "recording" | "liveClassSeries" | "liveSession" | "liveRecording" | "liveAttendance" | "payment" | "otpCode"
+    modelProps: "user" | "course" | "courseLearningPoint" | "module" | "lesson" | "enrollment" | "videoProgress" | "liveClass" | "recording" | "liveClassSeries" | "liveSession" | "liveRecording" | "liveAttendance" | "payment" | "otpCode" | "removedCredential"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1534,6 +1535,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RemovedCredential: {
+      payload: Prisma.$RemovedCredentialPayload<ExtArgs>
+      fields: Prisma.RemovedCredentialFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RemovedCredentialFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RemovedCredentialFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        findFirst: {
+          args: Prisma.RemovedCredentialFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RemovedCredentialFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        findMany: {
+          args: Prisma.RemovedCredentialFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>[]
+        }
+        create: {
+          args: Prisma.RemovedCredentialCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        createMany: {
+          args: Prisma.RemovedCredentialCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RemovedCredentialCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>[]
+        }
+        delete: {
+          args: Prisma.RemovedCredentialDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        update: {
+          args: Prisma.RemovedCredentialUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        deleteMany: {
+          args: Prisma.RemovedCredentialDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RemovedCredentialUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RemovedCredentialUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>[]
+        }
+        upsert: {
+          args: Prisma.RemovedCredentialUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RemovedCredentialPayload>
+        }
+        aggregate: {
+          args: Prisma.RemovedCredentialAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRemovedCredential>
+        }
+        groupBy: {
+          args: Prisma.RemovedCredentialGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RemovedCredentialGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RemovedCredentialCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RemovedCredentialCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1580,6 +1655,7 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
+  adminRole: 'adminRole',
   sessionId: 'sessionId',
   status: 'status',
   phoneVerifiedAt: 'phoneVerifiedAt',
@@ -1828,6 +1904,16 @@ export const OtpCodeScalarFieldEnum = {
 export type OtpCodeScalarFieldEnum = (typeof OtpCodeScalarFieldEnum)[keyof typeof OtpCodeScalarFieldEnum]
 
 
+export const RemovedCredentialScalarFieldEnum = {
+  id: 'id',
+  identifierHash: 'identifierHash',
+  removedAt: 'removedAt',
+  removedById: 'removedById'
+} as const
+
+export type RemovedCredentialScalarFieldEnum = (typeof RemovedCredentialScalarFieldEnum)[keyof typeof RemovedCredentialScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1897,6 +1983,20 @@ export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'UserRole[]'
  */
 export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AdminRole'
+ */
+export type EnumAdminRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminRole'>
+    
+
+
+/**
+ * Reference to a field of type 'AdminRole[]'
+ */
+export type ListEnumAdminRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminRole[]'>
     
 
 
@@ -2246,6 +2346,7 @@ export type GlobalOmitConfig = {
   liveAttendance?: Prisma.LiveAttendanceOmit
   payment?: Prisma.PaymentOmit
   otpCode?: Prisma.OtpCodeOmit
+  removedCredential?: Prisma.RemovedCredentialOmit
 }
 
 /* Types for Logging */

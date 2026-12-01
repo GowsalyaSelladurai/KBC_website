@@ -119,3 +119,8 @@ export type Payment = Prisma.PaymentModel
  * 
  */
 export type OtpCode = Prisma.OtpCodeModel
+/**
+ * Model RemovedCredential
+ * 
+ */
+export type RemovedCredential = Prisma.RemovedCredentialModel
