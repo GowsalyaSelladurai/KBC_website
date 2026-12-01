@@ -1,21 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  validateIdentifier,
+  parsePositiveIntId,
   verifyCourseLearningAccess,
 } from "@/lib/learning/accessBoundary";
 import {
   getLessonPlaybackForStudent,
   LearningRuleError,
 } from "@/lib/learning/progression";
+import { createInitialWatchSession } from "@/lib/learning/watchVerification";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { id: string; lessonId: string } },
 ) {
   try {
-    const lessonCheck = validateIdentifier(params.lessonId, "lessonId");
+    const lessonCheck = parsePositiveIntId(params.lessonId, "lessonId");
     if (lessonCheck.valid === false) {
       return NextResponse.json(
         { error: lessonCheck.error },
@@ -23,9 +24,7 @@ export async function GET(
       );
     }
 
-    const studentKey = request.nextUrl.searchParams.get("studentKey");
     const access = await verifyCourseLearningAccess({
-      studentKey,
       courseId: params.id,
     });
 
@@ -37,13 +36,21 @@ export async function GET(
     }
 
     const result = await getLessonPlaybackForStudent({
-      studentKey: access.studentKey,
-      courseId: access.courseId,
+      userId: access.userId,
+      courseId: access.numericCourseId,
       lessonId: lessonCheck.value,
+    });
+
+    const watchVerification = await createInitialWatchSession({
+      userId: access.userId,
+      courseId: access.numericCourseId,
+      lessonId: lessonCheck.value,
+      durationSeconds: result.lesson.durationSeconds,
     });
 
     return NextResponse.json({
       ...result,
+      watchVerification,
       accessMode: access.mode,
     });
   } catch (err) {

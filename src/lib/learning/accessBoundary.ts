@@ -1,3 +1,4 @@
+import { getUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export type LearningValidationError = {
@@ -18,9 +19,11 @@ export type AccessDenialReason =
 export type CourseAccessCheckResult =
   | {
       allowed: true;
-      mode: "development-unauthenticated" | "authenticated-enrolled";
+      mode: "authenticated-enrolled";
       studentKey: string;
+      userId: number;
       courseId: string;
+      numericCourseId: number;
       warning: string;
     }
   | {
@@ -30,21 +33,8 @@ export type CourseAccessCheckResult =
       error: string;
     };
 
-/**
- * Integration boundary interface for future authentication, payment, and
- * enrollment verification (handled by the colleague's module).
- *
- * Integration contract when colleague's module is ready:
- * 1. Extract and verify authenticated student identity from session/JWT
- *    (return `401` with `reason: "UNAUTHENTICATED"` if missing/invalid).
- * 2. Verify active course enrollment and verified payment status
- *    (return `403` with `NOT_ENROLLED`, `PAYMENT_REQUIRED`,
- *     `ENROLLMENT_EXPIRED`, or `ENROLLMENT_CANCELLED` as applicable).
- * 3. Verify course availability (`PUBLISHED`).
- * 4. Return `{ allowed: true, mode: "authenticated-enrolled", studentKey: authenticatedStudentId, courseId, warning: "" }`.
- */
 export type CourseAccessVerifier = (params: {
-  studentKey: unknown;
+  studentKey?: unknown;
   courseId: unknown;
 }) => Promise<CourseAccessCheckResult>;
 
@@ -74,27 +64,81 @@ export function validateIdentifier(
   return { valid: true, value: trimmed };
 }
 
-/**
- * Current Step 2 boundary implementation:
- * - Validates `studentKey` and `courseId` formats.
- * - Verifies that the target course exists and is PUBLISHED.
- * - Does NOT authenticate the student or verify enrollment/payment yet.
- */
-export const verifyCourseLearningAccess: CourseAccessVerifier = async ({
-  studentKey,
-  courseId,
-}) => {
-  const studentCheck = validateIdentifier(studentKey, "studentKey");
-  if (studentCheck.valid === false) {
+export function parsePositiveIntId(
+  raw: unknown,
+  label: string,
+): { valid: true; value: number } | LearningValidationError {
+  if (typeof raw === "number") {
+    if (!Number.isInteger(raw) || raw <= 0) {
+      return {
+        valid: false,
+        status: 400,
+        error: `${label} must be a positive integer.`,
+      };
+    }
+    return { valid: true, value: raw };
+  }
+
+  if (typeof raw !== "string") {
     return {
-      allowed: false,
-      status: studentCheck.status,
-      reason: "INVALID_INPUT",
-      error: studentCheck.error,
+      valid: false,
+      status: 400,
+      error: `${label} must be a positive integer.`,
     };
   }
 
-  const courseCheck = validateIdentifier(courseId, "courseId");
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      valid: false,
+      status: 400,
+      error: `${label} is invalid.`,
+    };
+  }
+
+  const parsed = Number(trimmed);
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) {
+    return {
+      valid: false,
+      status: 400,
+      error: `${label} is invalid.`,
+    };
+  }
+
+  return { valid: true, value: parsed };
+}
+
+/**
+ * Server-side course learning access boundary:
+ * 1. Authenticates the current user via `getUser()`.
+ * 2. Parses `courseId` as a positive integer matching Prisma `Course.id`.
+ * 3. Verifies the target course exists, is `PUBLISHED`, and is `active`.
+ * 4. Verifies the authenticated user has a `PAID`, unexpired `Enrollment` for the course.
+ */
+export const verifyCourseLearningAccess: CourseAccessVerifier = async ({
+  courseId,
+}) => {
+  const user = await getUser();
+  if (!user) {
+    return {
+      allowed: false,
+      status: 401,
+      reason: "UNAUTHENTICATED",
+      error: "Authentication required. Please log in to access this course.",
+    };
+  }
+
+  const userIdCheck = parsePositiveIntId(user.id, "userId");
+  if (userIdCheck.valid === false) {
+    return {
+      allowed: false,
+      status: 401,
+      reason: "UNAUTHENTICATED",
+      error: "Authenticated user session is invalid.",
+    };
+  }
+
+  const courseCheck = parsePositiveIntId(courseId, "courseId");
   if (courseCheck.valid === false) {
     return {
       allowed: false,
@@ -108,6 +152,7 @@ export const verifyCourseLearningAccess: CourseAccessVerifier = async ({
     where: {
       id: courseCheck.value,
       status: "PUBLISHED",
+      active: true,
     },
     select: { id: true },
   });
@@ -121,12 +166,55 @@ export const verifyCourseLearningAccess: CourseAccessVerifier = async ({
     };
   }
 
+  const enrollment = await prisma.enrollment.findUnique({
+    where: {
+      userId_courseId: {
+        userId: userIdCheck.value,
+        courseId: course.id,
+      },
+    },
+    select: {
+      id: true,
+      userId: true,
+      paymentStatus: true,
+      expiresAt: true,
+    },
+  });
+
+  if (!enrollment || enrollment.userId !== userIdCheck.value) {
+    return {
+      allowed: false,
+      status: 403,
+      reason: "NOT_ENROLLED",
+      error: "You are not enrolled in this course.",
+    };
+  }
+
+  if (enrollment.paymentStatus !== "PAID") {
+    return {
+      allowed: false,
+      status: 403,
+      reason: "PAYMENT_REQUIRED",
+      error: "Paid enrollment is required to access this course.",
+    };
+  }
+
+  if (enrollment.expiresAt.getTime() <= Date.now()) {
+    return {
+      allowed: false,
+      status: 403,
+      reason: "ENROLLMENT_EXPIRED",
+      error: "Your enrollment for this course has expired.",
+    };
+  }
+
   return {
     allowed: true,
-    mode: "development-unauthenticated",
-    studentKey: studentCheck.value,
-    courseId: courseCheck.value,
-    warning:
-      "Development boundary only: studentKey is unauthenticated and enrollment is not verified.",
+    mode: "authenticated-enrolled",
+    studentKey: String(userIdCheck.value),
+    userId: userIdCheck.value,
+    courseId: String(course.id),
+    numericCourseId: course.id,
+    warning: "",
   };
 };

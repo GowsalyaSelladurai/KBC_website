@@ -4,6 +4,7 @@ import EnrollButton from "@/components/EnrollButton";
 import PublicCurriculumPreview, {
   type PublicPreviewModule,
 } from "@/components/PublicCurriculumPreview";
+import { getUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export default async function CourseDetail({
   }
 
   const course = await prisma.course.findFirst({
-    where: { id: courseId, status: "PUBLISHED" },
+    where: { id: courseId, status: "PUBLISHED", active: true },
     select: {
       id: true,
       courseCode: true,
@@ -59,6 +60,20 @@ export default async function CourseDetail({
   });
 
   if (!course) notFound();
+
+  const user = await getUser();
+  const activeEnrollment =
+    user && Number.isInteger(Number(user.id)) && Number(user.id) > 0
+      ? await prisma.enrollment.findFirst({
+          where: {
+            userId: Number(user.id),
+            courseId: course.id,
+            paymentStatus: "PAID",
+            expiresAt: { gt: new Date() },
+          },
+          select: { id: true },
+        })
+      : null;
 
   const moduleCount = course.modules.length;
   const lessonCount = course.modules.reduce(
@@ -211,14 +226,28 @@ export default async function CourseDetail({
             )}
           </div>
 
-          <EnrollButton
-            course={{
-              id: course.id,
-              name: course.title,
-              days: course.durationDays,
-              price: Number(course.price),
-            }}
-          />
+          {activeEnrollment ? (
+            <div className="space-y-2.5">
+              <p className="text-xs text-emerald-300">
+                You have active access to this course.
+              </p>
+              <Link
+                href={`/learn/${course.id}`}
+                className="btn block w-full text-center"
+              >
+                Continue Learning →
+              </Link>
+            </div>
+          ) : (
+            <EnrollButton
+              course={{
+                id: course.id,
+                name: course.title,
+                days: course.durationDays,
+                price: Number(course.price),
+              }}
+            />
+          )}
         </aside>
       </div>
     </div>

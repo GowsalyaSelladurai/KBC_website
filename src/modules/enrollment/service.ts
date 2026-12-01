@@ -15,13 +15,14 @@ async function loadCourse(db: Db, id: number) {
 
 /** Adds or renews ONE enrollment row. Other courses of the same student are never touched. */
 async function upsertEnrollment(c: Db, p: { userId: number; course: any; source: "online" | "staff"; paymentStatus: "paid" | "pending"; paymentId: number | null; paymentRef: string | null }) {
-  const { rows: [e] } = await c.query(`insert into enrollments(user_id,course_id,source,payment_status,payment_ref,payment_id,enrolled_at,expires_at)
-    values($1,$2,$3,$4::text,$5,$6,now(),case when $4::text='paid' then now()+make_interval(days=>$7::int) else now() end)
+  const { rows: [e] } = await c.query(`insert into enrollments(user_id,course_id,source,payment_status,payment_ref,payment_id,enrolled_at,expires_at,updated_at)
+    values($1,$2,$3,$4::payment_status,$5,$6,now(),case when $4::payment_status='paid' then now()+make_interval(days=>$7::int) else now() end,now())
     on conflict(user_id,course_id) do update set
       source=excluded.source, payment_ref=excluded.payment_ref, payment_id=excluded.payment_id,
       payment_status=case when enrollments.payment_status='paid' then 'paid' else excluded.payment_status end,
       enrolled_at=case when enrollments.payment_status='paid' and enrollments.expires_at>now() then enrollments.enrolled_at else now() end,
-      expires_at=case when enrollments.payment_status='paid' and enrollments.expires_at>now() then enrollments.expires_at+make_interval(days=>$7::int) else excluded.expires_at end
+      expires_at=case when enrollments.payment_status='paid' and enrollments.expires_at>now() then enrollments.expires_at+make_interval(days=>$7::int) else excluded.expires_at end,
+      updated_at=now()
     returning id,payment_status,expires_at`, [p.userId, p.course.id, p.source, p.paymentStatus, p.paymentRef, p.paymentId, p.course.duration_days]);
   return e;
 }

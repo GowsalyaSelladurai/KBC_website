@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LessonVideoUploader from "./LessonVideoUploader";
-import {
-  detectVideoDuration,
-  formatVideoDuration,
-} from "@/lib/videoDuration";
+import { detectVideoDuration, formatVideoDuration } from "@/lib/videoDuration";
 
 type Lesson = {
   id: string;
@@ -49,35 +46,34 @@ const VIDEO_STATUS_META: Record<
 > = {
   READY: {
     label: "Video ready",
-    pillClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    dotClass: "bg-emerald-400",
+    pillClass: "border-emerald-500/30 bg-emerald-50 text-emerald-800",
+    dotClass: "bg-emerald-500",
     actionLabel: "Preview Video",
     actionClass:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+      "border-emerald-500/30 bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
   },
   PROCESSING: {
     label: "Preparing",
-    pillClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    dotClass: "bg-amber-400 animate-pulse",
+    pillClass: "border-amber-500/35 bg-amber-50 text-amber-800",
+    dotClass: "bg-amber-500 animate-pulse",
     actionLabel: "View Status",
     actionClass:
-      "border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20",
+      "border-amber-500/35 bg-amber-50 text-amber-800 hover:bg-amber-100",
   },
   FAILED: {
     label: "Needs retry",
-    pillClass: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-    dotClass: "bg-rose-400",
+    pillClass: "border-rose-300 bg-rose-50 text-rose-700",
+    dotClass: "bg-rose-500",
     actionLabel: "Retry Video",
-    actionClass:
-      "border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20",
+    actionClass: "border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100",
   },
   NOT_UPLOADED: {
     label: "No video",
-    pillClass: "border-[#3a3025] bg-[#161412] text-[#9b9488]",
-    dotClass: "bg-[#6d665c]",
+    pillClass: "border-[#C9A45C]/30 bg-[#FAF5ED] text-[#6B6153]",
+    dotClass: "bg-[#8A7F70]",
     actionLabel: "Upload Video",
     actionClass:
-      "border-[#c9a66a]/45 bg-[#c9a66a]/15 text-[#f4e5c5] hover:bg-[#c9a66a]/25",
+      "border-[#C9A45C]/45 bg-[#EFE8A8]/55 text-[#5D4218] hover:bg-[#EFE8A8]",
   },
 };
 
@@ -385,7 +381,8 @@ export default function CurriculumManager({
         const updatedData = await updateResponse.json();
         if (!updateResponse.ok) {
           throw new Error(
-            updatedData.error || "Lesson created, but settings could not be saved.",
+            updatedData.error ||
+              "Lesson created, but settings could not be saved.",
           );
         }
 
@@ -440,7 +437,8 @@ export default function CurriculumManager({
     ).length;
     const totalSeconds = allLessons.reduce(
       (sum, l) =>
-        sum + (l.durationSeconds && l.durationSeconds > 0 ? l.durationSeconds : 0),
+        sum +
+        (l.durationSeconds && l.durationSeconds > 0 ? l.durationSeconds : 0),
       0,
     );
 
@@ -469,21 +467,21 @@ export default function CurriculumManager({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#2a241d] bg-[#121110] p-8 text-center text-sm text-[#9b9488]">
+      <div className="rounded-2xl border border-[#C9A45C]/30 bg-white/80 p-8 text-center text-sm text-[#6B6153] shadow-sm backdrop-blur-xl">
         Loading curriculum...
       </div>
     );
   }
 
   return (
-    <section className="space-y-5">
+    <section className="space-y-5 text-[#121414]">
       {/* Compact Header & Add Module Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-[#2a241d] bg-[#121110] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#C9A45C]/35 bg-white/80 p-5 shadow-[0_8px_24px_rgba(18,20,20,0.05)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-serif text-xl font-medium text-[#f4e5c5]">
+          <h2 className="font-serif text-xl font-semibold text-[#121414]">
             Course Curriculum
           </h2>
-          <p className="mt-1 text-xs text-[#8a857b]">
+          <p className="mt-1 text-xs text-[#6B6153]">
             {summary.modulesCount}{" "}
             {summary.modulesCount === 1 ? "Module" : "Modules"} ·{" "}
             {summary.lessonsCount}{" "}
@@ -491,13 +489,13 @@ export default function CurriculumManager({
             {summary.lessonsCount > 0 && (
               <>
                 {" · "}
-                <span className="text-emerald-300">
+                <span className="font-medium text-emerald-700">
                   {summary.ready} Ready
                 </span>
                 {summary.processing > 0 && (
                   <>
                     {" · "}
-                    <span className="text-amber-300">
+                    <span className="font-medium text-amber-700">
                       {summary.processing} Preparing
                     </span>
                   </>
@@ -518,13 +516,13 @@ export default function CurriculumManager({
               if (e.key === "Enter") addModule();
             }}
             placeholder="New module title..."
-            className="flex-1 rounded-xl border border-[#2e2720] bg-[#0b0c0c] px-3.5 py-2 text-xs text-[#f4e5c5] outline-none transition placeholder:text-[#5e574d] focus:border-[#c9a66a]"
+            className="flex-1 rounded-xl border border-[#C9A45C]/30 bg-white/90 px-3.5 py-2 text-xs text-[#121414] outline-none transition placeholder:text-[#8A7F70] focus:border-[#C9A45C] focus:ring-2 focus:ring-[#EFE8A8]/50"
           />
           <button
             type="button"
             disabled={saving}
             onClick={addModule}
-            className="shrink-0 rounded-xl bg-gradient-to-r from-[#d5a45a] to-[#f0cf91] px-4 py-2 text-xs font-semibold text-[#1a140d] transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50"
+            className="shrink-0 rounded-[10px] border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-4 py-2 text-xs font-bold text-[#121414] shadow-[0_3px_10px_rgba(201,164,92,0.18)] transition hover:from-[#EFE8A8] hover:to-white active:scale-[0.98] disabled:opacity-50"
           >
             + Add Module
           </button>
@@ -532,16 +530,16 @@ export default function CurriculumManager({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-500/25 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
           {error}
         </div>
       )}
 
       {/* Module List */}
       {modules.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#3a3025] bg-[#11100f] p-10 text-center">
-          <p className="text-sm text-[#cfc6b8]">No modules yet</p>
-          <p className="mt-1 text-xs text-[#7a7469]">
+        <div className="rounded-2xl border border-dashed border-[#C9A45C]/45 bg-white/70 p-10 text-center backdrop-blur-xl">
+          <p className="text-sm font-medium text-[#121414]">No modules yet</p>
+          <p className="mt-1 text-xs text-[#6B6153]">
             Add your first module above to begin organizing lessons and videos.
           </p>
         </div>
@@ -563,7 +561,7 @@ export default function CurriculumManager({
             return (
               <div
                 key={module.id}
-                className="overflow-hidden rounded-2xl border border-[#2a241d] bg-[#11100f] transition-colors hover:border-[#3d3224]"
+                className="overflow-hidden rounded-2xl border border-[#C9A45C]/35 bg-white/80 shadow-[0_6px_20px_rgba(18,20,20,0.04)] backdrop-blur-xl transition-colors hover:border-[#C9A45C]/65"
               >
                 {/* Module Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
@@ -572,28 +570,28 @@ export default function CurriculumManager({
                     onClick={() => toggleModule(module.id)}
                     className="flex min-w-0 flex-1 items-center gap-3 text-left"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#c9a66a]/30 bg-[#c9a66a]/10 text-xs font-semibold text-[#d8b16d]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C9A45C]/40 bg-[#EFE8A8]/55 text-xs font-bold text-[#5D4218]">
                       {String(moduleIndex + 1).padStart(2, "0")}
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-[#f4e5c5]">
+                      <p className="truncate text-sm font-semibold text-[#121414]">
                         {module.title}
                       </p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[#7a7469]">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-[#6B6153]">
                         <span>
                           {modLessons} {modLessons === 1 ? "Lesson" : "Lessons"}
                         </span>
                         {modLessons > 0 && (
                           <>
                             <span>·</span>
-                            <span className="text-emerald-300/90">
+                            <span className="font-medium text-emerald-700">
                               {modReady} Ready
                             </span>
                             {modProcessing > 0 && (
                               <>
                                 <span>·</span>
-                                <span className="text-amber-300/90">
+                                <span className="font-medium text-amber-700">
                                   {modProcessing} Preparing
                                 </span>
                               </>
@@ -608,9 +606,9 @@ export default function CurriculumManager({
                         )}
                       </div>
                       {modLessons > 0 && (
-                        <div className="mt-1.5 h-1 w-full max-w-[200px] overflow-hidden rounded-full bg-[#1e1a16]">
+                        <div className="mt-1.5 h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-[#E8D8C5]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#c9a66a] to-emerald-400 transition-all duration-500"
+                            className="h-full rounded-full bg-gradient-to-r from-[#C9A45C] to-emerald-500 transition-all duration-500"
                             style={{ width: `${readyPercent}%` }}
                           />
                         </div>
@@ -622,7 +620,7 @@ export default function CurriculumManager({
                     <button
                       type="button"
                       onClick={() => openAddLesson(module.id)}
-                      className="rounded-lg border border-[#c9a66a]/40 bg-[#c9a66a]/10 px-2.5 py-1.5 text-xs font-medium text-[#e5be75] transition hover:bg-[#c9a66a]/20"
+                      className="rounded-lg border border-[#C9A45C]/45 bg-[#FAF5ED] px-2.5 py-1.5 text-xs font-semibold text-[#5D4218] transition hover:bg-[#EFE8A8]/60"
                     >
                       + Lesson
                     </button>
@@ -632,7 +630,7 @@ export default function CurriculumManager({
                         setEditingModuleId(module.id);
                         setEditingModuleTitle(module.title);
                       }}
-                      className="rounded-lg px-2.5 py-1.5 text-xs text-[#9b9488] transition hover:bg-white/5 hover:text-[#e8dfd1]"
+                      className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#6B6153] transition hover:bg-[#FAF5ED] hover:text-[#121414]"
                     >
                       Rename
                     </button>
@@ -640,15 +638,17 @@ export default function CurriculumManager({
                       type="button"
                       disabled={saving}
                       onClick={() => deleteModule(module.id)}
-                      className="rounded-lg px-2.5 py-1.5 text-xs text-rose-300/80 transition hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50"
+                      className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
                     >
                       Delete
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleModule(module.id)}
-                      aria-label={isExpanded ? "Collapse module" : "Expand module"}
-                      className="ml-1 flex h-7 w-7 items-center justify-center rounded-lg text-xs text-[#8a857b] transition hover:bg-white/5 hover:text-[#c9a66a]"
+                      aria-label={
+                        isExpanded ? "Collapse module" : "Expand module"
+                      }
+                      className="ml-1 flex h-7 w-7 items-center justify-center rounded-lg text-xs text-[#6B6153] transition hover:bg-[#FAF5ED] hover:text-[#121414]"
                     >
                       {isExpanded ? "−" : "+"}
                     </button>
@@ -657,7 +657,7 @@ export default function CurriculumManager({
 
                 {/* Inline Rename Module */}
                 {editingModuleId === module.id && (
-                  <div className="animate-kbc-in border-t border-[#211d18] bg-[#0c0c0b] px-4 py-3 sm:px-5">
+                  <div className="animate-kbc-in border-t border-[#E8D8C5] bg-[#FAF5ED] px-4 py-3 sm:px-5">
                     <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         autoFocus
@@ -666,14 +666,14 @@ export default function CurriculumManager({
                         onKeyDown={(e) => {
                           if (e.key === "Enter") saveModule(module.id);
                         }}
-                        className="flex-1 rounded-xl border border-[#3a3025] bg-[#121110] px-3 py-2 text-xs text-[#f4e5c5] outline-none focus:border-[#c9a66a]"
+                        className="flex-1 rounded-xl border border-[#C9A45C]/35 bg-white px-3 py-2 text-xs text-[#121414] outline-none focus:border-[#C9A45C]"
                       />
                       <div className="flex gap-2">
                         <button
                           type="button"
                           onClick={() => saveModule(module.id)}
                           disabled={saving}
-                          className="rounded-xl bg-[#c9a66a] px-3.5 py-2 text-xs font-medium text-[#17130d] disabled:opacity-50"
+                          className="rounded-[10px] border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-3.5 py-2 text-xs font-bold text-[#121414] disabled:opacity-50"
                         >
                           Save
                         </button>
@@ -683,7 +683,7 @@ export default function CurriculumManager({
                             setEditingModuleId(null);
                             setEditingModuleTitle("");
                           }}
-                          className="rounded-xl border border-[#2e2720] px-3.5 py-2 text-xs text-[#9b9488] hover:text-[#e8dfd1]"
+                          className="rounded-xl border border-[#C9A45C]/35 bg-white px-3.5 py-2 text-xs font-medium text-[#6B6153] hover:text-[#121414]"
                         >
                           Cancel
                         </button>
@@ -694,15 +694,15 @@ export default function CurriculumManager({
 
                 {/* Lessons List */}
                 {isExpanded && (
-                  <div className="border-t border-[#211d18] bg-[#0c0c0b]">
+                  <div className="border-t border-[#E8D8C5] bg-[#FAF5ED]/55">
                     {module.lessons.length === 0 ? (
                       <div className="px-5 py-6 text-center">
-                        <p className="text-xs text-[#7a7469]">
+                        <p className="text-xs text-[#6B6153]">
                           No lessons in this module yet.
                         </p>
                       </div>
                     ) : (
-                      <div className="divide-y divide-[#1c1915]">
+                      <div className="divide-y divide-[#E8D8C5]">
                         {module.lessons.map((lesson, lessonIndex) => {
                           const videoMeta =
                             VIDEO_STATUS_META[lesson.videoStatus];
@@ -710,25 +710,25 @@ export default function CurriculumManager({
                           return (
                             <div
                               key={lesson.id}
-                              className="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-white/[0.015] sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                              className="flex flex-col gap-3 px-4 py-3.5 transition hover:bg-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-5"
                             >
                               <div className="flex min-w-0 flex-1 items-start gap-3">
-                                <span className="mt-0.5 text-xs font-mono text-[#7a7469]">
+                                <span className="mt-0.5 font-mono text-xs text-[#8A6526]">
                                   {moduleIndex + 1}.{lessonIndex + 1}
                                 </span>
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <p className="text-sm font-medium text-[#e8dcc5]">
+                                    <p className="text-sm font-medium text-[#121414]">
                                       {lesson.title}
                                     </p>
                                     {lesson.isPreview && (
-                                      <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-300">
+                                      <span className="rounded-full border border-emerald-500/25 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-800">
                                         Free preview
                                       </span>
                                     )}
                                   </div>
                                   {lesson.description && (
-                                    <p className="mt-0.5 line-clamp-1 text-xs text-[#7a7469]">
+                                    <p className="mt-0.5 line-clamp-1 text-xs text-[#6B6153]">
                                       {lesson.description}
                                     </p>
                                   )}
@@ -743,7 +743,7 @@ export default function CurriculumManager({
                                     </span>
                                     {lesson.durationSeconds &&
                                       lesson.durationSeconds > 0 && (
-                                        <span className="text-[#8a857b]">
+                                        <span className="text-[#6B6153]">
                                           {formatVideoDuration(
                                             lesson.durationSeconds,
                                           )}
@@ -768,7 +768,7 @@ export default function CurriculumManager({
                                   onClick={() =>
                                     openEditLesson(module.id, lesson)
                                   }
-                                  className="rounded-lg px-2.5 py-1.5 text-xs text-[#9b9488] transition hover:bg-white/5 hover:text-[#e8dfd1]"
+                                  className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#6B6153] transition hover:bg-white hover:text-[#121414]"
                                 >
                                   Edit
                                 </button>
@@ -778,7 +778,7 @@ export default function CurriculumManager({
                                   onClick={() =>
                                     deleteLesson(module.id, lesson.id)
                                   }
-                                  className="rounded-lg px-2.5 py-1.5 text-xs text-rose-300/80 transition hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-50"
+                                  className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
                                 >
                                   Delete
                                 </button>
@@ -789,11 +789,11 @@ export default function CurriculumManager({
                       </div>
                     )}
 
-                    <div className="border-t border-[#1c1915] px-4 py-2.5 sm:px-5">
+                    <div className="border-t border-[#E8D8C5] px-4 py-2.5 sm:px-5">
                       <button
                         type="button"
                         onClick={() => openAddLesson(module.id)}
-                        className="text-xs font-medium text-[#c9a66a] transition hover:text-[#f0cf91]"
+                        className="text-xs font-semibold text-[#8A6526] transition hover:text-[#121414]"
                       >
                         + Add Lesson
                       </button>
@@ -806,244 +806,331 @@ export default function CurriculumManager({
         </div>
       )}
 
-      {/* Focused Lesson Editor Modal (Create, Edit & Video Upload) */}
+      {/* FULL PAGE FROSTED LESSON EDITOR */}
       {lessonModuleId && (
         <div
-          className="animate-kbc-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="animate-kbc-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-[#FAF5ED]/65 p-3 backdrop-blur-[12px] sm:p-6 lg:p-8"
           onClick={closeLessonModal}
         >
+          {/* LARGE GLASS EDITOR */}
           <div
-            className="animate-kbc-modal max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D6AD65]/30 bg-[#15120F] p-5 shadow-2xl sm:p-6"
+            className="animate-kbc-modal relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[#E8D8C5]/90 bg-white/90 text-[#121414] shadow-[0_20px_80px_rgba(100,75,35,0.12)] backdrop-blur-2xl sm:rounded-[32px]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-3 border-b border-[#26211b] pb-4">
-              <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#c9a66a]">
+            {/* HEADER */}
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#E8D8C5]/80 bg-white/60 px-5 py-5 sm:px-8 sm:py-6">
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#98702E] sm:text-xs">
                   {activeModuleTitle}
                 </p>
-                <h3 className="mt-0.5 font-serif text-xl font-medium text-[#f4e5c5]">
-                  {editingLessonId ? "Edit Lesson" : "New Lesson"}
+
+                <h3 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#121414] sm:text-3xl">
+                  {editingLessonId ? "Edit Lesson" : "Create New Lesson"}
                 </h3>
+
+                <p className="mt-1 text-xs text-[#777064] sm:text-sm">
+                  Organize your learning content and video lesson.
+                </p>
               </div>
+
               <button
                 type="button"
                 onClick={closeLessonModal}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2e2720] text-xs text-[#8a857b] transition hover:text-[#e8dfd1]"
+                aria-label="Close lesson editor"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8D8C5] bg-[#FAF5ED] text-[#6B6153] transition hover:bg-[#EFE8A8]/60 hover:text-[#121414]"
               >
                 ✕
               </button>
             </div>
 
-            {modalError && (
-              <div className="mt-4 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
-                {modalError}
-              </div>
-            )}
-
-            <div className="mt-5 space-y-4">
-              {/* Lesson Title */}
-              <div>
-                <label className="mb-1.5 block text-xs text-[#8a857b]">
-                  Lesson Title <span className="text-rose-400">*</span>
-                </label>
-                <input
-                  autoFocus
-                  value={lessonForm.title}
-                  onChange={(e) =>
-                    setLessonForm((prev) => ({
-                      ...prev,
-                      title: e.target.value,
-                    }))
-                  }
-                  placeholder="e.g. Introduction to Hair Styling"
-                  className="w-full rounded-xl border border-[#2e2720] bg-[#0b0c0c] px-3.5 py-2.5 text-xs text-[#f4e5c5] outline-none transition placeholder:text-[#55534d] focus:border-[#c9a66a]"
-                />
-              </div>
-
-              {/* Lesson Description */}
-              <div>
-                <label className="mb-1.5 block text-xs text-[#8a857b]">
-                  Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={lessonForm.description}
-                  onChange={(e) =>
-                    setLessonForm((prev) => ({
-                      ...prev,
-                      description: e.target.value,
-                    }))
-                  }
-                  placeholder="Brief overview of what students will learn..."
-                  className="w-full resize-none rounded-xl border border-[#2e2720] bg-[#0b0c0c] p-3 text-xs leading-relaxed text-[#f4e5c5] outline-none transition placeholder:text-[#55534d] focus:border-[#c9a66a]"
-                />
-              </div>
-
-              {/* Free Preview Toggle */}
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#26211b] bg-[#0b0c0c] px-3.5 py-2.5">
-                <div>
-                  <p className="text-xs font-medium text-[#e8dfd1]">
-                    Free Preview
-                  </p>
-                  <p className="text-[11px] text-[#7a7469]">
-                    Allow students to watch this lesson before enrolling
-                  </p>
+            {/* SCROLLABLE CONTENT */}
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
+              {modalError && (
+                <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+                  {modalError}
                 </div>
-                <input
-                  type="checkbox"
-                  checked={lessonForm.isPreview}
-                  onChange={(e) =>
-                    setLessonForm((prev) => ({
-                      ...prev,
-                      isPreview: e.target.checked,
-                    }))
-                  }
-                  className="h-4 w-4 accent-[#c9a66a]"
-                />
-              </label>
+              )}
 
-              {/* Integrated Lesson Video Section */}
-              <div className="space-y-3 border-t border-[#26211b] pt-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-medium text-[#e8dfd1]">
-                    Lesson Video {!editingLessonId && "(Optional)"}
-                  </p>
-                  {(editingLessonId
-                    ? activeEditingLesson?.durationSeconds
-                    : pendingVideoFile) && (
-                    <span className="text-[11px] text-[#c9a66a]">
-                      Duration:{" "}
-                      {editingLessonId
-                        ? formatVideoDuration(
-                            activeEditingLesson?.durationSeconds,
-                          )
-                        : detectingPendingDuration
-                          ? "Detecting..."
-                          : formatVideoDuration(pendingVideoDuration)}
-                    </span>
-                  )}
-                </div>
-
-                {editingLessonId && activeEditingLesson ? (
-                  <LessonVideoUploader
-                    courseId={courseId}
-                    moduleId={lessonModuleId}
-                    lessonId={editingLessonId}
-                    initialVideoId={activeEditingLesson.bunnyVideoId}
-                    initialStatus={activeEditingLesson.videoStatus}
-                    initialDuration={activeEditingLesson.durationSeconds}
-                    courseImageUrl={courseImageUrl}
-                    autoStartFile={
-                      autoStartUploadLessonId === editingLessonId
-                        ? pendingVideoFile
-                        : null
-                    }
-                    autoStartDuration={pendingVideoDuration}
-                    onStatusChange={(newStatus, newVideoId, newDuration) =>
-                      syncLessonStatusInState(
-                        lessonModuleId,
-                        editingLessonId,
-                        newStatus,
-                        newVideoId,
-                        newDuration,
-                      )
-                    }
-                  />
-                ) : (
-                  <div className="space-y-2.5">
-                    <div
-                      onDragOver={(e) => {
-                        e.preventDefault();
-                        setPendingDragOver(true);
-                      }}
-                      onDragLeave={() => setPendingDragOver(false)}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        setPendingDragOver(false);
-                        const dropped = e.dataTransfer.files?.[0];
-                        if (dropped) {
-                          handleSelectPendingVideo(dropped);
-                        }
-                      }}
-                      className={`flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-6 text-center transition ${
-                        pendingDragOver
-                          ? "border-[#c9a66a] bg-[#c9a66a]/10"
-                          : "border-[#3a3025] bg-[#0b0c0c] hover:border-[#c9a66a]/60"
-                      }`}
-                    >
-                      <p className="text-xs text-[#8a857b]">
-                        Drag and drop a video here, or
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+                {/* LEFT SECTION - LESSON DETAILS */}
+                <div className="space-y-5">
+                  <div className="rounded-2xl border border-[#E8D8C5]/80 bg-[#FAF5ED]/65 p-5 sm:p-6">
+                    <div className="mb-5">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#98702E]">
+                        Lesson Information
                       </p>
-                      <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#d5a45a] to-[#f0cf91] px-4 py-1.5 text-xs font-semibold text-[#1a140d] transition hover:opacity-95">
-                        <span>Choose Video</span>
-                        <input
-                          type="file"
-                          accept="video/mp4,video/quicktime,video/webm"
-                          onChange={(e) =>
-                            handleSelectPendingVideo(e.target.files?.[0] ?? null)
-                          }
-                          className="hidden"
-                        />
+                      <h4 className="mt-1 font-serif text-lg font-semibold text-[#121414]">
+                        Basic Details
+                      </h4>
+                    </div>
+
+                    {/* TITLE */}
+                    <div>
+                      <label className="mb-2 block text-xs font-semibold text-[#5C5346]">
+                        Lesson Title <span className="text-rose-600">*</span>
                       </label>
-                      <p className="mt-2 text-[11px] text-[#635d54]">
-                        MP4, MOV, WebM · Max 500MB
+
+                      <input
+                        autoFocus
+                        value={lessonForm.title}
+                        onChange={(e) =>
+                          setLessonForm((prev) => ({
+                            ...prev,
+                            title: e.target.value,
+                          }))
+                        }
+                        placeholder="e.g. Introduction to Hair Styling"
+                        className="w-full rounded-xl border border-[#E8D8C5] bg-white/90 px-4 py-3 text-sm text-[#121414] outline-none transition placeholder:text-[#8A7F70] focus:border-[#C9A45C] focus:ring-[3px] focus:ring-[#C9A45C]/15"
+                      />
+                    </div>
+
+                    {/* DESCRIPTION */}
+                    <div className="mt-5">
+                      <label className="mb-2 block text-xs font-semibold text-[#5C5346]">
+                        Description
+                      </label>
+
+                      <textarea
+                        rows={4}
+                        value={lessonForm.description}
+                        onChange={(e) =>
+                          setLessonForm((prev) => ({
+                            ...prev,
+                            description: e.target.value,
+                          }))
+                        }
+                        placeholder="Brief overview of what students will learn..."
+                        className="w-full resize-none rounded-xl border border-[#E8D8C5] bg-white/90 px-4 py-3 text-sm leading-relaxed text-[#121414] outline-none transition placeholder:text-[#8A7F70] focus:border-[#C9A45C] focus:ring-[3px] focus:ring-[#C9A45C]/15"
+                      />
+                    </div>
+
+                    {/* FREE PREVIEW */}
+                    <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#E8D8C5]/80 bg-white/75 p-4 transition hover:bg-[#EFE8A8]/15">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#121414]">
+                          Free Preview
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#777064]">
+                          Allow students to watch this lesson before enrolling.
+                        </p>
+                      </div>
+
+                      <input
+                        type="checkbox"
+                        checked={lessonForm.isPreview}
+                        onChange={(e) =>
+                          setLessonForm((prev) => ({
+                            ...prev,
+                            isPreview: e.target.checked,
+                          }))
+                        }
+                        className="h-5 w-5 shrink-0 accent-[#C9A45C]"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                {/* RIGHT SECTION - VIDEO */}
+                <div className="min-w-0">
+                  <div className="h-full rounded-2xl border border-[#E8D8C5]/80 bg-[#FAF5ED]/65 p-5 sm:p-6">
+                    <div className="mb-5">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#98702E]">
+                        Media Content
+                      </p>
+
+                      <h4 className="mt-1 font-serif text-lg font-semibold text-[#121414]">
+                        Lesson Video
+                      </h4>
+
+                      <p className="mt-1 text-xs text-[#777064]">
+                        {!editingLessonId
+                          ? "Upload a video for this lesson. Video upload is optional."
+                          : "Manage or replace the lesson video."}
                       </p>
                     </div>
 
-                    {pendingVideoFile && (
-                      <div className="flex items-center justify-between gap-3 rounded-xl border border-[#2e2720] bg-[#0b0c0c] p-3">
-                        <div className="min-w-0">
-                          <p className="truncate text-xs font-medium text-[#e8dcc5]">
-                            {pendingVideoFile.name}
-                          </p>
-                          <p className="text-[11px] text-[#7a7469]">
-                            {(pendingVideoFile.size / (1024 * 1024)).toFixed(
-                              1,
-                            )}{" "}
-                            MB ·{" "}
-                            {detectingPendingDuration
-                              ? "Detecting duration..."
+                    {/* VIDEO DURATION */}
+                    {(editingLessonId
+                      ? activeEditingLesson?.durationSeconds
+                      : pendingVideoFile) && (
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8D8C5]/80 bg-white/80 px-4 py-3">
+                        <span className="text-xs font-medium text-[#6B6153]">
+                          Video Duration
+                        </span>
+
+                        <span className="text-xs font-semibold text-[#98702E]">
+                          {editingLessonId
+                            ? formatVideoDuration(
+                                activeEditingLesson?.durationSeconds,
+                              )
+                            : detectingPendingDuration
+                              ? "Detecting..."
                               : formatVideoDuration(pendingVideoDuration)}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* EXISTING LESSON VIDEO */}
+                    {editingLessonId && activeEditingLesson ? (
+                      <LessonVideoUploader
+                        courseId={courseId}
+                        moduleId={lessonModuleId}
+                        lessonId={editingLessonId}
+                        initialVideoId={activeEditingLesson.bunnyVideoId}
+                        initialStatus={activeEditingLesson.videoStatus}
+                        initialDuration={activeEditingLesson.durationSeconds}
+                        courseImageUrl={courseImageUrl}
+                        autoStartFile={
+                          autoStartUploadLessonId === editingLessonId
+                            ? pendingVideoFile
+                            : null
+                        }
+                        autoStartDuration={pendingVideoDuration}
+                        onStatusChange={(newStatus, newVideoId, newDuration) =>
+                          syncLessonStatusInState(
+                            lessonModuleId,
+                            editingLessonId,
+                            newStatus,
+                            newVideoId,
+                            newDuration,
+                          )
+                        }
+                      />
+                    ) : (
+                      <div className="space-y-4">
+                        {/* DROP ZONE */}
+                        <div
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setPendingDragOver(true);
+                          }}
+                          onDragLeave={() => setPendingDragOver(false)}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            setPendingDragOver(false);
+
+                            const dropped = e.dataTransfer.files?.[0];
+
+                            if (dropped) {
+                              handleSelectPendingVideo(dropped);
+                            }
+                          }}
+                          className={`flex min-h-[250px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition ${
+                            pendingDragOver
+                              ? "border-[#C9A45C] bg-[#EFE8A8]/30"
+                              : "border-[#E8D8C5] bg-white/70 hover:border-[#C9A45C] hover:bg-[#EFE8A8]/10"
+                          }`}
+                        >
+                          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E8D8C5] bg-[#FAF5ED] text-[#98702E]">
+                            <svg
+                              className="h-8 w-8"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              strokeWidth={1.5}
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M3 16.5V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18v-1.5M16.5 7.5L12 3m0 0L7.5 7.5M12 3v13.5"
+                              />
+                            </svg>
+                          </div>
+
+                          <p className="mt-4 text-sm font-semibold text-[#121414]">
+                            Drag and drop your video here
+                          </p>
+
+                          <p className="mt-1 text-xs text-[#777064]">
+                            or browse files from your computer
+                          </p>
+
+                          <label className="mt-4 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-5 py-3 text-xs font-bold text-[#121414] shadow-[0_3px_10px_rgba(201,164,92,0.15)] transition hover:-translate-y-0.5 hover:shadow-md">
+                            Choose Video
+                            <input
+                              type="file"
+                              accept="video/mp4,video/quicktime,video/webm"
+                              onChange={(e) =>
+                                handleSelectPendingVideo(
+                                  e.target.files?.[0] ?? null,
+                                )
+                              }
+                              className="hidden"
+                            />
+                          </label>
+
+                          <p className="mt-4 text-[11px] text-[#8A7F70]">
+                            MP4, MOV, WebM · Max 500MB
                           </p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPendingVideo(null)}
-                          className="rounded-lg px-2.5 py-1 text-xs text-rose-300 hover:bg-rose-500/10"
-                        >
-                          Remove
-                        </button>
+
+                        {/* SELECTED FILE */}
+                        {pendingVideoFile && (
+                          <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#E8D8C5] bg-white/85 p-4">
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-sm font-semibold text-[#121414]">
+                                {pendingVideoFile.name}
+                              </p>
+
+                              <p className="mt-1 text-xs text-[#777064]">
+                                {(
+                                  pendingVideoFile.size /
+                                  (1024 * 1024)
+                                ).toFixed(1)}{" "}
+                                MB ·{" "}
+                                {detectingPendingDuration
+                                  ? "Detecting duration..."
+                                  : formatVideoDuration(pendingVideoDuration)}
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={() => handleSelectPendingVideo(null)}
+                              className="shrink-0 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
+                </div>
               </div>
             </div>
 
-            {/* Modal Footer */}
-            <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-[#26211b] pt-4">
-              <button
-                type="button"
-                onClick={closeLessonModal}
-                className="rounded-xl border border-[#2e2720] px-4 py-2 text-xs text-[#9b9488] transition hover:bg-white/5 hover:text-[#e8dfd1]"
-              >
-                {editingLessonId ? "Done" : "Cancel"}
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={saveLesson}
-                className="rounded-xl bg-gradient-to-r from-[#d5a45a] to-[#f0cf91] px-5 py-2 text-xs font-semibold text-[#1a140d] transition hover:brightness-105 active:scale-[0.98] disabled:opacity-50"
-              >
-                {saving
-                  ? "Saving..."
-                  : editingLessonId
-                    ? "Save Changes"
-                    : pendingVideoFile
-                      ? "Create & Upload Video"
-                      : "Create Lesson"}
-              </button>
+            {/* FOOTER */}
+            <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[#E8D8C5]/80 bg-white/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-5">
+              <p className="hidden text-xs text-[#777064] sm:block">
+                <span className="text-[#98702E]">*</span> Lesson title is
+                required.
+              </p>
+
+              <div className="flex w-full items-center justify-end gap-3 sm:w-auto">
+                <button
+                  type="button"
+                  onClick={closeLessonModal}
+                  className="flex-1 rounded-xl border border-[#E8D8C5] bg-white px-5 py-3 text-xs font-semibold text-[#6B6153] transition hover:bg-[#FAF5ED] sm:flex-none"
+                >
+                  {editingLessonId ? "Done" : "Cancel"}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={saving || detectingPendingDuration}
+                  onClick={saveLesson}
+                  className="flex-1 rounded-xl border border-[#C9A45C] bg-gradient-to-br from-[#C9A45C] to-[#EFE8A8] px-6 py-3 text-xs font-bold text-[#121414] shadow-[0_4px_12px_rgba(201,164,92,0.16)] transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+                >
+                  {saving
+                    ? "Saving..."
+                    : editingLessonId
+                      ? "Save Changes"
+                      : pendingVideoFile
+                        ? "Create & Upload Video"
+                        : "Create Lesson"}
+                </button>
+              </div>
             </div>
           </div>
         </div>
