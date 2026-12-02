@@ -124,7 +124,7 @@ export default function Navbar() {
           >
             <img
               src="/kavyas-logo.png"
-              alt="KBC Saloon Academy Logo"
+              alt="Kavyas Beauty Center Logo"
               className="
                 h-full w-full
                 object-contain
@@ -135,10 +135,10 @@ export default function Navbar() {
             />
           </span>
 
-          {/* BRAND NAME */}
+          {/* UPDATED BRAND NAME */}
 
           <span className="truncate text-base font-bold tracking-wide sm:text-lg">
-            KBC Saloon Academy
+            Kavyas Beauty Center
           </span>
         </Link>
 

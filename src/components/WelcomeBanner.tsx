@@ -70,9 +70,9 @@ const transitions = [
   "morph-zoom",
 ];
 
-/* Shared card interaction */
+/* SHARED GOLD HOVER */
 const goldHover =
-  "transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#8C692C] hover:bg-gradient-to-br hover:from-[#FFF4CE] hover:via-[#E8D39A] hover:to-[#C9A45C] hover:text-[#17140D] hover:shadow-[0_0_22px_rgba(239,232,168,0.5),0_0_45px_rgba(201,164,92,0.35)] active:border-[#8C692C] active:bg-gradient-to-br active:from-[#FFF4CE] active:via-[#E8D39A] active:to-[#C9A45C] active:text-[#17140D] active:shadow-[0_0_22px_rgba(239,232,168,0.5),0_0_45px_rgba(201,164,92,0.35)]";
+  "transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#8C692C] hover:bg-gradient-to-br hover:from-[#FFF4CE] hover:via-[#E8D39A] hover:to-[#C9A45C] hover:text-[#17140D] hover:shadow-[0_0_22px_rgba(239,232,168,0.5),0_0_45px_rgba(201,164,92,0.35)] active:border-[#8C692C] active:bg-gradient-to-br active:from-[#FFF4CE] active:via-[#E8D39A] active:to-[#C9A45C] active:text-[#17140D]";
 
 const infoCard =
   `group flex items-center gap-4 rounded-2xl border border-[#C9A45C]/55 bg-[#12110E] px-5 py-4 text-[#FAF5ED] shadow-[0_0_12px_rgba(201,164,92,0.08)] ${goldHover}`;
@@ -86,6 +86,7 @@ export default function WelcomeBanner() {
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
 
+  /* DATE AND TIME */
   useEffect(() => {
     const updateDateTime = () => {
       const now = new Date();
@@ -115,10 +116,14 @@ export default function WelcomeBanner() {
     return () => clearInterval(clock);
   }, []);
 
+  /* AUTOMATIC SLIDESHOW */
   useEffect(() => {
     const slideshow = setInterval(() => {
       setActiveSlide((previous) => (previous + 1) % slides.length);
-      setTransitionCount((previous) => (previous + 1) % transitions.length);
+
+      setTransitionCount(
+        (previous) => (previous + 1) % transitions.length
+      );
     }, 5000);
 
     return () => clearInterval(slideshow);
@@ -129,11 +134,14 @@ export default function WelcomeBanner() {
 
   const goToSlide = (index: number) => {
     setActiveSlide(index);
-    setTransitionCount((previous) => (previous + 1) % transitions.length);
+
+    setTransitionCount(
+      (previous) => (previous + 1) % transitions.length
+    );
   };
 
   return (
-    <section className="relative isolate h-[580px] min-h-[580px] overflow-hidden bg-[#080807] text-[#FAF5ED] sm:h-[600px] sm:min-h-[600px] lg:h-[620px] lg:min-h-[620px]">
+    <section className="relative isolate h-[680px] min-h-[680px] overflow-hidden bg-[#080807] text-[#FAF5ED] sm:h-[640px] sm:min-h-[640px] lg:h-[620px] lg:min-h-[620px]">
 
       {/* BACKGROUND SLIDESHOW */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
@@ -145,10 +153,11 @@ export default function WelcomeBanner() {
         />
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/95 via-[#121414]/80 to-[#121414]/40" />
+
         <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/35" />
       </div>
 
-      {/* LIGHT SWEEP EFFECT */}
+      {/* LIGHT SWEEP */}
       {currentTransition === "light-sweep" && (
         <div
           key={`light-${transitionCount}`}
@@ -158,22 +167,27 @@ export default function WelcomeBanner() {
 
       {/* GOLD AMBIENT GLOW */}
       <div className="pointer-events-none absolute -left-40 top-20 -z-10 h-[400px] w-[400px] rounded-full bg-[#C9A45C]/15 blur-[120px]" />
+
       <div className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[450px] w-[450px] rounded-full bg-[#EFE8A8]/10 blur-[140px]" />
 
       {/* MAIN CONTENT */}
-      <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-center px-5 pb-28 pt-16 sm:px-10 sm:pt-16 lg:px-16 lg:pt-16">
+      <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-center px-5 pb-44 pt-12 sm:px-10 sm:pb-40 lg:px-16 lg:pb-36">
 
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
 
           {/* LEFT CONTENT */}
           <div className="relative z-10 max-w-3xl">
+
+            {/* BRAND */}
             <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#C9A45C]/60 bg-[#080807]/90 px-5 py-2.5 shadow-[0_0_20px_rgba(201,164,92,0.15)] backdrop-blur-md">
               <Sparkles size={16} className="text-[#EFE8A8]" />
+
               <span className="text-[10px] font-semibold tracking-[0.32em] text-[#EFE8A8] sm:text-xs">
                 KBC SALOON ACADEMY
               </span>
             </div>
 
+            {/* ANIMATED CONTENT */}
             <div
               key={`content-${activeSlide}`}
               className="welcome-content-enter"
@@ -184,9 +198,11 @@ export default function WelcomeBanner() {
 
               <h1 className="max-w-3xl font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#FAF5ED] sm:text-5xl md:text-6xl lg:text-[72px]">
                 Welcome to the
+
                 <span className="mt-2 block bg-gradient-to-r from-[#EFE8A8] via-[#C9A45C] to-[#F8E7B0] bg-clip-text text-transparent">
                   Art of Beauty.
                 </span>
+
                 <span className="mt-3 block text-2xl leading-tight text-[#FAF5ED]/90 sm:text-3xl md:text-4xl lg:text-5xl">
                   Where Excellence Begins.
                 </span>
@@ -204,11 +220,13 @@ export default function WelcomeBanner() {
 
             {/* ACTION BUTTONS */}
             <div className="mt-7 flex flex-wrap gap-4">
+
               <Link
                 href="/courses"
                 className="group inline-flex items-center gap-3 rounded-full border border-[#EFE8A8] bg-gradient-to-r from-[#EFE8A8] to-[#C9A45C] px-7 py-3.5 text-sm font-bold tracking-wide text-[#121414] shadow-[0_0_25px_rgba(201,164,92,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_45px_rgba(201,164,92,0.65)]"
               >
                 Explore Courses
+
                 <ArrowUpRight
                   size={18}
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -222,18 +240,22 @@ export default function WelcomeBanner() {
                 <Play size={15} className="text-[#EFE8A8]" />
                 Student Login
               </Link>
+
             </div>
           </div>
 
-          {/* RIGHT COURSE SHOWCASE CARD */}
+          {/* RIGHT COURSE SHOWCASE */}
           <div className="relative mx-auto hidden w-full max-w-[420px] lg:block">
-            <div className="absolute -inset-8 rounded-[40px] bg-[#C9A45C]/20 blur-[65px] transition-all duration-500 group-hover:bg-[#EFE8A8]/35" />
+
+            <div className="absolute -inset-8 rounded-[40px] bg-[#C9A45C]/20 blur-[65px]" />
 
             <div
               key={`showcase-${activeSlide}`}
               className={`welcome-showcase group relative overflow-hidden rounded-[30px] border border-[#C9A45C]/80 bg-[#080807] p-3 text-[#FAF5ED] shadow-[0_0_25px_rgba(201,164,92,0.25),0_20px_80px_rgba(0,0,0,0.75)] ${goldHover}`}
             >
+
               <div className="relative h-[370px] overflow-hidden rounded-[23px] border border-[#C9A45C]/40">
+
                 <img
                   src={currentSlide.image}
                   alt={currentSlide.category}
@@ -243,6 +265,7 @@ export default function WelcomeBanner() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#121414]/20 to-transparent" />
 
                 <div className="absolute bottom-0 left-0 right-0 p-7">
+
                   <span className="inline-flex rounded-full border border-[#C9A45C]/80 bg-[#080807] px-4 py-2 text-[10px] font-semibold tracking-[0.25em] text-[#EFE8A8] shadow-[0_0_15px_rgba(201,164,92,0.25)]">
                     FEATURED EXPERIENCE
                   </span>
@@ -255,15 +278,18 @@ export default function WelcomeBanner() {
                     <GraduationCap size={17} />
                     {currentSlide.duration}
                   </div>
+
                 </div>
               </div>
 
               <div className="flex items-center justify-between rounded-b-[20px] bg-[#080807] px-4 py-3 transition-colors duration-500 group-hover:bg-transparent group-active:bg-transparent">
+
                 <div>
-                  <p className="text-[10px] tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D] group-active:text-[#76551D]">
+                  <p className="text-[10px] tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D]">
                     DISCOVER YOUR POTENTIAL
                   </p>
-                  <p className="mt-1 text-sm text-[#FAF5ED] transition-colors group-hover:text-[#17140D] group-active:text-[#17140D]">
+
+                  <p className="mt-1 text-sm text-[#FAF5ED] transition-colors group-hover:text-[#17140D]">
                     Learn. Create. Shine.
                   </p>
                 </div>
@@ -275,87 +301,117 @@ export default function WelcomeBanner() {
                 >
                   <ArrowUpRight size={21} />
                 </Link>
+
               </div>
             </div>
           </div>
         </div>
 
-        {/* SLIDE INDICATORS */}
-      <div className="absolute bottom-[135px] left-5 z-30 flex items-center gap-3 sm:left-10 lg:left-16">
-          {slides.map((slide, index) => (
-            <button
-              key={slide.category}
-              onClick={() => goToSlide(index)}
-              aria-label={`Show ${slide.category}`}
-              aria-current={activeSlide === index ? "true" : undefined}
-              className={`h-[4px] rounded-full transition-all duration-500 ${
-                activeSlide === index
-                  ? "w-12 bg-[#EFE8A8] shadow-[0_0_12px_rgba(239,232,168,0.7)]"
-                  : "w-5 bg-[#FAF5ED]/35 hover:bg-[#EFE8A8]/70"
-              }`}
-            />
-          ))}
+        {/* CENTERED SLIDE INDICATORS */}
+        <div className="absolute bottom-[125px] left-1/2 z-30 -translate-x-1/2 sm:bottom-[125px] lg:bottom-[116px]">
 
-          <span className="ml-2 text-[10px] tracking-[0.2em] text-[#FAF5ED]/60">
-            0{activeSlide + 1} / 0{slides.length}
-          </span>
+          <div className="inline-flex items-center justify-center gap-3 rounded-full border border-[#C9A45C]/45 bg-[#080807]/90 px-3 py-3 shadow-[0_0_20px_rgba(201,164,92,0.2)] backdrop-blur-xl sm:gap-4 sm:px-4">
+
+            {/* PROGRESS BARS */}
+            <div className="flex items-center gap-2">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.category}
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Show ${slide.category}`}
+                  aria-current={
+                    activeSlide === index ? "true" : undefined
+                  }
+                  className={`h-[4px] rounded-full transition-all duration-500 ${
+                    activeSlide === index
+                      ? "w-9 bg-[#EFE8A8] shadow-[0_0_12px_rgba(239,232,168,0.8)] sm:w-12"
+                      : "w-3 bg-[#FAF5ED]/35 hover:bg-[#EFE8A8]/70 sm:w-5"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* SEPARATOR */}
+            <div className="h-5 w-px bg-[#C9A45C]/45" />
+
+            {/* SLIDE NUMBER */}
+            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+              <span className="text-xs font-bold tracking-wider text-[#EFE8A8] tabular-nums">
+                {String(activeSlide + 1).padStart(2, "0")}
+              </span>
+
+              <span className="text-[10px] text-[#FAF5ED]/50">
+                /
+              </span>
+
+              <span className="text-[10px] tracking-wider text-[#FAF5ED]/65 tabular-nums">
+                {String(slides.length).padStart(2, "0")}
+              </span>
+            </div>
+
+          </div>
         </div>
 
         {/* BOTTOM INFORMATION CARDS */}
-        <div className="absolute bottom-0 left-0 right-0 grid grid-cols-1 gap-2 border-t border-[#C9A45C]/50 bg-[#080807]/95 px-4 py-2 backdrop-blur-xl sm:grid-cols-3 sm:gap-3 sm:px-6">
+        <div className="absolute bottom-0 left-0 right-0 z-20 grid grid-cols-1 gap-2 border-t border-[#C9A45C]/50 bg-[#080807]/95 px-4 py-2 backdrop-blur-xl sm:grid-cols-3 sm:gap-3 sm:px-6">
 
-          {/* TODAY CARD */}
+          {/* TODAY */}
           <div className={infoCard}>
             <div className={infoIcon}>
               <CalendarDays size={19} />
             </div>
 
             <div className="min-w-0">
-              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D] group-active:text-[#76551D]">
+              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] group-hover:text-[#76551D]">
                 TODAY
               </p>
-              <p className="mt-1 truncate text-xs text-[#FAF5ED] transition-colors group-hover:text-[#17140D] group-active:text-[#17140D] sm:text-sm">
+
+              <p className="mt-1 truncate text-xs text-[#FAF5ED] group-hover:text-[#17140D] sm:text-sm">
                 {currentDate || "Loading date..."}
               </p>
             </div>
           </div>
 
-          {/* CURRENT TIME CARD */}
+          {/* CURRENT TIME */}
           <div className={infoCard}>
             <div className={infoIcon}>
               <Clock3 size={19} />
             </div>
 
             <div>
-              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D] group-active:text-[#76551D]">
+              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] group-hover:text-[#76551D]">
                 CURRENT TIME
               </p>
-              <p className="mt-1 text-sm text-[#FAF5ED] transition-colors group-hover:text-[#17140D] group-active:text-[#17140D]">
+
+              <p className="mt-1 text-sm text-[#FAF5ED] group-hover:text-[#17140D]">
                 {currentTime || "Loading time..."}
               </p>
             </div>
           </div>
 
-          {/* PHILOSOPHY CARD */}
+          {/* PHILOSOPHY */}
           <div className={infoCard}>
             <div className={infoIcon}>
               <Sparkles size={19} />
             </div>
 
             <div>
-              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] transition-colors group-hover:text-[#76551D] group-active:text-[#76551D]">
+              <p className="text-[9px] font-semibold tracking-[0.25em] text-[#C9A45C] group-hover:text-[#76551D]">
                 OUR PHILOSOPHY
               </p>
-              <p className="mt-1 text-sm text-[#FAF5ED] transition-colors group-hover:text-[#17140D] group-active:text-[#17140D]">
+
+              <p className="mt-1 text-sm text-[#FAF5ED] group-hover:text-[#17140D]">
                 Beauty. Creativity. Excellence.
               </p>
             </div>
           </div>
+
         </div>
       </div>
 
-      {/* ALL 12 TRANSITION ANIMATIONS */}
+      {/* 12 TRANSITION ANIMATIONS */}
       <style jsx>{`
+
         .welcome-slide {
           position: absolute;
           inset: 0;
@@ -603,6 +659,7 @@ export default function WelcomeBanner() {
           }
         }
 
+        /* REDUCED MOTION */
         @media (prefers-reduced-motion: reduce) {
           .welcome-slide,
           .welcome-light-sweep,
@@ -612,6 +669,7 @@ export default function WelcomeBanner() {
             animation-iteration-count: 1 !important;
           }
         }
+
       `}</style>
     </section>
   );

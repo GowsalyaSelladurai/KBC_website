@@ -3,8 +3,12 @@ import Link from "next/link";
 import CourseBrowser from "@/components/CourseBrowser";
 import WelcomeBanner from "@/components/WelcomeBanner";
 import BeautyTransformation from "@/components/BeautyTransformation";
+import FloatingCommentsBanner from "@/components/FloatingCommentsBanner";
 import HomeIntroGate from "@/components/HomeIntroGate";
-import GoldenParticleCursor from "@/components/GoldenParticleCursor";
+import GoldenButterflyFlight from "@/components/GoldenButterflyFlight";
+import KBCChatbot from "@/components/KBCChatbot";
+import HomeBubbleCursor from "@/components/HomeBubbleCursor";
+
 import {
   Sparkles,
   GraduationCap,
@@ -147,9 +151,6 @@ const featureCard =
 export default function Home() {
   return (
     <HomeIntroGate>
-      {/* GOLDEN PARTICLE CURSOR EFFECT */}
-      <GoldenParticleCursor />
-
       <main className="overflow-hidden bg-[#FAF5ED] text-[#121414]">
         {/* 01. HERO SECTION */}
         <WelcomeBanner />
@@ -199,7 +200,10 @@ export default function Home() {
                       key={item}
                       className="flex items-center gap-2 text-sm text-[#625C52]"
                     >
-                      <CheckCircle2 size={17} className="shrink-0 text-[#B18A45]" />
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-[#B18A45]"
+                      />
                       {item}
                     </div>
                   ))}
@@ -228,7 +232,9 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className={`absolute -left-8 top-16 hidden sm:block ${floatingCard}`}>
+                <div
+                  className={`absolute -left-8 top-16 hidden sm:block ${floatingCard}`}
+                >
                   <Sparkles
                     className="mb-2 text-[#EFE8A8] transition-colors group-hover:text-[#5D4218] group-active:text-[#5D4218]"
                     size={23}
@@ -266,7 +272,8 @@ export default function Home() {
                   Learn Something Beautiful
                 </span>
                 <h2 className="mt-3 font-serif text-4xl md:text-5xl">
-                  Explore Our <span className="italic text-[#B18A45]">Courses.</span>
+                  Explore Our{" "}
+                  <span className="italic text-[#B18A45]">Courses.</span>
                 </h2>
                 <p className="mt-4 max-w-xl leading-7 text-[#81786C]">
                   From professional makeup to creative nail art,
@@ -290,35 +297,24 @@ export default function Home() {
         {/* 04. BEAUTY TRANSFORMATION SHOWCASE */}
         <BeautyTransformation />
 
-        {/* 05. LEARNING JOURNEY — GOLDEN BUTTERFLY FLIGHT */}
-        <section className="kbc-learning-journey relative isolate overflow-hidden bg-[#090908] py-20 text-[#FAF5ED] md:py-24">
+        {/* 05. FLOATING STUDENT COMMENTS */}
+        <FloatingCommentsBanner />
 
-          {/* EXISTING GOLDEN AMBIENT LIGHTS */}
-          <div className="pointer-events-none absolute -left-40 top-0 z-0 h-96 w-96 rounded-full bg-[#C9A45C]/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -right-40 bottom-0 z-0 h-96 w-96 rounded-full bg-[#EFE8A8]/10 blur-[100px]" />
+        {/* 06. LEARNING JOURNEY */}
+        <section className="relative isolate overflow-hidden bg-[#090908] py-20 text-[#FAF5ED] md:py-24">
+          <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#C9A45C]/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#EFE8A8]/10 blur-[100px]" />
 
-          {/* GOLDEN BUTTERFLY FLIGHT BACKGROUND */}
-          <div className="kbc-butterfly-background" aria-hidden="true">
-            <span className="kbc-butterfly butterfly-one">🦋</span>
-            <span className="kbc-butterfly butterfly-two">🦋</span>
-            <span className="kbc-butterfly butterfly-three">🦋</span>
-            <span className="kbc-butterfly butterfly-four">🦋</span>
-            <span className="kbc-butterfly butterfly-five">🦋</span>
-            <span className="kbc-butterfly butterfly-six">🦋</span>
-            <span className="kbc-butterfly butterfly-seven">🦋</span>
-            <span className="kbc-butterfly butterfly-eight">🦋</span>
-            <span className="kbc-butterfly butterfly-nine">🦋</span>
-            <span className="kbc-butterfly butterfly-ten">🦋</span>
-          </div>
+          <GoldenButterflyFlight />
 
-          {/* LEARNING JOURNEY CONTENT */}
           <div className="wrap relative z-10">
             <div className="mx-auto mb-16 max-w-2xl text-center">
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#EFE8A8]">
                 Simple. Structured. Beautiful.
               </span>
               <h2 className="mt-4 font-serif text-4xl md:text-5xl">
-                Your Learning <span className="italic text-[#EFE8A8]">Journey.</span>
+                Your Learning{" "}
+                <span className="italic text-[#EFE8A8]">Journey.</span>
               </h2>
               <p className="mt-5 leading-7 text-white/55">
                 Getting started with KBC Academy is simple.
@@ -357,7 +353,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 06. ONLINE LEARNING EXPERIENCE */}
+        {/* 07. ONLINE LEARNING EXPERIENCE */}
         <section className="relative py-20 md:py-28">
           <div className="wrap">
             <div className="grid items-center gap-14 lg:grid-cols-2">
@@ -391,7 +387,10 @@ export default function Home() {
                       aria-label="KBC student learning journey"
                       className="h-56 w-full bg-black object-cover"
                     >
-                      <source src="/videos/kbc-student-journey.mp4" type="video/mp4" />
+                      <source
+                        src="/videos/kbc-student-journey.mp4"
+                        type="video/mp4"
+                      />
                       Your browser does not support HTML video.
                     </video>
 
@@ -444,7 +443,9 @@ export default function Home() {
                 <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
                   Your Classroom.
                   <br />
-                  <span className="italic text-[#B18A45]">Your Convenience.</span>
+                  <span className="italic text-[#B18A45]">
+                    Your Convenience.
+                  </span>
                 </h2>
                 <p className="mt-6 leading-8 text-[#786F63]">
                   Experience a modern way of learning beauty skills.
@@ -487,7 +488,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 07. LIVE MASTERCLASSES */}
+        {/* 08. LIVE MASTERCLASSES */}
         <section className="relative overflow-hidden bg-[#E8D8C5]/40 py-20 md:py-24">
           <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#EFE8A8]/30 blur-[100px]" />
           <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#C9A45C]/20 blur-[100px]" />
@@ -502,7 +503,9 @@ export default function Home() {
                 <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
                   Learn Together.
                   <br />
-                  <span className="italic text-[#B18A45]">Create Together.</span>
+                  <span className="italic text-[#B18A45]">
+                    Create Together.
+                  </span>
                 </h2>
                 <p className="mt-6 leading-8 text-[#786F63]">
                   Take your learning experience further with
@@ -518,8 +521,14 @@ export default function Home() {
                     "Interactive learning sessions",
                     "Access to available class recordings",
                   ].map((item) => (
-                    <div key={item} className="flex items-center gap-3 text-sm text-[#655D52]">
-                      <CheckCircle2 size={18} className="shrink-0 text-[#A7864B]" />
+                    <div
+                      key={item}
+                      className="flex items-center gap-3 text-sm text-[#655D52]"
+                    >
+                      <CheckCircle2
+                        size={18}
+                        className="shrink-0 text-[#A7864B]"
+                      />
                       {item}
                     </div>
                   ))}
@@ -550,7 +559,10 @@ export default function Home() {
                       aria-label="KBC professional beauty masterclass"
                       className="h-[320px] w-full bg-black object-cover sm:h-[380px] lg:h-[440px]"
                     >
-                      <source src="/videos/kbc-beauty-masterclass.mp4" type="video/mp4" />
+                      <source
+                        src="/videos/kbc-beauty-masterclass.mp4"
+                        type="video/mp4"
+                      />
                       Your browser does not support HTML video.
                     </video>
 
@@ -593,7 +605,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 08. WHY CHOOSE KBC — GOLDEN FLOWING WAVE */}
+        {/* 09. WHY CHOOSE KBC */}
         <section className="kbc-why-section relative isolate overflow-hidden py-16 text-[#FAF5ED] md:py-20">
           <div className="kbc-why-ambient" />
 
@@ -611,7 +623,13 @@ export default function Home() {
                   <stop offset="75%" stopColor="#ffb52e" />
                   <stop offset="100%" stopColor="#8b4b08" />
                 </linearGradient>
-                <filter id="kbcWaveGlow" x="-30%" y="-100%" width="160%" height="300%">
+                <filter
+                  id="kbcWaveGlow"
+                  x="-30%"
+                  y="-100%"
+                  width="160%"
+                  height="300%"
+                >
                   <feGaussianBlur stdDeviation="5" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
@@ -626,11 +644,26 @@ export default function Home() {
                 stroke="url(#kbcGoldWave)"
                 filter="url(#kbcWaveGlow)"
               >
-                <path d="M-80 150 C120 5 230 285 430 145 S730 40 900 165 S1190 285 1520 75" strokeWidth="3.5" />
-                <path d="M-80 175 C130 45 270 260 450 165 S720 5 920 145 S1210 260 1520 105" strokeWidth="2.5" />
-                <path d="M-80 125 C130 250 280 35 470 145 S740 285 950 155 S1240 20 1520 170" strokeWidth="2" />
-                <path d="M-80 195 C150 70 280 310 500 175 S770 30 980 175 S1260 270 1520 125" strokeWidth="1.5" />
-                <path d="M-80 105 C140 220 290 10 500 130 S760 300 990 145 S1280 35 1520 190" strokeWidth="1.2" />
+                <path
+                  d="M-80 150 C120 5 230 285 430 145 S730 40 900 165 S1190 285 1520 75"
+                  strokeWidth="3.5"
+                />
+                <path
+                  d="M-80 175 C130 45 270 260 450 165 S720 5 920 145 S1210 260 1520 105"
+                  strokeWidth="2.5"
+                />
+                <path
+                  d="M-80 125 C130 250 280 35 470 145 S740 285 950 155 S1240 20 1520 170"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M-80 195 C150 70 280 310 500 175 S770 30 980 175 S1260 270 1520 125"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M-80 105 C140 220 290 10 500 130 S760 300 990 145 S1280 35 1520 190"
+                  strokeWidth="1.2"
+                />
               </g>
             </svg>
           </div>
@@ -706,7 +739,7 @@ export default function Home() {
           <div className="absolute left-1/2 top-1/2 h-px w-24 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-[#C9A45C] to-transparent shadow-[0_0_10px_rgba(201,164,92,0.5)]" />
         </div>
 
-        {/* 09. FINAL CALL TO ACTION — GOLDEN DUST EXPLOSION */}
+        {/* 10. FINAL CALL TO ACTION */}
         <section className="kbc-story-section relative isolate overflow-hidden bg-[#090908] py-16 text-center text-white md:py-20">
           <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C9A45C]/15 blur-[110px]" />
           <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#EFE8A8]/10 blur-[110px]" />
@@ -783,6 +816,10 @@ export default function Home() {
             </p>
           </div>
         </section>
+
+        {/* 11. KBC AI CHATBOT */}
+        <KBCChatbot />
+        <HomeBubbleCursor />
       </main>
     </HomeIntroGate>
   );
