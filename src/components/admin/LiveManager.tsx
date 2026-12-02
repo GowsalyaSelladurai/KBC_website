@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 
 type Frequency =
   | "ONE_TIME"
@@ -21,7 +21,7 @@ type Recording = {
 
 type Session = {
   id: number;
-  publicId: string;
+  publicId: string; // Individual session ID - use for recordings
   title: string;
   scheduledAt: string;
   durationMinutes: number;
@@ -32,6 +32,7 @@ type Session = {
 
 type LiveClass = {
   id: number;
+  publicId: string; // Permanent series meeting URL ID
   title: string;
   description?: string | null;
   frequency: Frequency;
@@ -128,8 +129,10 @@ function formatDate(value?: string | null) {
   });
 }
 
+// Permanent URL is generated from the LiveClassSeries publicId.
 function getMeetingUrl(publicId: string) {
   if (typeof window === "undefined" || !publicId) return "";
+
   return `${window.location.origin}/live/${encodeURIComponent(publicId)}`;
 }
 
@@ -174,7 +177,8 @@ export default function LiveManager() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [copiedSessionId, setCopiedSessionId] = useState<number | null>(null);
+  // Tracks which CLASS (series) link was copied, not which session.
+  const [copiedClassId, setCopiedClassId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
   const [title, setTitle] = useState("");
@@ -226,6 +230,7 @@ export default function LiveManager() {
     return () => window.clearTimeout(timer);
   }, [error]);
 
+  
   const fetchCourses = useCallback(async () => {
     try {
       setCoursesLoading(true);
@@ -237,19 +242,44 @@ export default function LiveManager() {
 
       const result = await response.json();
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to load courses.");
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Unable to load courses."
+        );
       }
 
-      setCourseOptions(Array.isArray(result.data) ? result.data : []);
+      // API returns a direct array
+      const courses = Array.isArray(result)
+        ? result
+        : Array.isArray(result.data)
+          ? result.data
+          : [];
+
+      // Convert API title into frontend name
+      const formattedCourses: CourseOption[] = courses
+        .filter(
+          (course: any) =>
+            course.active === true &&
+            course.status === "PUBLISHED"
+        )
+        .map((course: any) => ({
+          id: course.id,
+          name: course.title,
+        }));
+
+      setCourseOptions(formattedCourses);
+
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to load courses."
+        err instanceof Error
+          ? err.message
+          : "Unable to load courses."
       );
     } finally {
       setCoursesLoading(false);
     }
   }, []);
+
 
   const fetchClasses = useCallback(async () => {
     try {
@@ -306,36 +336,36 @@ export default function LiveManager() {
     );
   };
 
-  const copyMeetingLink = async (session: Session) => {
-    const meetingUrl = getMeetingUrl(session.publicId);
+  // Copy the permanent series URL, not the individual session URL.
+  const copyMeetingLink = async (publicId: string, classId: number) => {
+    const meetingUrl = getMeetingUrl(publicId);
 
     if (!meetingUrl) {
-      setError("Meeting room is not available.");
+      setError("Permanent meeting link is not available.");
       return;
     }
 
     try {
       await navigator.clipboard.writeText(meetingUrl);
-      setCopiedSessionId(session.id);
-      setSuccess("Meeting link copied successfully.");
+      setCopiedClassId(classId);
+      setSuccess("Permanent meeting link copied successfully.");
 
       window.setTimeout(() => {
-        setCopiedSessionId((current) =>
-          current === session.id ? null : current
-        );
+        setCopiedClassId((current) => (current === classId ? null : current));
       }, 2500);
     } catch {
       setError("Unable to copy the link. Please copy it manually.");
     }
   };
 
-  const joinLiveClass = (session: Session) => {
-    if (!session.publicId) {
-      setError("Meeting room is not available.");
+  // Admin always opens the permanent series URL.
+  const joinLiveClass = (publicId: string) => {
+    if (!publicId) {
+      setError("Permanent meeting link is not available.");
       return;
     }
 
-    const meetingUrl = getMeetingUrl(session.publicId);
+    const meetingUrl = getMeetingUrl(publicId);
 
     if (!meetingUrl) {
       setError("Unable to generate the meeting URL.");
@@ -448,9 +478,7 @@ export default function LiveManager() {
         .sort((a, b) => a - b)
         .map((day) => weekdays[day]);
 
-      return selectedDays.length
-        ? selectedDays.join(", ")
-        : "No days selected";
+      return selectedDays.length ? selectedDays.join(", ") : "No days selected";
     }
 
     return `Monthly on ${firstDay}${getOrdinal(Number(firstDay))} and ${secondDay}${getOrdinal(Number(secondDay))}`;
@@ -462,17 +490,9 @@ export default function LiveManager() {
 
     const missingFields: string[] = [];
 
-    if (!title.trim()) {
-      missingFields.push("Class Title");
-    }
-
-    if (!startDate) {
-      missingFields.push("Start Date");
-    }
-
-    if (!startTime) {
-      missingFields.push("Class Time");
-    }
+    if (!title.trim()) missingFields.push("Class Title");
+    if (!startDate) missingFields.push("Start Date");
+    if (!startTime) missingFields.push("Class Time");
 
     if (!duration || Number(duration) <= 0) {
       missingFields.push("Class Duration");
@@ -488,10 +508,7 @@ export default function LiveManager() {
     }
 
     if (frequency === "CUSTOM_DAYS") {
-      if (!endDate) {
-        missingFields.push("Schedule Until Date");
-      }
-
+      if (!endDate) missingFields.push("Schedule Until Date");
       if (customWeekdays.length === 0) {
         missingFields.push("At least one Custom Weekday");
       }
@@ -547,24 +564,13 @@ export default function LiveManager() {
       duration: Number(duration),
 
       weeklyDay:
-        frequency === "WEEKLY"
-          ? weekdays.indexOf(weeklyDay)
-          : undefined,
+        frequency === "WEEKLY" ? weekdays.indexOf(weeklyDay) : undefined,
 
-      firstDay:
-        frequency === "MONTHLY_TWICE"
-          ? Number(firstDay)
-          : undefined,
+      firstDay: frequency === "MONTHLY_TWICE" ? Number(firstDay) : undefined,
 
-      secondDay:
-        frequency === "MONTHLY_TWICE"
-          ? Number(secondDay)
-          : undefined,
+      secondDay: frequency === "MONTHLY_TWICE" ? Number(secondDay) : undefined,
 
-      customWeekdays:
-        frequency === "CUSTOM_DAYS"
-          ? customWeekdays
-          : undefined,
+      customWeekdays: frequency === "CUSTOM_DAYS" ? customWeekdays : undefined,
 
       selectedCourse: selectedCourse ? Number(selectedCourse) : null,
     };
@@ -591,7 +597,7 @@ export default function LiveManager() {
       setSearch("");
 
       setSuccess(
-        "Live class created successfully. Your meeting links are ready in Class Details."
+        "Live class created successfully. Your permanent meeting link is ready in Class Details."
       );
     } catch (err) {
       setError(
@@ -677,15 +683,10 @@ export default function LiveManager() {
     )
     .sort(
       (a, b) =>
-        new Date(a.scheduledAt).getTime() -
-        new Date(b.scheduledAt).getTime()
+        new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
     )[0];
 
-  const formField = (
-    label: string,
-    child: React.ReactNode,
-    hint?: string
-  ) => (
+  const formField = (label: string, child: ReactNode, hint?: string) => (
     <div className="min-w-0">
       <label className="mb-2 block text-xs font-semibold text-[#121414]/80 sm:text-sm">
         {label}
@@ -699,7 +700,6 @@ export default function LiveManager() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#FAF5ED] px-3 py-4 text-[#121414] sm:px-5 sm:py-6 lg:px-8">
-      {/* TOAST */}
       {(success || error) && (
         <div
           role={error ? "alert" : "status"}
@@ -741,7 +741,6 @@ export default function LiveManager() {
         </div>
       )}
 
-      {/* BACKGROUND */}
       <div className="pointer-events-none fixed -left-40 top-20 h-80 w-80 rounded-full bg-[#EFE8A8]/40 blur-[100px]" />
       <div className="pointer-events-none fixed -right-40 top-60 h-80 w-80 rounded-full bg-[#E8D8C5]/60 blur-[110px]" />
 
@@ -989,7 +988,6 @@ export default function LiveManager() {
                   </div>
                 </div>
 
-                {/* FOUR FREQUENCY OPTIONS */}
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   {[
                     {
@@ -1039,9 +1037,7 @@ export default function LiveManager() {
                           }`}
                         />
                       </div>
-                      <h4 className="mt-3 text-sm font-bold">
-                        {option.title}
-                      </h4>
+                      <h4 className="mt-3 text-sm font-bold">{option.title}</h4>
                       <p className="mt-1 text-[11px] text-[#121414]/50">
                         {option.detail}
                       </p>
@@ -1260,7 +1256,6 @@ export default function LiveManager() {
                       end date.
                     </p>
 
-                    {/* START AND END DATE */}
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
                       {formField(
                         "Starting Date *",
@@ -1300,7 +1295,6 @@ export default function LiveManager() {
                       )}
                     </div>
 
-                    {/* WEEKDAY CHECKBOXES */}
                     <div className="mt-6">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -1358,7 +1352,6 @@ export default function LiveManager() {
                       )}
                     </div>
 
-                    {/* SELECTED DAYS PREVIEW */}
                     <div className="mt-5 rounded-xl border border-[#C9A45C]/25 bg-white p-4">
                       <p className={sectionLabel}>Selected Days Preview</p>
 
@@ -1451,11 +1444,11 @@ export default function LiveManager() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold">
-                        Automatic Meeting Link
+                        Permanent Meeting Link
                       </p>
                       <p className="mt-1 text-[11px] leading-5 text-[#121414]/50">
-                        A unique student joining URL is generated for every
-                        session after creation.
+                        One permanent student joining URL is generated for
+                        this class and reused for every scheduled session.
                       </p>
                     </div>
                     <span className="rounded-full bg-[#EFE8A8]/60 px-3 py-1.5 text-[9px] font-bold text-[#806326]">
@@ -1494,9 +1487,7 @@ export default function LiveManager() {
                     ["Recording", "Planned"],
                   ].map(([label, value]) => (
                     <div key={label} className="min-w-0">
-                      <p className="text-[10px] text-[#121414]/45">
-                        {label}
-                      </p>
+                      <p className="text-[10px] text-[#121414]/45">{label}</p>
                       <p className="mt-1 break-words text-xs font-bold sm:text-sm">
                         {value}
                       </p>
@@ -1654,6 +1645,9 @@ export default function LiveManager() {
 
                   const joinableSession = liveSession || nextSession;
 
+                  // All sessions in this class use the same permanent URL.
+                  const permanentMeetingUrl = getMeetingUrl(item.publicId);
+
                   return (
                     <article
                       key={item.id}
@@ -1662,11 +1656,11 @@ export default function LiveManager() {
                       <div className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#EFE8A8] to-transparent" />
                       <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#EFE8A8]/35 blur-3xl transition duration-700 group-hover:scale-125" />
                       <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-[#C9A45C]/10 blur-3xl" />
+
                       <div className="relative p-4 sm:p-5 lg:p-6">
                         <div className="w-full">
-                          {/* CLASS INFORMATION + ACTIONS */}
-                          <div className="grid w-full grid-cols-1 gap-5 p-1 sm:p-2 sm:p-2 md:grid-cols-[minmax(0,1fr)_250px] md:items-start">
-                            {/* LEFT: CLASS INFORMATION */}
+                          <div className="grid w-full grid-cols-1 gap-5 p-1 sm:p-2 md:grid-cols-[minmax(0,1fr)_250px] md:items-start">
+                            {/* LEFT */}
                             <div className="flex min-w-0 items-start gap-4">
                               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C9A45C]/40 bg-gradient-to-br from-white via-[#EFE8A8] to-[#E8D8C5] text-2xl text-[#806326] shadow-sm">
                                 ◷
@@ -1687,7 +1681,9 @@ export default function LiveManager() {
                                   >
                                     <span
                                       className={`h-1.5 w-1.5 rounded-full ${
-                                        item.isActive ? "bg-[#C9A45C]" : "bg-red-500"
+                                        item.isActive
+                                          ? "bg-[#C9A45C]"
+                                          : "bg-red-500"
                                       }`}
                                     />
                                     {item.isActive ? "Active" : "Cancelled"}
@@ -1729,7 +1725,7 @@ export default function LiveManager() {
                               </div>
                             </div>
 
-                            {/* RIGHT: ACTION PANEL */}
+                            {/* RIGHT: ACTIONS */}
                             <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[#C9A45C]/25 bg-white/85 p-4 shadow-sm">
                               <div className="flex items-center justify-between">
                                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#121414]/40">
@@ -1759,11 +1755,12 @@ export default function LiveManager() {
                               {item.isActive && joinableSession && (
                                 <button
                                   type="button"
-                                  onClick={() => joinLiveClass(joinableSession)}
-                                  disabled={!joinableSession.publicId}
+                                  onClick={() => joinLiveClass(item.publicId)}
+                                  disabled={!item.publicId}
                                   className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#C9A45C] bg-gradient-to-r from-[#EFE8A8] to-[#C9A45C] px-3 py-3 text-xs font-bold text-[#121414] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
                                 >
-                                  ▶ {joinableSession.status === "LIVE"
+                                  ▶{" "}
+                                  {joinableSession.status === "LIVE"
                                     ? "Join Live Session"
                                     : "Join Class"}
                                 </button>
@@ -1807,16 +1804,65 @@ export default function LiveManager() {
                               <div className="rounded-xl bg-[#FAF5ED]/70 p-4">
                                 <p className={sectionLabel}>Meeting access</p>
                                 <p className="mt-2 text-xs leading-6 text-[#121414]/65">
-                                  Each session has its own student meeting URL.
-                                  Copy the link to share with students.
+                                  One permanent student meeting URL is shared
+                                  across all scheduled sessions. The same link
+                                  becomes active whenever the next session
+                                  starts.
                                 </p>
                               </div>
                             </div>
 
+                            {/* PERMANENT URL - shown ONCE per class */}
+                            <div className="rounded-xl border border-[#C9A45C]/25 bg-white p-3 sm:p-4">
+                              <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#A17B36]">
+                                Permanent Student Meeting URL
+                              </label>
+
+                              <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
+                                <input
+                                  readOnly
+                                  value={permanentMeetingUrl}
+                                  aria-label="Permanent student meeting URL"
+                                  className="min-w-0 flex-1 rounded-lg border border-[#C9A45C]/25 bg-[#FAF5ED] px-3 py-2.5 text-[11px] text-[#121414]/70 outline-none"
+                                />
+
+                                <div className="grid grid-cols-2 gap-2 sm:flex">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      copyMeetingLink(item.publicId, item.id)
+                                    }
+                                    disabled={!item.publicId}
+                                    className="rounded-lg border border-[#C9A45C]/45 bg-[#EFE8A8]/40 px-3 py-2.5 text-[11px] font-bold text-[#806326] hover:bg-[#EFE8A8]/70 disabled:opacity-40"
+                                  >
+                                    {copiedClassId === item.id
+                                      ? "✓ Copied"
+                                      : "▣ Copy Link"}
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => joinLiveClass(item.publicId)}
+                                    disabled={!item.isActive || !item.publicId}
+                                    className="rounded-lg border border-[#C9A45C] bg-gradient-to-br from-[#EFE8A8] to-[#C9A45C] px-3 py-2.5 text-[11px] font-bold text-[#121414] disabled:cursor-not-allowed disabled:opacity-40"
+                                  >
+                                    ▶ Join
+                                  </button>
+                                </div>
+                              </div>
+
+                              <p className="mt-2 text-[10px] leading-5 text-[#121414]/40">
+                                Share this permanent URL with students. It is
+                                reused for every scheduled session in this
+                                class.
+                              </p>
+                            </div>
+
+                            {/* SESSIONS LIST - date + status only */}
                             <div>
                               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                                 <p className={sectionLabel}>
-                                  Scheduled Sessions & Meeting Links
+                                  Scheduled Sessions
                                 </p>
                                 <span className="text-[10px] text-[#121414]/45">
                                   {item.sessions.length} total sessions
@@ -1829,84 +1875,25 @@ export default function LiveManager() {
                                 </p>
                               ) : (
                                 <div className="space-y-3">
-                                  {item.sessions.map((session) => {
-                                    const meetingUrl = getMeetingUrl(
-                                      session.publicId
-                                    );
-
-                                    const canJoin =
-                                      item.isActive &&
-                                      ["SCHEDULED", "LIVE"].includes(
-                                        session.status
-                                      );
-
-                                    return (
-                                      <div
-                                        key={session.id}
-                                        className="min-w-0 rounded-xl border border-[#C9A45C]/25 bg-white p-3 sm:p-4"
-                                      >
-                                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                          <div className="min-w-0">
-                                            <p className="text-xs font-bold sm:text-sm">
-                                              {formatDate(session.scheduledAt)}
-                                            </p>
-                                            <p className="mt-1 text-[10px] text-[#121414]/45">
-                                              {session.durationMinutes} minutes
-                                              · Session #{session.id}
-                                            </p>
-                                          </div>
-                                          <StatusBadge status={session.status} />
-                                        </div>
-
-                                        <div className="mt-4 border-t border-[#C9A45C]/15 pt-3">
-                                          <label className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#A17B36]">
-                                            Student Meeting URL
-                                          </label>
-
-                                          <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
-                                            <input
-                                              readOnly
-                                              value={meetingUrl}
-                                              aria-label="Student meeting URL"
-                                              className="min-w-0 flex-1 rounded-lg border border-[#C9A45C]/25 bg-[#FAF5ED] px-3 py-2.5 text-[11px] text-[#121414]/70 outline-none"
-                                            />
-
-                                            <div className="grid grid-cols-2 gap-2 sm:flex">
-                                              <button
-                                                type="button"
-                                                onClick={() =>
-                                                  copyMeetingLink(session)
-                                                }
-                                                className="rounded-lg border border-[#C9A45C]/45 bg-[#EFE8A8]/40 px-3 py-2.5 text-[11px] font-bold text-[#806326] hover:bg-[#EFE8A8]/70"
-                                              >
-                                                {copiedSessionId === session.id
-                                                  ? "✓ Copied"
-                                                  : "▣ Copy Link"}
-                                              </button>
-
-                                              <button
-                                                type="button"
-                                                onClick={() =>
-                                                  joinLiveClass(session)
-                                                }
-                                                disabled={
-                                                  !canJoin || !session.publicId
-                                                }
-                                                className="rounded-lg border border-[#C9A45C] bg-gradient-to-br from-[#EFE8A8] to-[#C9A45C] px-3 py-2.5 text-[11px] font-bold text-[#121414] disabled:cursor-not-allowed disabled:opacity-40"
-                                              >
-                                                ▶ Join
-                                              </button>
-                                            </div>
-                                          </div>
-
-                                          <p className="mt-2 text-[10px] leading-5 text-[#121414]/40">
-                                            Share this URL with students to let
-                                            them access this session.
+                                  {item.sessions.map((session) => (
+                                    <div
+                                      key={session.id}
+                                      className="min-w-0 rounded-xl border border-[#C9A45C]/25 bg-white p-3 sm:p-4"
+                                    >
+                                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                        <div className="min-w-0">
+                                          <p className="text-xs font-bold sm:text-sm">
+                                            {formatDate(session.scheduledAt)}
+                                          </p>
+                                          <p className="mt-1 text-[10px] text-[#121414]/45">
+                                            {session.durationMinutes} minutes ·
+                                            Session #{session.id}
                                           </p>
                                         </div>
+                                        <StatusBadge status={session.status} />
                                       </div>
-                                    );
-                                  })}
+                                    </div>
+                                  ))}
                                 </div>
                               )}
                             </div>

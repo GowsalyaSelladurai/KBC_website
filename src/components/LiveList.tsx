@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 type LiveSession = {
   id: number;
@@ -13,6 +13,7 @@ type LiveSession = {
 
 type LiveClass = {
   id: number;
+  publicId: string; // Permanent series URL ID -> /live/[publicId]
   title: string;
   description: string | null;
   frequency: string;
@@ -23,13 +24,43 @@ type LiveClass = {
   sessions: LiveSession[];
 };
 
+// Students can join exactly at the scheduled start time.
+const JOIN_EARLY_MINUTES = 0;
+const REFRESH_INTERVAL_MS = 15000;
+
+function canJoinSession(session: LiveSession, now: number) {
+  if (session.status === "LIVE") return true;
+  if (session.status !== "SCHEDULED") return false;
+
+  const startsAt = new Date(session.scheduledAt).getTime();
+  if (Number.isNaN(startsAt)) return false;
+
+  const endsAt = startsAt + session.durationMinutes * 60 * 1000;
+
+  return now >= startsAt - JOIN_EARLY_MINUTES * 60 * 1000 && now <= endsAt;
+}
+
+// A session stays on screen while it is LIVE, or until its end time passes.
+function isSessionVisible(session: LiveSession, now: number) {
+  if (session.status === "LIVE") return true;
+  if (session.status !== "SCHEDULED") return false;
+
+  const startsAt = new Date(session.scheduledAt).getTime();
+  if (Number.isNaN(startsAt)) return false;
+
+  return now <= startsAt + session.durationMinutes * 60 * 1000;
+}
+
 export default function LiveList() {
   const [liveClasses, setLiveClasses] = useState<LiveClass[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    async function fetchLiveClasses() {
+    let cancelled = false;
+
+    async function fetchLiveClasses(showLoader: boolean) {
       try {
         const response = await fetch("/api/student/live-classes", {
           cache: "no-store",
@@ -41,17 +72,41 @@ export default function LiveList() {
           throw new Error(result.message || "Unable to load live classes.");
         }
 
-        setLiveClasses(result.data ?? []);
+        if (!cancelled) {
+          setLiveClasses(result.data ?? []);
+          setError("");
+          setNow(Date.now());
+        }
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Something went wrong."
-        );
+        // Keep showing old data if a background refresh fails.
+        if (!cancelled && showLoader) {
+          setError(
+            err instanceof Error ? err.message : "Something went wrong."
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled && showLoader) setLoading(false);
       }
     }
 
-    fetchLiveClasses();
+    fetchLiveClasses(true);
+
+    // Auto-refresh so the Join button enables as soon as the class goes live.
+    const interval = window.setInterval(
+      () => fetchLiveClasses(false),
+      REFRESH_INTERVAL_MS
+    );
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  // Tick every second so the Join button enables exactly at class time.
+  useEffect(() => {
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(tick);
   }, []);
 
   const formatDate = (date: string) =>
@@ -96,6 +151,18 @@ export default function LiveList() {
     CANCELLED: "Cancelled",
   };
 
+  const joinButtonBase =
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A77B32] to-[#C9A45C] px-5 py-3 text-xs font-bold text-white shadow-md";
+
+  const visibleClasses = liveClasses
+    .map((item) => ({
+      ...item,
+      sessions: item.sessions.filter((session) =>
+        isSessionVisible(session, now)
+      ),
+    }))
+    .filter((item) => item.sessions.length > 0);
+
   if (loading) {
     return (
       <div className="rounded-[24px] border border-[#E4D3B2] bg-[#FFFDF8] p-8 text-center shadow-sm">
@@ -119,7 +186,7 @@ export default function LiveList() {
     );
   }
 
-  if (liveClasses.length === 0) {
+  if (visibleClasses.length === 0) {
     return (
       <div className="rounded-[24px] border border-[#E5D4B5] bg-[#FFFDF8] px-6 py-12 text-center shadow-[0_8px_30px_rgba(89,65,28,0.05)]">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F4E9D1] text-3xl">
@@ -153,7 +220,7 @@ export default function LiveList() {
         </div>
 
         <div className="rounded-full border border-[#E3D0A9] bg-[#FFF9EB] px-4 py-2 text-xs font-semibold text-[#866329]">
-          {liveClasses.reduce(
+          {visibleClasses.reduce(
             (total, item) => total + item.sessions.length,
             0
           )}{" "}
@@ -163,7 +230,7 @@ export default function LiveList() {
 
       {/* Live class cards */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        {liveClasses.map((liveClass) => (
+        {visibleClasses.map((liveClass) => (
           <div
             key={liveClass.id}
             className="group overflow-hidden rounded-[24px] border border-[#E4D3B2] bg-[#FFFDF8] shadow-[0_8px_30px_rgba(89,65,28,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A45C] hover:shadow-[0_14px_35px_rgba(89,65,28,0.12)]"
@@ -206,87 +273,108 @@ export default function LiveList() {
 
             {/* Sessions */}
             <div className="space-y-4 p-5 sm:p-6">
-              {liveClass.sessions.map((session) => (
-                <div
-                  key={session.id}
-                  className="rounded-2xl border border-[#E9DFC9] bg-[#FBF7EE] p-4 sm:p-5"
-                >
-                  {/* Session status */}
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A17A35]">
-                      Class Schedule
-                    </span>
+              {liveClass.sessions.map((session) => {
+                const joinable =
+                  Boolean(liveClass.publicId) && canJoinSession(session, now);
 
-                    <span
-                      className={`rounded-full border px-3 py-1 text-[10px] font-bold ${
-                        statusStyles[session.status]
-                      }`}
-                    >
-                      {statusLabels[session.status]}
-                    </span>
-                  </div>
+                const isLive = session.status === "LIVE";
 
-                  {/* Date and time */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E3D0A9] bg-[#F2E6CD]">
-                        <span className="text-[9px] font-bold uppercase text-[#99732F]">
-                          {formatMonth(session.scheduledAt)}
-                        </span>
-                        <span className="text-lg font-bold leading-none text-[#4A3820]">
-                          {formatDay(session.scheduledAt)}
-                        </span>
+                return (
+                  <div
+                    key={session.id}
+                    className="rounded-2xl border border-[#E9DFC9] bg-[#FBF7EE] p-4 sm:p-5"
+                  >
+                    {/* Session status */}
+                    <div className="mb-4 flex items-center justify-between gap-2">
+                      <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A17A35]">
+                        Class Schedule
+                      </span>
+
+                      <span
+                        className={`rounded-full border px-3 py-1 text-[10px] font-bold ${
+                          statusStyles[session.status]
+                        }`}
+                      >
+                        {statusLabels[session.status]}
+                      </span>
+                    </div>
+
+                    {/* Date and time */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E3D0A9] bg-[#F2E6CD]">
+                          <span className="text-[9px] font-bold uppercase text-[#99732F]">
+                            {formatMonth(session.scheduledAt)}
+                          </span>
+                          <span className="text-lg font-bold leading-none text-[#4A3820]">
+                            {formatDay(session.scheduledAt)}
+                          </span>
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A18D6C]">
+                            Date
+                          </p>
+                          <p className="mt-1 text-xs font-bold text-[#443725]">
+                            {formatDate(session.scheduledAt)}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A18D6C]">
-                          Date
-                        </p>
-                        <p className="mt-1 text-xs font-bold text-[#443725]">
-                          {formatDate(session.scheduledAt)}
-                        </p>
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E3D0A9] bg-[#F2E6CD] text-lg text-[#866329]">
+                          ◷
+                        </div>
+
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A18D6C]">
+                            Time
+                          </p>
+                          <p className="mt-1 text-xs font-bold text-[#443725]">
+                            {formatTime(session.scheduledAt)}
+                          </p>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E3D0A9] bg-[#F2E6CD] text-lg text-[#866329]">
-                        ◷
-                      </div>
-
+                    {/* Duration and join */}
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5D9C1] pt-4">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A18D6C]">
-                          Time
+                          Duration
                         </p>
-                        <p className="mt-1 text-xs font-bold text-[#443725]">
-                          {formatTime(session.scheduledAt)}
+                        <p className="mt-1 text-sm font-bold text-[#443725]">
+                          ◷ {session.durationMinutes} minutes
                         </p>
                       </div>
+
+                      {joinable ? (
+                        <Link
+                          href={`/live/${encodeURIComponent(liveClass.publicId)}`}
+                          className={`${joinButtonBase} transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg`}
+                        >
+                          <span>▶</span>
+                          {isLive ? "Join Live Class" : "Join Waiting Room"}
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          title={
+                            session.status === "SCHEDULED"
+                              ? "Joining opens at the scheduled class time."
+                              : "This session is no longer available to join."
+                          }
+                          className={`${joinButtonBase} cursor-not-allowed opacity-50`}
+                        >
+                          <span>▶</span>
+                          Join Live Class
+                        </button>
+                      )}
                     </div>
                   </div>
-
-                  {/* Duration and join */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5D9C1] pt-4">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A18D6C]">
-                        Duration
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-[#443725]">
-                        ◷ {session.durationMinutes} minutes
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled
-                      title="Live joining will be enabled after LiveKit access is connected."
-                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A77B32] to-[#C9A45C] px-5 py-3 text-xs font-bold text-white opacity-60 shadow-md"
-                    >
-                      <span>▶</span>
-                      Join Live Class
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         ))}

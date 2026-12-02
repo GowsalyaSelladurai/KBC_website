@@ -379,6 +379,7 @@ model Recording {
 
 model LiveClassSeries {
   id          Int     @id @default(autoincrement())
+  publicId String @unique @default(cuid())
   title       String
   description String?
 

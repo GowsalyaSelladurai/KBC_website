@@ -321,7 +321,8 @@ function generateSessions(input: ScheduleInput) {
 // GET - FETCH ALL LIVE CLASSES
 // ==========================================
 
-export async function GET() {
+
+export async function GET(request: NextRequest) {
   try {
     const liveClasses = await prisma.liveClassSeries.findMany({
       orderBy: {
@@ -340,19 +341,28 @@ export async function GET() {
       },
     });
 
+    const data = liveClasses.map((series) => ({
+      ...series,
+      meetingUrl: `${request.nextUrl.origin}/live/${series.publicId}`,
+    }));
+
     return NextResponse.json(
       jsonSafe({
         success: true,
-        data: liveClasses,
+        data,
       })
     );
   } catch (error) {
-    console.error("Fetch live classes error:", error);
+    console.error("GET LIVE CLASSES ERROR:", error);
 
     return NextResponse.json(
       {
         success: false,
         message: "Unable to fetch live classes.",
+        error:
+          error instanceof Error
+            ? error.message
+            : "Unknown error",
       },
       { status: 500 }
     );

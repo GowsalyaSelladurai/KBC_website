@@ -1788,6 +1788,7 @@ export type RecordingScalarFieldEnum = (typeof RecordingScalarFieldEnum)[keyof t
 
 export const LiveClassSeriesScalarFieldEnum = {
   id: 'id',
+  publicId: 'publicId',
   title: 'title',
   description: 'description',
   frequency: 'frequency',

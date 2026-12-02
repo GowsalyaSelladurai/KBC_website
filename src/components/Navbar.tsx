@@ -94,7 +94,7 @@ export const navigation = [
       },
       {
         label: "Live Classes",
-        href: "/live-classes",
+        href: "/admin/live",
         icon: Radio,
       },
       {
@@ -280,7 +280,7 @@ export default function Navbar() {
                       ? "text-[#171717]"
                       : "text-[#B5AEA2] hover:text-[#F7F1E5]"
                   }`}
-                >
+                >Admin123
                   {active && (
                     <motion.span
                       layoutId="kbc-navbar-indicator"
