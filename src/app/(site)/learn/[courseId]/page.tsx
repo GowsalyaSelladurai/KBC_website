@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CourseLearningWorkspace, {
+  type LearningCertificateInfo,
   type LearningCourseMeta,
 } from "@/components/learning/CourseLearningWorkspace";
 import { verifyCourseLearningAccess } from "@/lib/learning/accessBoundary";
@@ -24,24 +25,27 @@ function AccessStatusCard({
   secondaryLabel?: string;
 }) {
   return (
-    <div className="kbc-luxury-bg min-h-[calc(100vh-4rem)] py-16">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F5F0E8] py-16 text-[#292522]">
       <div className="wrap">
-        <div className="kbc-gold-card mx-auto max-w-lg space-y-4 rounded-2xl p-10 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D6AD65]/35 bg-[#211A12] text-xl text-[#D6AD65]">
+        <div className="mx-auto max-w-lg space-y-4 rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-10 text-center shadow-[0_12px_35px_rgba(75,55,30,.06)]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#B89970]/40 bg-[#FAF5ED] text-xl text-[#B89970]">
             ✦
           </div>
-          <h1 className="font-serif text-2xl font-semibold text-white">
+          <h1 className="font-serif text-2xl font-semibold text-[#292522]">
             {title}
           </h1>
-          <p className="text-sm text-[#BDB4A7]">{message}</p>
+          <p className="text-sm leading-relaxed text-[#777067]">{message}</p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link href={primaryHref} className="kbc-gold-btn !rounded-full">
+            <Link
+              href={primaryHref}
+              className="rounded-full bg-[#292522] px-6 py-2.5 text-sm font-semibold text-[#F5F0E8] transition hover:bg-[#B89970] hover:text-[#292522]"
+            >
               {primaryLabel}
             </Link>
             {secondaryHref && secondaryLabel ? (
               <Link
                 href={secondaryHref}
-                className="rounded-full border border-[#D6AD65]/35 px-5 py-2.5 text-sm font-medium text-[#D6AD65] transition hover:bg-[#211A12]"
+                className="rounded-full border border-[#E8DDCE] bg-white px-5 py-2.5 text-sm font-medium text-[#292522] transition hover:border-[#B89970] hover:bg-[#FAF5ED]"
               >
                 {secondaryLabel}
               </Link>
@@ -106,6 +110,23 @@ export default async function LearnCoursePage({
     );
   }
 
+  const existingCertificate = await prisma.certificate.findUnique({
+    where: {
+      userId_courseId: {
+        userId: access.userId,
+        courseId: access.numericCourseId,
+      },
+    },
+    select: {
+      certificateNumber: true,
+      studentName: true,
+      courseTitle: true,
+      issuedAt: true,
+      status: true,
+      revokeReason: true,
+    },
+  });
+
   const course = await prisma.course.findFirst({
     where: {
       id: access.numericCourseId,
@@ -140,9 +161,23 @@ export default async function LearnCoursePage({
     duration: course.durationDays ? `${course.durationDays} days` : null,
   };
 
+  const initialCertificate: LearningCertificateInfo | null = existingCertificate
+    ? {
+        certificateNumber: existingCertificate.certificateNumber,
+        studentName: existingCertificate.studentName,
+        courseTitle: existingCertificate.courseTitle,
+        issuedAt: existingCertificate.issuedAt.toISOString(),
+        status: existingCertificate.status,
+        revokeReason: existingCertificate.revokeReason,
+      }
+    : null;
+
   return (
-    <div className="kbc-luxury-bg min-h-[calc(100vh-4rem)]">
-      <CourseLearningWorkspace course={courseMeta} />
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F5F0E8] text-[#292522]">
+      <CourseLearningWorkspace
+        course={courseMeta}
+        initialCertificate={initialCertificate}
+      />
     </div>
   );
 }

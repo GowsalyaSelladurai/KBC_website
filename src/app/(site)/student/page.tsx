@@ -14,133 +14,154 @@ export default async function StudentPage() {
     redirect("/login");
   }
 
-  const now = new Date();
+  if (user.role === "admin") {
+    redirect("/admin");
+  }
 
-  const enrollments = await prisma.enrollment.findMany({
-    where: {
-      userId: user.id,
-      paymentStatus: "PAID",
-    },
-    orderBy: { enrolledAt: "desc" },
-    select: {
-      id: true,
-      expiresAt: true,
-      course: {
-        select: {
-          id: true,
-          title: true,
-          description: true,
-          imageUrl: true,
-          icon: true,
-          durationDays: true,
-          status: true,
-          active: true,
-          modules: {
-            select: {
-              lessons: {
-                select: { id: true },
+  const userId = Number(user.id);
+  if (!Number.isSafeInteger(userId) || userId <= 0) {
+    redirect("/login");
+  }
+
+  const now = Date.now();
+
+  const [enrollments, completedProgress, dbRecordings] = await Promise.all([
+    prisma.enrollment.findMany({
+      where: {
+        userId,
+        paymentStatus: "PAID",
+      },
+      orderBy: { enrolledAt: "desc" },
+      include: {
+        course: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            imageUrl: true,
+            icon: true,
+            durationDays: true,
+            status: true,
+            active: true,
+            modules: {
+              orderBy: { sortOrder: "asc" },
+              select: {
+                lessons: {
+                  orderBy: { sortOrder: "asc" },
+                  select: {
+                    id: true,
+                    videoStatus: true,
+                    bunnyVideoId: true,
+                  },
+                },
               },
             },
           },
         },
       },
-    },
-  });
+    }),
+    prisma.videoProgress.findMany({
+      where: {
+        userId,
+        completed: true,
+      },
+      select: {
+        lessonId: true,
+      },
+    }),
+    prisma.recording.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 20,
+      select: {
+        id: true,
+        title: true,
+        videoUrl: true,
+        courseId: true,
+        createdAt: true,
+      },
+    }),
+  ]);
 
-  const allLessonIds = enrollments.flatMap((row) =>
-    row.course.modules.flatMap((mod) => mod.lessons.map((l) => l.id)),
-  );
+  const completedLessonIds = new Set(completedProgress.map((p) => p.lessonId));
 
-  const completedRows =
-    allLessonIds.length > 0
-      ? await prisma.videoProgress.findMany({
-          where: {
-            userId: user.id,
-            lessonId: { in: allLessonIds },
-            completed: true,
-          },
-          select: { lessonId: true },
-        })
-      : [];
-
-  const completedLessonIds = new Set(completedRows.map((c) => c.lessonId));
-
-  const courses: StudentDashboardCourseItem[] = enrollments.map((row) => {
-    const courseLessonIds = row.course.modules.flatMap((mod) =>
-      mod.lessons.map((l) => l.id),
+  const courses: StudentDashboardCourseItem[] = enrollments.map((enrollment) => {
+    const eligibleLessonIds = enrollment.course.modules.flatMap((mod) =>
+      mod.lessons
+        .filter(
+          (lesson) =>
+            lesson.videoStatus === "READY" &&
+            typeof lesson.bunnyVideoId === "string" &&
+            lesson.bunnyVideoId.trim().length > 0,
+        )
+        .map((lesson) => lesson.id),
     );
-    const totalLessons = courseLessonIds.length;
-    const completedLessons = courseLessonIds.filter((lid) =>
-      completedLessonIds.has(lid),
+
+    const totalLessons = eligibleLessonIds.length;
+    const completedLessons = eligibleLessonIds.filter((lessonId) =>
+      completedLessonIds.has(lessonId),
     ).length;
+
     const progress =
       totalLessons > 0
         ? Math.min(100, Math.round((completedLessons / totalLessons) * 100))
         : 0;
-    const msLeft = Math.max(0, row.expiresAt.getTime() - now.getTime());
+
+    const msLeft = Math.max(0, enrollment.expiresAt.getTime() - now);
     const expired = msLeft <= 0;
-    const unavailable = !row.course.active || row.course.status !== "PUBLISHED";
+    const unavailable =
+      enrollment.course.status !== "PUBLISHED" || !enrollment.course.active;
+    const completed =
+      !unavailable &&
+      !expired &&
+      totalLessons > 0 &&
+      completedLessons >= totalLessons;
 
     return {
       enrollment: {
-        id: row.id,
+        id: enrollment.id,
         msLeft,
         done: completedLessons,
       },
       course: {
-        id: row.course.id,
-        name: row.course.title,
-        description: row.course.description,
-        imageUrl: row.course.imageUrl,
-        icon: row.course.icon,
-        durationDays: row.course.durationDays,
+        id: enrollment.course.id,
+        name: enrollment.course.title,
+        description: enrollment.course.description,
+        imageUrl: enrollment.course.imageUrl,
+        icon: enrollment.course.icon,
+        durationDays: enrollment.course.durationDays,
       },
       totalLessons,
       completedLessons,
       progress,
       expired,
-      completed: totalLessons > 0 && completedLessons >= totalLessons,
+      completed,
       unavailable,
     };
   });
 
-  const activeCourseIds = courses
-    .filter((c) => !c.expired && !c.unavailable)
-    .map((c) => c.course.id);
+  const activePaidCourseIds = new Set(
+    courses
+      .filter((item) => !item.expired && !item.unavailable)
+      .map((item) => item.course.id),
+  );
 
-  const dbRecordings =
-    activeCourseIds.length > 0
-      ? await prisma.recording.findMany({
-          where: {
-            courseId: { in: activeCourseIds },
-          },
-          orderBy: { createdAt: "desc" },
-          select: {
-            id: true,
-            title: true,
-            videoUrl: true,
-            createdAt: true,
-          },
-        })
-      : [];
-
-  const recordings: StudentDashboardRecordingItem[] = dbRecordings.map(
-    (rec) => ({
+  const recordings: StudentDashboardRecordingItem[] = dbRecordings
+    .filter((rec) => rec.courseId === null || activePaidCourseIds.has(rec.courseId))
+    .map((rec) => ({
       id: rec.id,
       title: rec.title,
       videoUrl: rec.videoUrl,
       dateLabel: rec.createdAt.toLocaleDateString("en-IN", {
-        day: "numeric",
+        day: "2-digit",
         month: "short",
         year: "numeric",
       }),
       durationLabel: "Recorded session",
-    }),
-  );
+    }));
 
   return (
     <StudentDashboardClient
-      studentName={user.name}
+      studentName={user.name || "Student"}
       courses={courses}
       recordings={recordings}
     />

@@ -1,35 +1,7 @@
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/600.css";
-@import "@fontsource/inter/700.css";
-
-@import "@fontsource/playfair-display/400.css";
-@import "@fontsource/playfair-display/600.css";
-@import "@fontsource/playfair-display/700.css";
-
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/700.css";
-
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
-
-:root {
-  --font-sans: "Inter";
-  --font-serif: "Playfair Display";
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.font-jakarta {
-  font-family: "Plus Jakarta Sans", sans-serif;
-}
-
-.font-cormorant {
-  font-family: "Cormorant Garamond", serif;
-}
 /* =========================================
    KBC BASE THEME
 ========================================= */
@@ -111,17 +83,10 @@
   background-color: transparent;
 }
 
-/* Luxury theme for admin pages */
 .kbc-admin-pages-theme {
-  background-color: #f7f1e8;
-  color: #171714;
   min-height: 100vh;
-}
-
-/* Keep the admin workspace light */
-.kbc-admin-pages-theme main {
-  background-color: #f7f1e8;
-  color: #171714;
+  background-color: #242424;
+  color: #f3f1e6;
 }
 
 /* =========================================
@@ -181,7 +146,7 @@
     border-color: rgba(255, 233, 138, 0.82) !important;
     box-shadow:
       0 0 0 1px rgba(255, 240, 166, 0.52),
-      0 0 18px rgba(255, 233, 138, 0.3),
+      0 0 18px rgba(255, 233, 138, 0.30),
       0 12px 32px -6px rgba(245, 215, 110, 0.26),
       0 22px 46px -14px rgba(255, 193, 7, 0.22),
       inset 0 0 18px rgba(255, 240, 166, 0.14) !important;
@@ -425,7 +390,10 @@
   justify-content: center;
   border-radius: 50%;
 
-  background: conic-gradient(#efe8a8 0deg 309deg, #393d36 309deg 360deg);
+  background: conic-gradient(
+    #EFE8A8 0deg 309deg,
+    #393d36 309deg 360deg
+  );
 
   animation: kbcPulseReveal 1.5s ease-out forwards;
   box-shadow: 0 0 30px rgba(239, 232, 168, 0.08);
@@ -459,7 +427,7 @@
 ========================================= */
 
 .kbc-progress-fill {
-  background: linear-gradient(90deg, #b9b17b, #efe8a8);
+  background: linear-gradient(90deg, #b9b17b, #EFE8A8);
   box-shadow: 0 0 12px rgba(239, 232, 168, 0.25);
   animation: kbcProgressGrow 1.4s ease-out forwards;
   transform-origin: left;
@@ -546,7 +514,12 @@ nav::-webkit-scrollbar-track {
 }
 
 nav::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #fff8c9 0%, #d6d0a0 45%, #8f8757 100%);
+  background: linear-gradient(
+    180deg,
+    #fff8c9 0%,
+    #d6d0a0 45%,
+    #8f8757 100%
+  );
 
   border-radius: 20px;
   border: 1px solid #24251d;
@@ -555,7 +528,12 @@ nav::-webkit-scrollbar-thumb {
 }
 
 nav::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #fffbdc 0%, #efe8a8 50%, #c4b66f 100%);
+  background: linear-gradient(
+    180deg,
+    #fffbdc 0%,
+    #efe8a8 50%,
+    #c4b66f 100%
+  );
 
   box-shadow:
     0 0 8px rgba(239, 232, 168, 0.65),
@@ -576,7 +554,11 @@ nav::-webkit-scrollbar-button {
 
   position: relative;
 
-  transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+  transform: translate3d(
+    var(--magnetic-x),
+    var(--magnetic-y),
+    0
+  );
 
   transition:
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -586,7 +568,9 @@ nav::-webkit-scrollbar-button {
 }
 
 .kbc-magnetic-active {
-  filter: drop-shadow(0 0 9px rgba(239, 232, 168, 0.16));
+  filter: drop-shadow(
+    0 0 9px rgba(239, 232, 168, 0.16)
+  );
 }
 
 .kbc-magnetic button,
@@ -603,7 +587,7 @@ nav::-webkit-scrollbar-button {
   border-color: rgba(239, 232, 168, 0.42);
 
   box-shadow:
-    0 0 12px rgba(239, 232, 168, 0.1),
+    0 0 12px rgba(239, 232, 168, 0.10),
     inset 0 0 10px rgba(239, 232, 168, 0.035);
 }
 
@@ -1028,7 +1012,11 @@ nav::-webkit-scrollbar-button {
   justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center, rgba(90, 55, 15, 0.18), transparent 55%),
+    radial-gradient(
+      ellipse at center,
+      rgba(90, 55, 15, 0.18),
+      transparent 55%
+    ),
     #090b0a;
   animation: kbcIntroFade 4.5s ease forwards;
 }
@@ -1056,7 +1044,8 @@ nav::-webkit-scrollbar-button {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(239, 232, 168, 0.3))
+  filter:
+    drop-shadow(0 0 12px rgba(239, 232, 168, 0.3))
     drop-shadow(0 0 35px rgba(255, 130, 30, 0.16));
 }
 
@@ -1067,9 +1056,9 @@ nav::-webkit-scrollbar-button {
   background: linear-gradient(
     90deg,
     transparent,
-    #efe8a8,
+    #EFE8A8,
     #ff9b45,
-    #efe8a8,
+    #EFE8A8,
     transparent
   );
   box-shadow: 0 0 15px rgba(255, 150, 50, 0.5);
@@ -1077,7 +1066,7 @@ nav::-webkit-scrollbar-button {
 }
 
 .kbc-intro-content h1 {
-  color: #efe8a8;
+  color: #EFE8A8;
   font-family: Georgia, serif;
   font-size: clamp(22px, 4vw, 38px);
   letter-spacing: 0.24em;
@@ -1102,7 +1091,7 @@ nav::-webkit-scrollbar-button {
   border: 1px solid rgba(239, 232, 168, 0.35);
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.025);
-  color: #efe8a8;
+  color: #EFE8A8;
   font-size: 10px;
   letter-spacing: 0.15em;
   cursor: pointer;
@@ -1124,17 +1113,11 @@ nav::-webkit-scrollbar-button {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(255, 195, 100, 0.8) 1px, transparent 2px),
-    radial-gradient(circle, rgba(239, 232, 168, 0.55) 1px, transparent 2px),
-    radial-gradient(circle, rgba(255, 120, 35, 0.65) 1px, transparent 2px);
-  background-size:
-    130px 130px,
-    190px 190px,
-    240px 240px;
-  background-position:
-    0 0,
-    50px 70px,
-    100px 30px;
+    radial-gradient(circle, rgba(255, 195, 100, .8) 1px, transparent 2px),
+    radial-gradient(circle, rgba(239, 232, 168, .55) 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 120, 35, .65) 1px, transparent 2px);
+  background-size: 130px 130px, 190px 190px, 240px 240px;
+  background-position: 0 0, 50px 70px, 100px 30px;
   opacity: 0;
   animation: kbcParticles 4s ease-in-out infinite;
 }
@@ -1142,7 +1125,7 @@ nav::-webkit-scrollbar-button {
 @keyframes kbcIntroReveal {
   from {
     opacity: 0;
-    transform: translateY(25px) scale(0.94);
+    transform: translateY(25px) scale(.94);
     filter: blur(8px);
   }
   to {
@@ -1155,8 +1138,8 @@ nav::-webkit-scrollbar-button {
 @keyframes kbcLogoReveal {
   from {
     opacity: 0;
-    transform: scale(0.8);
-    filter: brightness(0.3) blur(8px);
+    transform: scale(.8);
+    filter: brightness(.3) blur(8px);
   }
   to {
     opacity: 1;
@@ -1178,20 +1161,18 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcParticles {
-  0%,
-  100% {
-    opacity: 0.15;
+  0%, 100% {
+    opacity: .15;
     transform: translateY(0);
   }
   50% {
-    opacity: 0.65;
+    opacity: .65;
     transform: translateY(-18px);
   }
 }
 
 @keyframes kbcIntroFade {
-  0%,
-  76% {
+  0%, 76% {
     opacity: 1;
     visibility: visible;
   }
@@ -1247,7 +1228,12 @@ nav::-webkit-scrollbar-button {
       rgba(112, 57, 17, 0.22),
       transparent 42%
     ),
-    radial-gradient(ellipse at center, #17110b 0%, #090a09 48%, #030404 100%);
+    radial-gradient(
+      ellipse at center,
+      #17110b 0%,
+      #090a09 48%,
+      #030404 100%
+    );
   animation: kbcScreenEnter 1.2s ease both;
 }
 
@@ -1265,12 +1251,13 @@ nav::-webkit-scrollbar-button {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 25%,
-    rgba(0, 0, 0, 0.25) 65%,
-    rgba(0, 0, 0, 0.85) 115%
-  );
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(0, 0, 0, 0.25) 65%,
+      rgba(0, 0, 0, 0.85) 115%
+    );
 }
 
 .kbc-intro-scanline {
@@ -1321,8 +1308,7 @@ nav::-webkit-scrollbar-button {
   );
   filter: blur(30px);
   opacity: 0;
-  animation:
-    kbcAuraAppear 2s ease 1.6s forwards,
+  animation: kbcAuraAppear 2s ease 1.6s forwards,
     kbcAuraPulse 3s ease-in-out 3.5s infinite;
 }
 
@@ -1335,7 +1321,9 @@ nav::-webkit-scrollbar-button {
   object-fit: contain;
   opacity: 0;
   transform: scale(0.72);
-  filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 211, 120, 0.75))
+  filter:
+    brightness(1.2)
+    drop-shadow(0 0 10px rgba(255, 211, 120, 0.75))
     drop-shadow(0 0 35px rgba(255, 119, 32, 0.48));
   transition:
     opacity 1.1s ease,
@@ -1375,14 +1363,12 @@ nav::-webkit-scrollbar-button {
 }
 
 .kbc-cinematic-intro.is-assembled .kbc-logo-ring-one {
-  animation:
-    kbcRingReveal 1.8s ease 0.1s forwards,
+  animation: kbcRingReveal 1.8s ease 0.1s forwards,
     kbcRingRotate 12s linear 2s infinite;
 }
 
 .kbc-cinematic-intro.is-assembled .kbc-logo-ring-two {
-  animation:
-    kbcRingReveal 2s ease 0.3s forwards,
+  animation: kbcRingReveal 2s ease 0.3s forwards,
     kbcRingRotateReverse 18s linear 2.3s infinite;
 }
 
@@ -1437,7 +1423,11 @@ nav::-webkit-scrollbar-button {
   display: block;
   width: 65px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c69a53);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c69a53
+  );
 }
 
 .kbc-brand-divider span:last-child {
@@ -1535,8 +1525,7 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcAuraPulse {
-  0%,
-  100% {
+  0%, 100% {
     filter: blur(30px);
     transform: translateX(-50%) scale(0.95);
   }
@@ -1582,8 +1571,7 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcLoadingGlow {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.45;
   }
   50% {
@@ -1656,10 +1644,15 @@ nav::-webkit-scrollbar-button {
   background:
     radial-gradient(
       ellipse at 50% 45%,
-      rgba(105, 85, 42, 0.1),
+      rgba(105, 85, 42, 0.10),
       transparent 65%
     ),
-    linear-gradient(135deg, #121414 0%, #171713 45%, #101211 100%);
+    linear-gradient(
+      135deg,
+      #121414 0%,
+      #171713 45%,
+      #101211 100%
+    );
 }
 
 .kbc-liquid-wave {
@@ -1679,13 +1672,14 @@ nav::-webkit-scrollbar-button {
   top: -35%;
   left: -15%;
 
-  background: radial-gradient(
-    ellipse at 35% 35%,
-    rgba(255, 231, 157, 0.85) 0%,
-    rgba(196, 157, 78, 0.45) 25%,
-    rgba(120, 91, 38, 0.18) 48%,
-    transparent 72%
-  );
+  background:
+    radial-gradient(
+      ellipse at 35% 35%,
+      rgba(255, 231, 157, 0.85) 0%,
+      rgba(196, 157, 78, 0.45) 25%,
+      rgba(120, 91, 38, 0.18) 48%,
+      transparent 72%
+    );
 
   animation: kbcLiquidFlowOne 24s ease-in-out infinite alternate;
 }
@@ -1694,13 +1688,14 @@ nav::-webkit-scrollbar-button {
   right: -25%;
   bottom: -45%;
 
-  background: radial-gradient(
-    ellipse at 55% 45%,
-    rgba(239, 232, 168, 0.75) 0%,
-    rgba(184, 143, 66, 0.4) 28%,
-    rgba(105, 79, 35, 0.16) 52%,
-    transparent 72%
-  );
+  background:
+    radial-gradient(
+      ellipse at 55% 45%,
+      rgba(239, 232, 168, 0.75) 0%,
+      rgba(184, 143, 66, 0.40) 28%,
+      rgba(105, 79, 35, 0.16) 52%,
+      transparent 72%
+    );
 
   animation: kbcLiquidFlowTwo 30s ease-in-out infinite alternate;
 }
@@ -1712,12 +1707,13 @@ nav::-webkit-scrollbar-button {
   width: 55vw;
   height: 55vw;
 
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 219, 130, 0.55) 0%,
-    rgba(180, 136, 56, 0.28) 35%,
-    transparent 72%
-  );
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 219, 130, 0.55) 0%,
+      rgba(180, 136, 56, 0.28) 35%,
+      transparent 72%
+    );
 
   opacity: 0.08;
 
@@ -1744,7 +1740,7 @@ nav::-webkit-scrollbar-button {
 .kbc-liquid-glow-two {
   bottom: 5%;
   left: 8%;
-  background: rgba(185, 145, 67, 0.1);
+  background: rgba(185, 145, 67, 0.10);
 
   animation: kbcGoldGlowTwo 20s ease-in-out infinite alternate;
 }
@@ -1788,7 +1784,11 @@ nav::-webkit-scrollbar-button {
       rgba(0, 0, 0, 0.16) 72%,
       rgba(0, 0, 0, 0.4) 100%
     ),
-    linear-gradient(180deg, rgba(18, 20, 20, 0.03), rgba(18, 20, 20, 0.2));
+    linear-gradient(
+      180deg,
+      rgba(18, 20, 20, 0.03),
+      rgba(18, 20, 20, 0.2)
+    );
 }
 
 @keyframes kbcLiquidFlowOne {
@@ -1917,11 +1917,7 @@ nav::-webkit-scrollbar-button {
 
 .kbc-welcome {
   background:
-    radial-gradient(
-      ellipse at 80% 20%,
-      rgba(239, 232, 168, 0.1),
-      transparent 40%
-    ),
+    radial-gradient(ellipse at 80% 20%, rgba(239,232,168,.10), transparent 40%),
     linear-gradient(120deg, #252720, #1b1e1c 55%, #121414);
   isolation: isolate;
   animation: kbcWelcomeAppear 1s ease-out both;
@@ -1932,7 +1928,7 @@ nav::-webkit-scrollbar-button {
   width: 230px;
   height: 230px;
   border-radius: 50%;
-  background: rgba(239, 232, 168, 0.13);
+  background: rgba(239,232,168,.13);
   filter: blur(75px);
   pointer-events: none;
   animation: kbcGlowFloat 7s ease-in-out infinite alternate;
@@ -1954,8 +1950,8 @@ nav::-webkit-scrollbar-button {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #efe8a8;
-  box-shadow: 0 0 9px 2px rgba(239, 232, 168, 0.5);
+  background: #EFE8A8;
+  box-shadow: 0 0 9px 2px rgba(239,232,168,.5);
   opacity: 0;
   pointer-events: none;
   animation: kbcParticleFloat 4s ease-in-out infinite;
@@ -1969,8 +1965,8 @@ nav::-webkit-scrollbar-button {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(239, 232, 168, 0.09),
-    rgba(255, 255, 220, 0.17),
+    rgba(239,232,168,.09),
+    rgba(255,255,220,.17),
     transparent
   );
   filter: blur(12px);
@@ -1979,37 +1975,31 @@ nav::-webkit-scrollbar-button {
 }
 
 .kbc-welcome-label {
-  animation: kbcTextReveal 0.8s ease-out 0.15s both;
+  animation: kbcTextReveal .8s ease-out .15s both;
 }
 
 .kbc-welcome-heading {
-  animation: kbcTextReveal 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+  animation: kbcTextReveal 1s cubic-bezier(.2,.8,.2,1) .35s both;
 }
 
 .kbc-welcome-name {
   display: inline-block;
-  color: #efe8a8;
-  text-shadow: 0 0 22px rgba(239, 232, 168, 0.35);
+  color: #EFE8A8;
+  text-shadow: 0 0 22px rgba(239,232,168,.35);
   animation: kbcNameGlow 3s ease-in-out 1.5s infinite alternate;
 }
 
 .kbc-welcome-subtitle {
-  animation: kbcTextReveal 0.9s ease-out 0.7s both;
+  animation: kbcTextReveal .9s ease-out .7s both;
 }
 
 .kbc-welcome-date {
-  animation: kbcTextReveal 0.9s ease-out 0.95s both;
+  animation: kbcTextReveal .9s ease-out .95s both;
 }
 
 @keyframes kbcWelcomeAppear {
-  from {
-    opacity: 0;
-    transform: translateY(22px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes kbcTextReveal {
@@ -2026,59 +2016,27 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcNameGlow {
-  from {
-    text-shadow: 0 0 8px rgba(239, 232, 168, 0.2);
-  }
-  to {
-    text-shadow:
-      0 0 25px rgba(239, 232, 168, 0.65),
-      0 0 45px rgba(239, 232, 168, 0.2);
-  }
+  from { text-shadow: 0 0 8px rgba(239,232,168,.2); }
+  to { text-shadow: 0 0 25px rgba(239,232,168,.65), 0 0 45px rgba(239,232,168,.2); }
 }
 
 @keyframes kbcGlowFloat {
-  from {
-    transform: translate(0, 0) scale(0.9);
-  }
-  to {
-    transform: translate(-45px, 35px) scale(1.2);
-  }
+  from { transform: translate(0,0) scale(.9); }
+  to { transform: translate(-45px,35px) scale(1.2); }
 }
 
 @keyframes kbcParticleFloat {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.5);
-  }
-  35% {
-    opacity: 0.8;
-  }
-  75% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-35px) scale(1.3);
-  }
+  0% { opacity: 0; transform: translateY(18px) scale(.5); }
+  35% { opacity: .8; }
+  75% { opacity: .5; }
+  100% { opacity: 0; transform: translateY(-35px) scale(1.3); }
 }
 
 @keyframes kbcWelcomeSweep {
-  0%,
-  35% {
-    left: -40%;
-    opacity: 0;
-  }
-  45% {
-    opacity: 1;
-  }
-  75% {
-    left: 130%;
-    opacity: 0.7;
-  }
-  100% {
-    left: 130%;
-    opacity: 0;
-  }
+  0%, 35% { left: -40%; opacity: 0; }
+  45% { opacity: 1; }
+  75% { left: 130%; opacity: .7; }
+  100% { left: 130%; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2106,7 +2064,10 @@ nav::-webkit-scrollbar-button {
   border-radius: 18px;
   background: rgba(34, 37, 34, 0.9);
 
-  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform:
+    perspective(1000px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
 
   transition:
     transform 0.4s ease,
@@ -2163,14 +2124,13 @@ nav::-webkit-scrollbar-button {
   background:
     linear-gradient(#222522, #222522) padding-box,
     conic-gradient(
-        from 0deg,
-        transparent,
-        #b89b58,
-        #fff3bd,
-        #d6c58b,
-        transparent
-      )
-      border-box;
+      from 0deg,
+      transparent,
+      #b89b58,
+      #fff3bd,
+      #d6c58b,
+      transparent
+    ) border-box;
   animation: kbcChampagneBorder 5s linear infinite;
 }
 
@@ -2239,8 +2199,7 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcAmbientHalo {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.25;
     transform: scale(0.96);
   }
@@ -2257,24 +2216,15 @@ nav::-webkit-scrollbar-button {
     radial-gradient(circle, #fff0a8 1px, transparent 2px),
     radial-gradient(circle, #d6b96e 1px, transparent 2px),
     radial-gradient(circle, #fff3c4 1px, transparent 2px);
-  background-size:
-    65px 65px,
-    90px 90px,
-    110px 110px;
-  background-position:
-    0 0,
-    25px 35px,
-    45px 15px;
+  background-size: 65px 65px, 90px 90px, 110px 110px;
+  background-position: 0 0, 25px 35px, 45px 15px;
   opacity: 0.35;
   animation: kbcGoldParticles 12s linear infinite;
 }
 
 @keyframes kbcGoldParticles {
   to {
-    background-position:
-      0 -130px,
-      25px -145px,
-      45px -165px;
+    background-position: 0 -130px, 25px -145px, 45px -165px;
   }
 }
 
@@ -2283,8 +2233,7 @@ nav::-webkit-scrollbar-button {
 }
 
 @keyframes kbcBreathingGlow {
-  0%,
-  100% {
+  0%, 100% {
     box-shadow: 0 0 8px rgba(239, 232, 168, 0.08);
   }
   50% {
@@ -2319,7 +2268,12 @@ nav::-webkit-scrollbar-button {
   border: 1px solid transparent;
   background:
     linear-gradient(#222522, #222522) padding-box,
-    conic-gradient(transparent 65%, #fff0a8, #c6a65c, transparent) border-box;
+    conic-gradient(
+      transparent 65%,
+      #fff0a8,
+      #c6a65c,
+      transparent
+    ) border-box;
   animation: kbcGoldenOrbit 6s linear infinite;
 }
 
@@ -2378,355 +2332,1301 @@ nav::-webkit-scrollbar-button {
 }
 
 /* =========================================
-   KBC PREMIUM FOOTER ANIMATIONS
+   KBC GLOBAL LIGHT / DARK THEME
 ========================================= */
 
-/* FOOTER ENTRANCE */
-@keyframes footerReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --kbc-background: #FAF5ED;
+  --kbc-surface: #FFFFFF;
+  --kbc-surface-soft: #E8D8C5;
+  --kbc-text: #121414;
+  --kbc-text-muted: #625B50;
+  --kbc-champagne: #EFE8A8;
+  --kbc-gold: #C9A45C;
+  --kbc-border: rgba(201, 164, 92, 0.45);
+  --kbc-shadow: rgba(65, 48, 20, 0.12);
 }
 
-.footer-reveal {
-  animation: footerReveal 1s ease-out both;
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --kbc-background: #121414;
+  --kbc-surface: #242424;
+  --kbc-surface-soft: #33302B;
+  --kbc-text: #FAF5ED;
+  --kbc-text-muted: #D1C5B3;
+  --kbc-champagne: #EFE8A8;
+  --kbc-gold: #C9A45C;
+  --kbc-border: rgba(201, 164, 92, 0.5);
+  --kbc-shadow: rgba(0, 0, 0, 0.35);
 }
 
-/* STAGGERED SECTIONS */
-.footer-brand {
-  animation: footerReveal 0.9s ease-out 0.1s both;
+/* Main website background and text */
+
+html[data-theme] body {
+  background-color: var(--kbc-background) !important;
+  color: var(--kbc-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.footer-explore {
-  animation: footerReveal 0.9s ease-out 0.25s both;
+/* Main page wrappers */
+
+html[data-theme] .kbc-public-theme,
+html[data-theme] .kbc-admin-pages-theme {
+  background-color: var(--kbc-background) !important;
+  color: var(--kbc-text) !important;
 }
 
-.footer-student {
-  animation: footerReveal 0.9s ease-out 0.4s both;
+/* Dashboard wrapper */
+
+html[data-theme] .dashboard {
+  background-color: var(--kbc-background) !important;
+  color: var(--kbc-text);
 }
 
-/* LIQUID FLOW */
-@keyframes footerLiquid {
-  0% {
-    transform: translate3d(-10%, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(15%, 25px, 0) scale(1.2);
-  }
-  100% {
-    transform: translate3d(-5%, -15px, 0) scale(1.05);
-  }
+/* Shared card surfaces */
+
+html[data-theme] .kbc-panel,
+html[data-theme] .kbc-glass-card {
+  background-color: var(--kbc-surface);
+  border-color: var(--kbc-border);
+  color: var(--kbc-text);
 }
 
-.footer-liquid {
-  animation: footerLiquid 12s ease-in-out infinite alternate;
-}
+/* Global theme switch button */
 
-/* LOGO GLOW */
-@keyframes footerLogoGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 12px rgba(201, 164, 92, 0.12);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(201, 164, 92, 0.4);
-  }
-}
+.kbc-theme-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  z-index: 9999;
 
-.footer-logo {
-  animation: footerLogoGlow 4s ease-in-out infinite;
-}
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
 
-/* SOCIAL ICON FLOAT */
-@keyframes footerFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
+  padding: 11px 17px;
+  border: 1px solid var(--kbc-gold);
+  border-radius: 999px;
 
-.footer-social:hover {
-  animation: footerFloat 1.2s ease-in-out infinite;
-}
+  background: var(--kbc-surface);
+  color: var(--kbc-text);
 
-/* GOLD LINK SHIMMER */
-.footer-link {
+  font-size: 13px;
+  font-weight: 600;
+
+  box-shadow: 0 5px 22px var(--kbc-shadow);
+  cursor: pointer;
+
   transition:
+    background 0.3s ease,
     color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
     transform 0.3s ease;
 }
 
-.footer-link:hover {
-  color: #efe8a8;
-  transform: translateX(5px);
+.kbc-theme-toggle:hover {
+  border-color: var(--kbc-gold);
+  box-shadow:
+    0 0 0 1px var(--kbc-gold),
+    0 0 18px rgba(201, 164, 92, 0.5);
+  transform: translateY(-2px);
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
-  .footer-reveal,
-  .footer-brand,
-  .footer-explore,
-  .footer-student,
-  .footer-liquid,
-  .footer-logo,
-  .footer-social {
-    animation: none !important;
-  }
+.kbc-theme-toggle:focus-visible {
+  outline: 2px solid var(--kbc-gold);
+  outline-offset: 4px;
 }
-/* =========================================
-   KBC STUDENT DASHBOARD BUTTERFLY CURSOR
-========================================= */
 
-@media (hover: hover) and (pointer: fine) {
-  .student-dashboard-cursor,
-  .student-dashboard-cursor * {
-    cursor: none !important;
-  }
-
-  .butterfly-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    z-index: 99999;
-    pointer-events: none;
-    opacity: 0;
-    will-change: transform;
-    transition: opacity 0.2s ease;
-    filter: drop-shadow(0 2px 3px rgba(23, 23, 23, 0.25))
-      drop-shadow(0 0 8px rgba(201, 164, 92, 0.4));
-  }
-
-  .butterfly-cursor svg {
-    display: block;
-    animation: butterfly-float 2.5s ease-in-out infinite;
-  }
-
-  .butterfly-sparkle {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    z-index: 99998;
-    pointer-events: none;
-    opacity: 0;
-    will-change: transform;
-  }
-
-  .butterfly-sparkle span {
-    position: absolute;
-    display: block;
-    border-radius: 50%;
-    background: #c9a45c;
-    box-shadow: 0 0 8px #efe8a8;
-    animation: golden-sparkle 1.4s ease-in-out infinite;
-  }
-
-  .sparkle-one {
-    width: 5px;
-    height: 5px;
-    top: 30px;
-    left: 2px;
-  }
-
-  .sparkle-two {
-    width: 4px;
-    height: 4px;
-    top: 7px;
-    right: 0;
-    animation-delay: 0.4s;
-  }
-
-  .sparkle-three {
-    width: 3px;
-    height: 3px;
-    bottom: 0;
-    right: 10px;
-    animation-delay: 0.8s;
-  }
-
-  @keyframes butterfly-float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(-3deg);
-    }
-    50% {
-      transform: translateY(-3px) rotate(3deg);
-    }
-  }
-
-  @keyframes golden-sparkle {
-    0%,
-    100% {
-      opacity: 0.2;
-      transform: scale(0.5);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.5);
-    }
+@media (max-width: 640px) {
+  .kbc-theme-toggle {
+    right: 14px;
+    bottom: 80px;
+    padding: 10px 13px;
+    font-size: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .butterfly-cursor svg,
-  .butterfly-sparkle span {
-    animation: none !important;
+  .kbc-theme-toggle,
+  html[data-theme] body {
+    transition: none;
   }
 }
 
-/* PREMIUM SIDEBAR GOLD BORDER ANIMATION */
+/* =====================================================
+   KBC — CINEMATIC GOLDEN WHY CHOOSE SECTION
+   ===================================================== */
 
-@keyframes goldSlide {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  50% {
-    transform: translateX(200%);
-  }
-
-  100% {
-    transform: translateX(400%);
-  }
-}
-
-/* SMOOTH SIDEBAR SCROLLBAR */
-
-.group\/sidebar nav::-webkit-scrollbar {
-  width: 4px;
-}
-
-.group\/sidebar nav::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.group\/sidebar nav::-webkit-scrollbar-thumb {
-  background: rgba(201, 164, 92, 0.25);
-  border-radius: 20px;
-}
-
-.group\/sidebar nav::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 164, 92, 0.65);
-}
-/* ==========================================
-   KAVYAS PREMIUM GOLD SIDEBAR
-========================================== */
-
-/* CURVED METALLIC GOLD BORDER */
-
-.sidebar-gold-border {
-  position: fixed;
+.kbc-why-section {
+  position: relative;
   isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(201, 164, 92, 0.12),
+      transparent 55%
+    ),
+    #100f0c;
 }
 
-/* ANIMATED GOLD BORDER SHINE */
-
-.sidebar-gold-border::before {
-  content: "";
+/* Ambient golden background */
+.kbc-why-ambient {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  padding: 1.5px;
-  border-radius: inherit;
-
-  background: linear-gradient(
-    135deg,
-    transparent 5%,
-    rgba(201, 164, 92, 0.3) 20%,
-    #fff1b8 35%,
-    #c9a45c 50%,
-    transparent 65%,
-    #e8ca82 80%,
-    transparent 95%
-  );
-
-  background-size: 300% 300%;
-  animation: goldBorderShine 7s ease-in-out infinite;
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
 }
 
-/* GOLD BORDER MOVEMENT */
+.kbc-why-ambient::before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  top: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
 
-@keyframes goldBorderShine {
-  0% {
-    background-position: 0% 0%;
+  background: radial-gradient(
+    circle,
+    rgba(239, 232, 168, 0.16),
+    rgba(201, 164, 92, 0.07) 35%,
+    transparent 70%
+  );
+
+  filter: blur(35px);
+  animation: kbcGoldenPulse 7s ease-in-out infinite alternate;
+}
+
+.kbc-why-ambient::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  opacity: 0.4;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(239, 232, 168, 0.65) 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle,
+      rgba(201, 164, 92, 0.5) 1px,
+      transparent 2px
+    );
+
+  background-size: 110px 110px, 160px 160px;
+  background-position: 0 0, 60px 80px;
+
+  animation: kbcGoldenDrift 35s linear infinite;
+}
+
+/* Floating golden light orbs */
+.kbc-why-orb {
+  position: absolute;
+  z-index: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(201, 164, 92, 0.18),
+    rgba(201, 164, 92, 0.04) 45%,
+    transparent 72%
+  );
+
+  filter: blur(18px);
+  animation: kbcOrbFloat 10s ease-in-out infinite alternate;
+}
+
+.kbc-why-orb-one {
+  top: 5%;
+  left: -75px;
+}
+
+.kbc-why-orb-two {
+  right: -75px;
+  top: 35%;
+  width: 230px;
+  height: 230px;
+  animation-delay: -4s;
+}
+
+.kbc-why-orb-three {
+  bottom: -90px;
+  left: 42%;
+  width: 250px;
+  height: 250px;
+  animation-delay: -7s;
+}
+
+/* Moving golden light beam */
+.kbc-why-light-beam {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: -45%;
+  width: 35%;
+  height: 100%;
+  pointer-events: none;
+  transform: skewX(-20deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(239, 232, 168, 0.025),
+    rgba(239, 232, 168, 0.12),
+    rgba(201, 164, 92, 0.035),
+    transparent
+  );
+
+  filter: blur(12px);
+  animation: kbcLightSweep 12s ease-in-out infinite;
+}
+
+/* Floating golden particles */
+.kbc-why-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kbc-why-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+
+  background: #efe8a8;
+
+  box-shadow:
+    0 0 6px #efe8a8,
+    0 0 14px rgba(201, 164, 92, 0.8);
+
+  animation: kbcParticleFloat 7s ease-in-out infinite;
+}
+
+/* Golden glow around benefit cards */
+.kbc-why-card {
+  transition:
+    transform 500ms ease,
+    box-shadow 500ms ease,
+    border-color 500ms ease;
+}
+
+.kbc-why-card:hover {
+  box-shadow:
+    0 0 18px rgba(239, 232, 168, 0.3),
+    0 0 45px rgba(201, 164, 92, 0.22),
+    0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Golden background pulse */
+@keyframes kbcGoldenPulse {
+  from {
     opacity: 0.55;
+    transform: translateX(-50%) scale(0.85);
   }
 
-  50% {
-    background-position: 100% 100%;
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+/* Slow moving background particles */
+@keyframes kbcGoldenDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(80px, -60px, 0);
+  }
+}
+
+/* Floating light orbs */
+@keyframes kbcOrbFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate3d(35px, -30px, 0) scale(1.2);
+  }
+}
+
+/* Light beam movement */
+@keyframes kbcLightSweep {
+  0%,
+  15% {
+    left: -45%;
+    opacity: 0;
+  }
+
+  35% {
     opacity: 1;
   }
 
+  75% {
+    opacity: 0.8;
+  }
+
   100% {
-    background-position: 0% 0%;
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* Floating particle animation */
+@keyframes kbcParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 25px, 0) scale(0.6);
+  }
+
+  25% {
+    opacity: 0.75;
+  }
+
+  70% {
     opacity: 0.55;
   }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(15px, -65px, 0) scale(1.3);
+  }
 }
 
-/* TOP GOLD LIGHT MOVEMENT */
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .kbc-why-orb {
+    width: 130px;
+    height: 130px;
+  }
 
-.gold-top-shine {
-  animation: goldTopMovement 4s ease-in-out infinite;
+  .kbc-why-orb-two {
+    width: 160px;
+    height: 160px;
+  }
+
+  .kbc-why-orb-three {
+    width: 170px;
+    height: 170px;
+  }
+
+  .kbc-why-light-beam {
+    width: 50%;
+  }
 }
 
-@keyframes goldTopMovement {
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .kbc-why-ambient::before,
+  .kbc-why-ambient::after,
+  .kbc-why-orb,
+  .kbc-why-light-beam,
+  .kbc-why-particles span {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   KBC — VISIBLE ANIMATED GOLDEN LIGHT WAVES
+========================================== */
+
+.kbc-why-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Wave layer */
+.kbc-why-section::before,
+.kbc-why-section::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 260px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(18px);
+}
+
+/* Upper golden wave */
+.kbc-why-section::before {
+  top: -175px;
+  border-top: 3px solid rgba(239, 232, 168, 0.85);
+  box-shadow:
+    0 -8px 18px rgba(239, 232, 168, 0.35),
+    0 -18px 45px rgba(201, 164, 92, 0.35),
+    0 -35px 75px rgba(201, 164, 92, 0.18);
+  animation: kbcTopGoldenWave 9s ease-in-out infinite alternate;
+}
+
+/* Lower golden wave */
+.kbc-why-section::after {
+  bottom: -175px;
+  border-bottom: 3px solid rgba(239, 232, 168, 0.8);
+  box-shadow:
+    0 8px 18px rgba(239, 232, 168, 0.35),
+    0 18px 45px rgba(201, 164, 92, 0.35),
+    0 35px 75px rgba(201, 164, 92, 0.18);
+  animation: kbcBottomGoldenWave 11s ease-in-out infinite alternate;
+}
+
+/* Additional flowing wave lines */
+.kbc-why-light-beam {
+  display: none;
+}
+
+.kbc-why-section .wrap::before,
+.kbc-why-section .wrap::after {
+  content: "";
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: 110px;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  border-top: 2px solid rgba(201, 164, 92, 0.55);
+  filter: blur(5px);
+}
+
+.kbc-why-section .wrap::before {
+  top: 10%;
+  animation: kbcWaveFlowOne 8s ease-in-out infinite alternate;
+}
+
+.kbc-why-section .wrap::after {
+  bottom: 8%;
+  border-top-color: rgba(239, 232, 168, 0.45);
+  animation: kbcWaveFlowTwo 10s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   KBC — CINEMATIC GOLDEN FLOWING RIBBONS
+========================================= */
+
+.kbc-why-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(150, 91, 17, 0.18),
+      transparent 58%
+    ),
+    #080806;
+}
+
+/* SVG ribbon layer */
+.kbc-golden-wave {
+  position: absolute;
+  z-index: 1;
+  top: 5%;
+  left: -10%;
+  width: 120%;
+  height: 90%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.kbc-golden-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 190, 55, 0.95))
+    drop-shadow(0 0 14px rgba(255, 155, 20, 0.75))
+    drop-shadow(0 0 30px rgba(255, 135, 0, 0.4));
+}
+
+.kbc-wave-ribbon {
+  transform-origin: center;
+  animation: kbcGoldenRibbonFlow 9s ease-in-out infinite alternate;
+}
+
+@keyframes kbcGoldenRibbonFlow {
   0% {
-    transform: translateX(-120%);
+    transform: translate3d(-35px, 12px, 0) scaleY(0.92);
+  }
+
+  50% {
+    transform: translate3d(15px, -12px, 0) scaleY(1.08);
   }
 
   100% {
-    transform: translateX(250%);
+    transform: translate3d(45px, 10px, 0) scaleY(0.96);
   }
 }
 
-/* SIDEBAR SCROLLBAR */
-
-.sidebar-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(201, 164, 92, 0.35) transparent;
+/* Keep the existing ambient lighting behind the ribbons */
+.kbc-why-ambient {
+  z-index: 0;
 }
 
-.sidebar-scrollbar::-webkit-scrollbar {
-  width: 4px;
+/* Floating golden light orbs */
+.kbc-why-orb {
+  z-index: 1;
 }
 
-.sidebar-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+/* Existing particles remain visible */
+.kbc-why-particles {
+  z-index: 3;
 }
 
-.sidebar-scrollbar::-webkit-scrollbar-thumb {
-  border-radius: 20px;
-  background: rgba(201, 164, 92, 0.35);
+/* Keep heading and cards above the animation */
+.kbc-why-section .wrap {
+  position: relative;
+  z-index: 10;
 }
 
-.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 202, 130, 0.8);
+/* Card hover glow */
+.kbc-why-card {
+  position: relative;
+  transition:
+    transform 500ms ease,
+    box-shadow 500ms ease,
+    border-color 500ms ease;
 }
 
-/* REDUCE ANIMATION FOR ACCESSIBILITY */
+.kbc-why-card:hover {
+  box-shadow:
+    0 0 18px rgba(239, 232, 168, 0.35),
+    0 0 45px rgba(201, 164, 92, 0.28),
+    0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .kbc-golden-wave {
+    top: 15%;
+    left: -35%;
+    width: 170%;
+    height: 70%;
+    opacity: 0.8;
+  }
+
+  .kbc-golden-wave svg {
+    filter:
+      drop-shadow(0 0 4px rgba(255, 190, 55, 0.8))
+      drop-shadow(0 0 12px rgba(255, 155, 20, 0.55));
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .kbc-wave-ribbon {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   KBC — FULL BANNER GOLDEN DUST EXPLOSION
+   YOUR STORY BEGINS HERE
+========================================= */
+
+.kbc-story-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(201, 164, 92, 0.13) 0%,
+      rgba(9, 9, 8, 0.95) 65%
+    ),
+    #090908;
+}
+
+/* Full banner particle layer */
+.kbc-golden-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Large central explosion glow */
+.kbc-dust-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 210, 0.9) 0%,
+    rgba(255, 208, 105, 0.55) 15%,
+    rgba(255, 169, 45, 0.3) 35%,
+    rgba(201, 164, 92, 0.15) 55%,
+    transparent 75%
+  );
+  transform: translate(-50%, -50%);
+  filter: blur(28px);
+  animation: kbcFullBlastCore 3.8s ease-in-out infinite;
+}
+
+/* Wide golden light rings */
+.kbc-dust-core::before,
+.kbc-dust-core::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  border: 2px solid rgba(255, 215, 130, 0.35);
+  border-radius: 50%;
+  animation: kbcBlastRing 4.5s ease-out infinite;
+}
+
+.kbc-dust-core::after {
+  animation-delay: 1.2s;
+  border-color: rgba(255, 240, 180, 0.25);
+}
+
+/* Individual golden particles */
+.kbc-dust-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #fff0a6;
+  box-shadow:
+    0 0 6px #fff0a6,
+    0 0 15px #ffc34d,
+    0 0 30px rgba(255, 153, 0, 0.9);
+  animation: kbcFullBannerExplosion 5s ease-out infinite;
+}
+
+/* Large explosion directions */
+.kbc-dust-particle:nth-child(2)  { --x: -650px; --y: -180px; }
+.kbc-dust-particle:nth-child(3)  { --x: -520px; --y: -300px; }
+.kbc-dust-particle:nth-child(4)  { --x: -350px; --y: -260px; }
+.kbc-dust-particle:nth-child(5)  { --x: -180px; --y: -310px; }
+.kbc-dust-particle:nth-child(6)  { --x: 100px; --y: -290px; }
+.kbc-dust-particle:nth-child(7)  { --x: 350px; --y: -260px; }
+.kbc-dust-particle:nth-child(8)  { --x: 550px; --y: -190px; }
+.kbc-dust-particle:nth-child(9)  { --x: 700px; --y: -60px; }
+.kbc-dust-particle:nth-child(10) { --x: 650px; --y: 160px; }
+.kbc-dust-particle:nth-child(11) { --x: 480px; --y: 260px; }
+.kbc-dust-particle:nth-child(12) { --x: 260px; --y: 300px; }
+.kbc-dust-particle:nth-child(13) { --x: 20px; --y: 320px; }
+.kbc-dust-particle:nth-child(14) { --x: -220px; --y: 290px; }
+.kbc-dust-particle:nth-child(15) { --x: -430px; --y: 250px; }
+.kbc-dust-particle:nth-child(16) { --x: -620px; --y: 130px; }
+.kbc-dust-particle:nth-child(17) { --x: -700px; --y: -30px; }
+.kbc-dust-particle:nth-child(18) { --x: 600px; --y: -300px; }
+.kbc-dust-particle:nth-child(19) { --x: 400px; --y: 320px; }
+.kbc-dust-particle:nth-child(20) { --x: -500px; --y: -320px; }
+.kbc-dust-particle:nth-child(21) { --x: -300px; --y: 340px; }
+.kbc-dust-particle:nth-child(22) { --x: 720px; --y: 280px; }
+.kbc-dust-particle:nth-child(23) { --x: -720px; --y: 260px; }
+.kbc-dust-particle:nth-child(24) { --x: 150px; --y: -360px; }
+.kbc-dust-particle:nth-child(25) { --x: -150px; --y: 360px; }
+.kbc-dust-particle:nth-child(26) { --x: 720px; --y: -250px; }
+.kbc-dust-particle:nth-child(27) { --x: -720px; --y: -240px; }
+.kbc-dust-particle:nth-child(28) { --x: 500px; --y: 350px; }
+
+/* Full banner explosion */
+@keyframes kbcFullBannerExplosion {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--x) * 0.7),
+      calc(-50% + var(--y) * 0.7)
+    ) scale(1.5);
+  }
+
+  75% {
+    opacity: 0.65;
+    transform: translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(0.2);
+  }
+}
+
+/* Central golden blast pulse */
+@keyframes kbcFullBlastCore {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+/* Expanding golden rings */
+@keyframes kbcBlastRing {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* Desktop enhancement */
+@media (min-width: 1024px) {
+  .kbc-dust-core {
+    width: 460px;
+    height: 460px;
+  }
+
+  .kbc-dust-particle {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Mobile adjustment */
+@media (max-width: 640px) {
+  .kbc-dust-core {
+    width: 220px;
+    height: 220px;
+  }
+
+  .kbc-dust-particle {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .kbc-dust-particle,
+  .kbc-dust-core,
+  .kbc-dust-core::before,
+  .kbc-dust-core::after {
+    animation: none !important;
+  }
+
+  .kbc-dust-particle {
+    opacity: 0.35;
+  }
+}
+
+/* =========================================
+   KBC GOLDEN BUTTERFLY FLIGHT
+========================================= */
+
+.kbc-butterfly-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kbc-butterfly {
+  position: absolute;
+  left: -100px;
+  display: block;
+  opacity: 0;
+  font-size: 27px;
+  filter: brightness(0) saturate(100%)
+    invert(77%) sepia(37%) saturate(550%)
+    hue-rotate(5deg) brightness(95%);
+  animation: kbcButterflyFly linear infinite;
+  will-change: transform, opacity;
+}
+
+.butterfly-one {
+  top: 12%;
+  font-size: 32px;
+  animation-duration: 19s;
+  animation-delay: 0s;
+}
+
+.butterfly-two {
+  top: 32%;
+  font-size: 22px;
+  animation-duration: 24s;
+  animation-delay: 3s;
+}
+
+.butterfly-three {
+  top: 65%;
+  font-size: 29px;
+  animation-duration: 21s;
+  animation-delay: 6s;
+}
+
+.butterfly-four {
+  top: 82%;
+  font-size: 20px;
+  animation-duration: 26s;
+  animation-delay: 2s;
+}
+
+.butterfly-five {
+  top: 22%;
+  font-size: 24px;
+  animation-duration: 23s;
+  animation-delay: 10s;
+}
+
+.butterfly-six {
+  top: 52%;
+  font-size: 34px;
+  animation-duration: 28s;
+  animation-delay: 8s;
+}
+
+.butterfly-seven {
+  top: 75%;
+  font-size: 23px;
+  animation-duration: 20s;
+  animation-delay: 13s;
+}
+
+.butterfly-eight {
+  top: 43%;
+  font-size: 19px;
+  animation-duration: 25s;
+  animation-delay: 15s;
+}
+
+/* BUTTERFLY FLIGHT MOVEMENT */
+
+@keyframes kbcButterflyFly {
+  0% {
+    transform: translate3d(-10vw, 0, 0) rotate(-15deg) scale(0.7);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.75;
+  }
+
+  25% {
+    transform: translate3d(25vw, -35px, 0) rotate(12deg) scale(1);
+  }
+
+  45% {
+    transform: translate3d(50vw, 30px, 0) rotate(-12deg) scale(0.9);
+  }
+
+  65% {
+    transform: translate3d(75vw, -45px, 0) rotate(15deg) scale(1.1);
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate3d(115vw, 20px, 0) rotate(-10deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar-gold-border::before,
-  .gold-top-shine {
+  .kbc-butterfly {
     animation: none;
+    display: none;
+  }
+}
+
+/* =====================================================
+   KBC GOLDEN BUTTERFLY FLIGHT
+   Small magical butterflies with visible wing flapping
+===================================================== */
+ 
+.kbc-butterfly-flight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  isolation: isolate;
+}
+ 
+.kbc-flying-butterfly {
+  position: absolute;
+  left: -90px;
+  width: 58px;
+  height: 58px;
+  opacity: 0;
+  transform-style: preserve-3d;
+  animation: kbcButterflyFly linear infinite;
+  will-change: transform, opacity;
+}
+ 
+.kbc-golden-butterfly-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 213, 105, 0.85))
+    drop-shadow(0 0 12px rgba(201, 164, 92, 0.55));
+  transform-style: preserve-3d;
+}
+ 
+.kbc-butterfly-wing {
+  transform-box: view-box;
+  transform-style: preserve-3d;
+  animation-duration: 0.48s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+ 
+.kbc-butterfly-wing-left {
+  transform-origin: 60px 51px;
+  animation-name: kbcLeftWingFlap;
+}
+ 
+.kbc-butterfly-wing-right {
+  transform-origin: 60px 51px;
+  animation-name: kbcRightWingFlap;
+}
+ 
+.kbc-butterfly-veins {
+  fill: none;
+  stroke: #FFF0A0;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+ 
+.kbc-butterfly-sparkles {
+  filter: drop-shadow(0 0 4px #FFE99A);
+  animation: kbcSparklePulse 1.4s ease-in-out infinite alternate;
+}
+ 
+.kbc-butterfly-trail {
+  position: absolute;
+  left: -35px;
+  top: 50%;
+  width: 45px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 211, 105, 0.15),
+    rgba(255, 235, 160, 0.7),
+    transparent
+  );
+  filter: blur(2px);
+  opacity: 0.7;
+  transform: rotate(-8deg);
+}
+ 
+/* Independent wing movement */
+ 
+@keyframes kbcLeftWingFlap {
+  0%, 100% {
+    transform: rotateY(0deg) rotateX(0deg) scaleY(1);
+  }
+ 
+  25% {
+    transform: rotateY(35deg) rotateX(-8deg) scaleY(0.95);
+  }
+ 
+  50% {
+    transform: rotateY(72deg) rotateX(-15deg) scaleY(0.78);
+  }
+ 
+  75% {
+    transform: rotateY(32deg) rotateX(-7deg) scaleY(0.94);
+  }
+}
+ 
+@keyframes kbcRightWingFlap {
+  0%, 100% {
+    transform: rotateY(0deg) rotateX(0deg) scaleY(1);
+  }
+ 
+  25% {
+    transform: rotateY(-35deg) rotateX(8deg) scaleY(0.95);
+  }
+ 
+  50% {
+    transform: rotateY(-72deg) rotateX(15deg) scaleY(0.78);
+  }
+ 
+  75% {
+    transform: rotateY(-32deg) rotateX(7deg) scaleY(0.94);
+  }
+}
+ 
+/* Flying path */
+ 
+@keyframes kbcButterflyFly {
+  0% {
+    transform: translate3d(-10vw, 0, 0) rotate(-5deg) scale(0.85);
+    opacity: 0;
+  }
+ 
+  8% {
+    opacity: 0.9;
+  }
+ 
+  25% {
+    transform: translate3d(25vw, -28px, 0) rotate(5deg) scale(1);
+    opacity: 0.95;
+  }
+ 
+  48% {
+    transform: translate3d(52vw, 22px, 0) rotate(-4deg) scale(0.95);
+    opacity: 0.9;
+  }
+ 
+  72% {
+    transform: translate3d(78vw, -24px, 0) rotate(5deg) scale(1.05);
+    opacity: 0.9;
+  }
+ 
+  92% {
+    opacity: 0.8;
+  }
+ 
+  100% {
+    transform: translate3d(115vw, 18px, 0) rotate(-5deg) scale(0.85);
+    opacity: 0;
+  }
+}
+ 
+@keyframes kbcSparklePulse {
+  from {
+    opacity: 0.45;
+  }
+ 
+  to {
+    opacity: 1;
+  }
+}
+ 
+/* Individual butterfly sizes, heights and speeds */
+ 
+.kbc-butterfly-one {
+  top: 12%;
+  width: 54px;
+  height: 54px;
+  animation-duration: 22s;
+  animation-delay: -4s;
+}
+ 
+.kbc-butterfly-two {
+  top: 31%;
+  width: 39px;
+  height: 39px;
+  animation-duration: 27s;
+  animation-delay: -15s;
+}
+ 
+.kbc-butterfly-three {
+  top: 68%;
+  width: 48px;
+  height: 48px;
+  animation-duration: 24s;
+  animation-delay: -9s;
+}
+ 
+.kbc-butterfly-four {
+  top: 83%;
+  width: 35px;
+  height: 35px;
+  animation-duration: 29s;
+  animation-delay: -20s;
+}
+ 
+.kbc-butterfly-five {
+  top: 22%;
+  width: 43px;
+  height: 43px;
+  animation-duration: 25s;
+  animation-delay: -12s;
+}
+ 
+.kbc-butterfly-six {
+  top: 51%;
+  width: 60px;
+  height: 60px;
+  animation-duration: 30s;
+  animation-delay: -23s;
+}
+ 
+.kbc-butterfly-seven {
+  top: 76%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 23s;
+  animation-delay: -6s;
+}
+ 
+.kbc-butterfly-eight {
+  top: 43%;
+  width: 33px;
+  height: 33px;
+  animation-duration: 28s;
+  animation-delay: -18s;
+}
+ 
+/* Floating golden dust */
+ 
+.kbc-butterfly-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+ 
+.kbc-butterfly-dust span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FFE99A;
+  box-shadow:
+    0 0 5px #FFE99A,
+    0 0 12px rgba(255, 211, 105, 0.8);
+  opacity: 0;
+  animation: kbcButterflyDust 4s ease-in-out infinite;
+}
+ 
+@keyframes kbcButterflyDust {
+  0% {
+    transform: translateY(20px) scale(0.4);
+    opacity: 0;
+  }
+ 
+  35% {
+    opacity: 0.8;
+  }
+ 
+  75% {
+    opacity: 0.5;
+  }
+ 
+  100% {
+    transform: translateY(-35px) scale(1.2);
+    opacity: 0;
+  }
+}
+ 
+/* Mobile adjustments */
+ 
+@media (max-width: 640px) {
+  .kbc-flying-butterfly {
+    transform-origin: center;
+  }
+ 
+  .kbc-butterfly-one {
+    width: 40px;
+    height: 40px;
+  }
+ 
+  .kbc-butterfly-two {
+    width: 30px;
+    height: 30px;
+  }
+ 
+  .kbc-butterfly-three {
+    width: 36px;
+    height: 36px;
+  }
+ 
+  .kbc-butterfly-four {
+    width: 27px;
+    height: 27px;
+  }
+ 
+  .kbc-butterfly-five {
+    width: 32px;
+    height: 32px;
+  }
+ 
+  .kbc-butterfly-six {
+    width: 43px;
+    height: 43px;
+  }
+ 
+  .kbc-butterfly-seven {
+    width: 29px;
+    height: 29px;
+  }
+ 
+  .kbc-butterfly-eight {
+    width: 25px;
+    height: 25px;
+  }
+ 
+  .kbc-butterfly-flight {
+    opacity: 0.8;
+  }
+}
+ 
+/* Accessibility */
+ 
+@media (prefers-reduced-motion: reduce) {
+  .kbc-flying-butterfly,
+  .kbc-butterfly-wing,
+  .kbc-butterfly-sparkles,
+  .kbc-butterfly-dust span {
+    animation: none !important;
+  }
+ 
+  .kbc-flying-butterfly {
+    display: none;
   }
 }

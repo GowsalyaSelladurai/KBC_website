@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   CourseProgressionResult,
@@ -75,11 +77,29 @@ export type LearningCourseMeta = {
   duration: string | null;
 };
 
+export type LearningCertificateInfo = {
+  certificateNumber: string;
+  studentName: string;
+  courseTitle: string;
+  issuedAt: string;
+  status: string;
+  revokeReason: string | null;
+};
+
 export default function CourseLearningWorkspace({
   course,
+  initialCertificate = null,
 }: {
   course: LearningCourseMeta;
+  initialCertificate?: LearningCertificateInfo | null;
 }) {
+  const router = useRouter();
+  const [certificate, setCertificate] =
+    useState<LearningCertificateInfo | null>(initialCertificate);
+
+  useEffect(() => {
+    setCertificate(initialCertificate);
+  }, [initialCertificate]);
   const [progression, setProgression] =
     useState<CourseProgressionResult | null>(null);
   const [loadingProgression, setLoadingProgression] = useState(true);
@@ -411,6 +431,9 @@ export default function CourseLearningWorkspace({
 
       clearStoredWatchState(course.id, selectedLesson.id);
       const refreshed = await fetchProgression(true);
+      if (data?.certificate?.certificateNumber) {
+        router.refresh();
+      }
       if (refreshed?.summary.completionPercentage === 100) {
         setActionNotice(
           "Congratulations! You have completed all available lessons in this course.",
@@ -436,63 +459,105 @@ export default function CourseLearningWorkspace({
     summary!.completedLessons === summary!.totalEligibleLessons &&
     summary!.totalEligibleLessons === summary!.totalLessons;
 
+  const completionPct = summary?.completionPercentage ?? 0;
+  const completedCount = summary?.completedLessons ?? 0;
+  const totalEligible = summary?.totalEligibleLessons ?? 0;
+  const remainingCount = Math.max(0, totalEligible - completedCount);
+
   return (
-    <div className="animate-kbc-in mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
-      {/* Breadcrumb Bar */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-2 border-b border-[#D6AD65]/20 pb-4 text-xs text-[#BDB4A7]"
-      >
-        <Link href="/" className="transition hover:text-[#F1D69A]">
-          Home
-        </Link>
-        <span className="text-[#D6AD65]/50">›</span>
-        <Link href="/courses" className="transition hover:text-[#F1D69A]">
-          Courses
-        </Link>
-        <span className="text-[#D6AD65]/50">›</span>
-        <Link
-          href={`/courses/${course.id}`}
-          className="max-w-[200px] truncate transition hover:text-[#F1D69A] sm:max-w-xs"
-        >
-          {course.title}
-        </Link>
-        {selectedLesson && (
-          <>
-            <span className="text-[#D6AD65]/50">›</span>
-            <span className="max-w-[220px] truncate font-medium text-[#F1D69A] sm:max-w-sm">
-              {selectedLesson.title}
-            </span>
-          </>
-        )}
-      </nav>
+    <div className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
+      {/* Compact Luxury Learning Header */}
+      <header className="mb-6 rounded-[22px] border border-[#E8DDCE] bg-[#FFFCF8] px-4 py-3.5 shadow-[0_8px_28px_rgba(75,55,30,.05)] sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <Link
+              href={`/courses/${course.id}`}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E5D6BC] bg-[#FAF5ED] px-3.5 py-2 text-xs font-semibold text-[#292522] transition hover:border-[#B89970] hover:bg-[#F4E7CE]"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Back to Course</span>
+            </Link>
+
+            <div className="hidden h-7 w-px bg-[#E8DDCE] sm:block" />
+
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="relative hidden h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#C9A45C]/50 bg-[#FAF5ED] sm:block">
+                <Image
+                  src="/logo.jpeg"
+                  alt="Kavyas Beauty Centre"
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B89970]">
+                  Kavyas Beauty Centre · Student Learning
+                </p>
+                <h2 className="truncate font-serif text-base font-semibold text-[#292522] sm:text-lg">
+                  {course.title}
+                </h2>
+              </div>
+            </div>
+          </div>
+
+          {summary && (
+            <div className="flex items-center gap-3">
+              <div className="hidden text-right sm:block">
+                <p className="text-[11px] font-semibold text-[#292522]">
+                  {completedCount} / {totalEligible} Lessons
+                </p>
+                <p className="text-[10px] text-[#777067]">
+                  {remainingCount} remaining
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B89970]/40 bg-[#F7E8C7] px-3.5 py-1.5 text-xs font-semibold text-[#94651F]">
+                <span>{completionPct}%</span>
+                <span className="hidden sm:inline">Complete</span>
+              </span>
+            </div>
+          )}
+        </div>
+      </header>
 
       {loadingProgression && !progression ? (
-        <div className="kbc-gold-card rounded-2xl py-20 text-center">
-          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-[#D6AD65] border-t-transparent" />
-          <p className="text-sm text-[#BDB4A7]">
+        <div className="rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] py-20 text-center shadow-[0_12px_35px_rgba(75,55,30,.05)]">
+          <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-[#B89970] border-t-transparent" />
+          <p className="text-sm text-[#777067]">
             Loading your course curriculum...
           </p>
         </div>
       ) : progressionError ? (
-        <div className="kbc-gold-card space-y-3 rounded-2xl py-12 text-center">
-          <p className="text-sm text-rose-300">{progressionError}</p>
+        <div className="space-y-3 rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] py-12 text-center shadow-[0_12px_35px_rgba(75,55,30,.05)]">
+          <p className="text-sm text-rose-700">{progressionError}</p>
           <button
             type="button"
             onClick={() => fetchProgression(false)}
-            className="kbc-outline-btn !rounded-full"
+            className="rounded-full border border-[#E8DDCE] bg-white px-5 py-2 text-xs font-semibold text-[#292522] transition hover:border-[#B89970] hover:bg-[#FAF5ED]"
           >
             Retry
           </button>
         </div>
       ) : (
-        <div className="grid items-start gap-7 lg:grid-cols-[1fr_380px]">
-          {/* Left Column: Video Player + Lesson Info + Navigation */}
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2.25fr)_minmax(320px,1fr)] lg:gap-7">
+          {/* Left Column (~70%): Video Player + Lesson Info + Navigation */}
           <div className="min-w-0 space-y-5">
             {isCourseCompleted && (
-              <div className="rounded-xl border border-[#D6AD65]/40 bg-[#211A12] px-4 py-3 text-sm text-[#F1D69A]">
-                Course completed — all {summary?.completedLessons} lessons
-                finished. You can revisit any lesson from the curriculum.
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#B89970]/45 bg-[#FAF2E2] px-5 py-3.5 text-sm text-[#292522]">
+                <span>
+                  <strong className="font-semibold text-[#94651F]">
+                    Course Completed
+                  </strong>{" "}
+                  — All {completedCount} eligible lessons finished.
+                </span>
+                {certificate && certificate.status === "ACTIVE" && (
+                  <Link
+                    href={`/student/certificates/${encodeURIComponent(course.id)}`}
+                    className="rounded-full bg-[#292522] px-4 py-1.5 text-xs font-semibold text-[#F5F0E8] transition hover:bg-[#B89970] hover:text-[#292522]"
+                  >
+                    View Certificate →
+                  </Link>
+                )}
               </div>
             )}
 
@@ -514,15 +579,15 @@ export default function CourseLearningWorkspace({
             />
 
             {selectedLesson && (
-              <div className="space-y-4 pt-1">
+              <div className="space-y-5 rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-5 shadow-[0_12px_35px_rgba(75,55,30,.05)] sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#D6AD65]">
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#B89970]">
                       <span>{selectedLesson.moduleTitle}</span>
                       {selectedLesson.durationSeconds ? (
                         <>
-                          <span className="text-[#D6AD65]/40">·</span>
-                          <span className="text-[#BDB4A7]">
+                          <span className="text-[#DCCBB7]">•</span>
+                          <span className="text-[#777067]">
                             {formatVideoDuration(
                               selectedLesson.durationSeconds,
                               "--",
@@ -531,74 +596,102 @@ export default function CourseLearningWorkspace({
                         </>
                       ) : null}
                     </div>
-                    <h1 className="font-serif text-2xl font-semibold text-white sm:text-3xl">
+                    <h1 className="font-serif text-2xl font-semibold leading-snug text-[#292522] sm:text-3xl">
                       {selectedIndex >= 0
                         ? `Lesson ${selectedIndex + 1} – ${selectedLesson.title}`
                         : selectedLesson.title}
                     </h1>
                   </div>
+
+                  <span
+                    className={`shrink-0 rounded-full border px-3.5 py-1 text-xs font-semibold ${
+                      selectedLesson.isCompleted
+                        ? "border-[#B89970]/45 bg-[#F4E7CE] text-[#94651F]"
+                        : "border-[#E8DDCE] bg-[#FAF5ED] text-[#777067]"
+                    }`}
+                  >
+                    {selectedLesson.isCompleted ? "✓ Completed" : "In Progress"}
+                  </span>
                 </div>
 
                 {selectedLesson.description && (
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-[#BDB4A7]">
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-[#777067]">
                     {selectedLesson.description}
                   </p>
                 )}
 
                 {watchError && (
-                  <p className="rounded-xl border border-rose-500/30 bg-rose-950/40 px-4 py-2.5 text-xs text-rose-300">
+                  <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700">
                     {watchError}
                   </p>
                 )}
+
                 {!selectedLesson.isCompleted && selectedCanPlay && watchState && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D6AD65]/20 bg-[#15120F] px-4 py-2.5 text-xs text-[#BDB4A7]">
-                    <span>
-                      {watchState.canComplete
-                        ? "Watch requirement met — you can now mark this lesson as completed."
-                        : `Watch progress: ${watchState.watchedSeconds}s / ${watchState.requiredSeconds}s required`}
-                    </span>
-                    <span className="font-medium text-[#D6AD65]">
-                      {Math.min(
-                        100,
-                        Math.round(
-                          (watchState.watchedSeconds /
-                            Math.max(1, watchState.requiredSeconds)) *
+                  <div className="rounded-2xl border border-[#E8DDCE] bg-[#FAF5ED]/80 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="text-[#777067]">
+                        {watchState.canComplete
+                          ? "Watch requirement met — ready to mark as completed."
+                          : `Watch progress: ${watchState.watchedSeconds}s / ${watchState.requiredSeconds}s required`}
+                      </span>
+                      <span className="font-semibold text-[#94651F]">
+                        {Math.min(
+                          100,
+                          Math.round(
+                            (watchState.watchedSeconds /
+                              Math.max(1, watchState.requiredSeconds)) *
+                              100,
+                          ),
+                        )}
+                        %
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE0D0]">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#B89970] to-[#A77B32] transition-all duration-300"
+                        style={{
+                          width: `${Math.min(
                             100,
-                        ),
-                      )}
-                      %
-                    </span>
+                            Math.round(
+                              (watchState.watchedSeconds /
+                                Math.max(1, watchState.requiredSeconds)) *
+                                100,
+                            ),
+                          )}%`,
+                        }}
+                      />
+                    </div>
                   </div>
                 )}
 
                 {actionError && (
-                  <p className="rounded-xl border border-rose-500/30 bg-rose-950/40 px-4 py-2.5 text-xs text-rose-300">
+                  <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700">
                     {actionError}
                   </p>
                 )}
                 {actionNotice && (
-                  <p className="rounded-xl border border-[#D6AD65]/30 bg-[#211A12] px-4 py-2.5 text-xs text-[#F1D69A]">
+                  <p className="rounded-xl border border-[#B89970]/40 bg-[#FAF2E2] px-4 py-2.5 text-xs font-medium text-[#715528]">
                     {actionNotice}
                   </p>
                 )}
 
-                {/* Bottom Action Bar matching reference */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D6AD65]/20 pt-5">
+                {/* Lesson Navigation Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFE5D5] pt-5">
                   <button
                     type="button"
                     disabled={!previousLesson}
                     onClick={() => {
                       if (previousLesson) handleSelectLesson(previousLesson);
                     }}
-                    className="kbc-outline-btn !rounded-full !px-5 !py-2.5"
+                    className="rounded-full border border-[#E5D6BC] bg-white px-5 py-2.5 text-xs font-semibold text-[#292522] transition hover:border-[#B89970] hover:bg-[#FAF5ED] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     ← Previous Lesson
                   </button>
 
                   {selectedLesson.isCompleted ? (
-                    <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/50 px-5 py-2.5 text-xs font-semibold text-emerald-300">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#B89970]/45 bg-[#F4E7CE] px-5 py-2.5 text-xs font-semibold text-[#94651F]">
                       <span>✓</span>
-                      <span>Completed</span>
+                      <span>Lesson Completed</span>
                     </span>
                   ) : (
                     <button
@@ -610,7 +703,7 @@ export default function CourseLearningWorkspace({
                         !watchState?.canComplete
                       }
                       onClick={handleMarkComplete}
-                      className="kbc-gold-btn !rounded-full !px-6 !py-2.5 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#292522] px-6 py-2.5 text-xs font-semibold text-[#F5F0E8] shadow-sm transition hover:bg-[#B89970] hover:text-[#292522] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <span>{completing ? "Saving..." : "Mark as Completed"}</span>
                       {!completing && <span>✓</span>}
@@ -625,7 +718,7 @@ export default function CourseLearningWorkspace({
                         handleSelectLesson(nextLesson);
                       }
                     }}
-                    className="kbc-outline-btn !rounded-full !px-5 !py-2.5"
+                    className="rounded-full border border-[#E5D6BC] bg-white px-5 py-2.5 text-xs font-semibold text-[#292522] transition hover:border-[#B89970] hover:bg-[#FAF5ED] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Next Lesson →
                   </button>
@@ -634,12 +727,15 @@ export default function CourseLearningWorkspace({
             )}
           </div>
 
-          {/* Right Column: Course Content Sidebar */}
+          {/* Right Column (~30%): Course Content Sidebar + Certificate */}
           <CurriculumSidebar
+            courseId={course.id}
             modules={progression?.modules ?? []}
             summary={summary}
             selectedLessonId={selectedLessonId}
             onSelectLesson={handleSelectLesson}
+            isCourseCompleted={isCourseCompleted}
+            certificate={certificate}
           />
         </div>
       )}

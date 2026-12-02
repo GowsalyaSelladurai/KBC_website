@@ -7,6 +7,7 @@ type CourseDetailExperienceProps = {
   courseTitle: string;
   durationLabel: string;
   priceLabel: string;
+  freePreviewCount?: number;
   isEnrolled: boolean;
 };
 

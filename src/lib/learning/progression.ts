@@ -1,4 +1,4 @@
-import { Prisma, VideoStatus } from "@prisma/client";
+import { Prisma, VideoStatus } from "@/generated/prisma/client";
 import { getAuthorizedBunnyPlayback, type BunnyPlaybackInfo } from "@/lib/bunny";
 import { prisma } from "@/lib/prisma";
 

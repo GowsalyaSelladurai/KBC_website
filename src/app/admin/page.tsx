@@ -1,4 +1,4 @@
-import AdminDashboardClient from "@/components/admin/AdminDashboardClient";
+﻿import AdminDashboardClient from "@/components/admin/AdminDashboardClient";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";

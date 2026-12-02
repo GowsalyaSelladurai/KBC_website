@@ -34,9 +34,21 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+
 // ==========================================
 // STUDENT NAVBAR FONTS
 // ==========================================
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
 
 
 
@@ -80,7 +92,7 @@ export const navigation = [
       },
       {
         label: "Live Classes",
-        href: "/live-classes",
+        href: "/admin/live",
         icon: Radio,
       },
       {
@@ -166,7 +178,6 @@ export const navigation = [
 const pub = [
   { href: "/", label: "Home", icon: Home },
   { href: "/courses", label: "Courses", icon: BookOpen },
-  { href: "/live", label: "Live Classes", icon: Radio },
   { href: "/login", label: "Student Login", icon: LogIn },
 ];
 
@@ -183,11 +194,17 @@ const stu = [
 // NAVBAR COMPONENT
 // ==========================================
 
-export default function Navbar() {
+export default function Navbar({ isStudent = false }: { isStudent?: boolean }) {
   const p = usePathname();
   const [open, setOpen] = useState(false);
 
-  const inStu = p.startsWith("/student") || p.startsWith("/watch");
+  const isCourseOrStudentRoute =
+    p.startsWith("/courses") ||
+    p.startsWith("/student") ||
+    p.startsWith("/learn") ||
+    p.startsWith("/watch");
+
+  const inStu = p !== "/" && isStudent && isCourseOrStudentRoute;
 
   const links = inStu ? stu : pub;
 
@@ -203,7 +220,7 @@ export default function Navbar() {
   if (inStu) {
     return (
       <nav
-        className={`font-jakarta sticky top-0 z-50 w-full border-b border-[#C9A45C]/25 bg-[#0D0E0E]/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl`}
+        className={`${jakarta.className} sticky top-0 z-50 w-full border-b border-[#C9A45C]/25 bg-[#0D0E0E]/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl`}
       >
         {/* GOLD SHIMMER TOP LINE */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5C17B]/70 to-transparent" />
@@ -237,7 +254,7 @@ export default function Navbar() {
 
             <div className="leading-tight">
               <h1
-                className={`font-cormorant text-2xl font-bold tracking-[0.12em] text-[#F7F1E5]`}
+                className={`${cormorant.className} text-2xl font-bold tracking-[0.12em] text-[#F7F1E5]`}
               >
                 KAVYAS
               </h1>
@@ -426,16 +443,47 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
       <div className="wrap flex h-16 items-center justify-between">
-        {/* PUBLIC BRAND */}
+        {/* =====================================
+            BRAND LOGO
+        ===================================== */}
+
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2 font-serif font-bold text-gold"
+          className="group flex min-w-0 shrink-0 items-center gap-3 font-serif font-bold text-gold"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-gold">
-            👑
+          {/* TRANSPARENT LOGO WITH GOLDEN GLOW */}
+
+          <span
+            className="
+              relative grid h-16 w-16 shrink-0
+              place-items-center
+              overflow-visible
+              rounded-full
+              bg-transparent
+              transition-all duration-300
+              group-hover:scale-110
+              sm:h-20 sm:w-20
+            "
+          >
+            <img
+              src="/KBC logo.png"
+              alt="Kavyas Beauty Center Logo"
+              className="
+                h-full w-full
+                object-contain
+                drop-shadow-[0_0_8px_rgba(239,232,168,0.75)]
+                transition-all duration-300
+                group-hover:drop-shadow-[0_0_16px_rgba(239,232,168,1)]
+              "
+            />
           </span>
-          KBC Saloon Academy
+
+          {/* UPDATED BRAND NAME */}
+
+          <span className="truncate text-base font-bold tracking-wide sm:text-lg">
+            Kavyas Beauty Center
+          </span>
         </Link>
 
         {/* PUBLIC MOBILE MENU BUTTON */}
