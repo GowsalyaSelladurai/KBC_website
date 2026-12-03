@@ -106,9 +106,15 @@ export default function AdminSidebar({
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
+                  const currentPath =
+                    pathname.length > 1
+                      ? pathname.replace(/\/+$/, "")
+                      : pathname;
                   const active =
-                    pathname === item.href ||
-                    (item.href !== "/" && pathname.startsWith(item.href + "/"));
+                    item.href === "/admin"
+                      ? currentPath === "/admin"
+                      : currentPath === item.href ||
+                        currentPath.startsWith(`${item.href}/`);
 
                   return (
                     <MagneticHover key={item.href} strength={3}>

@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
 import CertificateTemplate from "@/components/certificates/CertificateTemplate";
-import PrintCertificateButton from "@/components/certificates/PrintCertificateButton";
+import DownloadCertificateButton from "@/components/certificates/DownloadCertificateButton";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +15,10 @@ export default async function StudentCertificatePage({ params }: PageProps) {
 
   if (!user) {
     redirect("/login");
+  }
+
+  if (user.role === "admin") {
+    redirect("/admin");
   }
 
   const userId = Number(user.id);
@@ -42,6 +46,9 @@ export default async function StudentCertificatePage({ params }: PageProps) {
       courseTitle: true,
       issuedAt: true,
       verificationToken: true,
+      status: true,
+      revokedAt: true,
+      revokeReason: true,
     },
   });
 
@@ -105,6 +112,133 @@ export default async function StudentCertificatePage({ params }: PageProps) {
     );
   }
 
+  if (certificate.status !== "ACTIVE") {
+    const revokedDate = certificate.revokedAt
+      ? new Intl.DateTimeFormat("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        }).format(certificate.revokedAt)
+      : null;
+
+    return (
+      <main
+        style={{
+          minHeight: "100vh",
+          background: "#F7F1E8",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "24px",
+        }}
+      >
+        <section
+          style={{
+            width: "100%",
+            maxWidth: "520px",
+            padding: "40px",
+            textAlign: "center",
+            background: "#FFFFFF",
+            border: "1px solid #FECDD3",
+            borderRadius: "20px",
+            boxShadow: "0 14px 36px rgba(23, 23, 20, 0.06)",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-block",
+              padding: "4px 12px",
+              borderRadius: "9999px",
+              background: "#FFF1F2",
+              border: "1px solid #FECDD3",
+              color: "#BE123C",
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+            }}
+          >
+            Certificate Revoked
+          </span>
+
+          <h1
+            style={{
+              color: "#171714",
+              fontSize: "26px",
+              marginTop: "14px",
+              fontWeight: 600,
+            }}
+          >
+            {certificate.courseTitle}
+          </h1>
+
+          <p style={{ color: "#6B6255", lineHeight: 1.7, marginTop: "10px" }}>
+            Certificate <strong>{certificate.certificateNumber}</strong> is no
+            longer active and cannot be printed or presented as valid
+            {revokedDate ? ` (revoked on ${revokedDate})` : ""}.
+          </p>
+
+          {certificate.revokeReason && (
+            <p
+              style={{
+                marginTop: "12px",
+                padding: "12px 14px",
+                background: "#FFF1F2",
+                borderRadius: "10px",
+                color: "#9F1239",
+                fontSize: "13px",
+              }}
+            >
+              Reason: {certificate.revokeReason}
+            </p>
+          )}
+
+          <div
+            style={{
+              marginTop: "24px",
+              display: "flex",
+              justifyContent: "center",
+              gap: "12px",
+              flexWrap: "wrap",
+            }}
+          >
+            <a
+              href="/student/certificates"
+              style={{
+                display: "inline-block",
+                padding: "11px 22px",
+                background: "#171714",
+                color: "#F7F1E8",
+                borderRadius: "10px",
+                textDecoration: "none",
+                fontSize: "13px",
+                fontWeight: 600,
+              }}
+            >
+              My Certificates
+            </a>
+            <a
+              href="/student"
+              style={{
+                display: "inline-block",
+                padding: "11px 22px",
+                background: "#FAF5ED",
+                border: "1px solid #C5A052",
+                color: "#171714",
+                borderRadius: "10px",
+                textDecoration: "none",
+                fontSize: "13px",
+                fontWeight: 600,
+              }}
+            >
+              Back to Dashboard
+            </a>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   const completionDate = new Intl.DateTimeFormat("en-US", {
     month: "long",
     day: "numeric",
@@ -148,7 +282,10 @@ export default async function StudentCertificatePage({ params }: PageProps) {
           ← Back to Dashboard
         </a>
 
-        <PrintCertificateButton />
+        <DownloadCertificateButton
+          courseId={courseId}
+          certificateNumber={certificate.certificateNumber}
+        />
       </div>
 
       <CertificateTemplate

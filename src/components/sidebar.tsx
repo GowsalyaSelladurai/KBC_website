@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
+  Award,
   LayoutDashboard,
   BookOpen,
   Radio,
@@ -17,22 +20,45 @@ import {
 
 type SidebarProps = {
   activeItem: string;
-  onNavigate: (item: string) => void;
+  onNavigate?: (item: string) => void;
+  coursesCount?: number | null;
+  liveClassesCount?: number | null;
+  certificatesCount?: number | null;
 };
 
-const menuGroups = [
+type MenuItem = {
+  id: string;
+  name: string;
+  icon: typeof LayoutDashboard;
+  href?: string;
+};
+
+const baseMenuGroups: { title: string; items: MenuItem[] }[] = [
   {
     title: "LEARNING SPACE",
     items: [
-      { id: "dashboard", name: "Overview", icon: LayoutDashboard, count: 0 },
-      { id: "courses", name: "My Courses", icon: BookOpen, count: 4 },
-      { id: "live", name: "Live Classes", icon: Radio, count: 2 },
-      { id: "rec", name: "Recordings", icon: PlayCircle, count: 0 },
+      { id: "dashboard", name: "Overview", icon: LayoutDashboard },
+      { id: "courses", name: "My Courses", icon: BookOpen },
+      { id: "live", name: "Live Classes", icon: Radio },
+      { id: "rec", name: "Recordings", icon: PlayCircle },
+      {
+        id: "certificates",
+        name: "Certificates",
+        icon: Award,
+        href: "/student/certificates",
+      },
     ],
   },
 ];
 
-export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
+export default function Sidebar({
+  activeItem,
+  onNavigate,
+  coursesCount = null,
+  liveClassesCount = null,
+  certificatesCount = null,
+}: SidebarProps) {
+  const pathname = usePathname() || "";
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(true);
 
@@ -61,12 +87,23 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
     };
   }, []);
 
-  const filteredGroups = menuGroups
+  const countById: Record<string, number | null | undefined> = {
+    courses: coursesCount,
+    live: liveClassesCount,
+    certificates: certificatesCount,
+  };
+
+  const filteredGroups = baseMenuGroups
     .map((group) => ({
       ...group,
-      items: group.items.filter((item) =>
-        item.name.toLowerCase().includes(search.toLowerCase()),
-      ),
+      items: group.items
+        .map((item) => ({
+          ...item,
+          count: countById[item.id] ?? null,
+        }))
+        .filter((item) =>
+          item.name.toLowerCase().includes(search.toLowerCase()),
+        ),
     }))
     .filter((group) => group.items.length > 0);
 
@@ -185,16 +222,16 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
 
               <div className="space-y-1.5">
                 {group.items.map((item) => {
-                  const isActive = activeItem === item.id;
+                  const onCertificatesRoute =
+                    pathname === "/student/certificates" ||
+                    pathname.startsWith("/student/certificates/");
+                  const isActive = item.href
+                    ? pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`)
+                    : !onCertificatesRoute && activeItem === item.id;
                   const Icon = item.icon;
 
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => onNavigate(item.id)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`
+                  const itemClassName = `
                         group relative flex w-full
                         items-center justify-between
                         overflow-hidden rounded-xl
@@ -205,8 +242,10 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
                             ? "border-[#C9A45C]/60 bg-gradient-to-r from-[#C9A45C]/25 via-[#C9A45C]/10 to-white/[0.02] text-[#F7F1E5] shadow-[0_0_20px_rgba(201,164,92,0.12),inset_0_0_15px_rgba(201,164,92,0.06)]"
                             : "border-transparent text-[#B5AEA2] hover:border-[#C9A45C]/35 hover:bg-white/[0.05] hover:text-[#F7F1E5] hover:shadow-[0_0_18px_rgba(201,164,92,0.12)]"
                         }
-                      `}
-                    >
+                      `;
+
+                  const itemInner = (
+                    <>
                       {isActive && (
                         <span className="absolute left-0 top-1/2 h-7 w-[3px] -translate-y-1/2 rounded-r-full bg-gradient-to-b from-[#FFF1B8] to-[#C69C4B] shadow-[0_0_12px_#E8CA82]" />
                       )}
@@ -231,7 +270,7 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
                         </span>
                       </div>
 
-                      {item.count > 0 && (
+                      {typeof item.count === "number" && item.count > 0 && (
                         <span
                           className={`
                             ml-2 shrink-0 rounded-full px-2 py-0.5
@@ -246,6 +285,31 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
                           {item.count}
                         </span>
                       )}
+                    </>
+                  );
+
+                  if (item.href) {
+                    return (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className={itemClassName}
+                      >
+                        {itemInner}
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onNavigate?.(item.id)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={itemClassName}
+                    >
+                      {itemInner}
                     </button>
                   );
                 })}
@@ -278,7 +342,7 @@ export default function Sidebar({ activeItem, onNavigate }: SidebarProps) {
 
             <button
               type="button"
-              onClick={() => onNavigate("support")}
+              onClick={() => onNavigate?.("support")}
               className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#C9A45C]/50 bg-[#C9A45C]/[0.07] py-2 text-xs font-semibold text-[#E8CA82] transition-all duration-300 hover:border-[#E8CA82] hover:bg-[#E8CA82] hover:text-[#121414] hover:shadow-[0_0_20px_rgba(201,164,92,0.3)]"
             >
               <Headphones size={13} />

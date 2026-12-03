@@ -25,7 +25,8 @@ export default async function StudentPage() {
 
   const now = Date.now();
 
-  const [enrollments, completedProgress, dbRecordings] = await Promise.all([
+  const [enrollments, completedProgress, dbRecordings, certificatesCount] =
+    await Promise.all([
     prisma.enrollment.findMany({
       where: {
         userId,
@@ -78,6 +79,11 @@ export default async function StudentPage() {
         videoUrl: true,
         courseId: true,
         createdAt: true,
+      },
+    }),
+    prisma.certificate.count({
+      where: {
+        userId,
       },
     }),
   ]);
@@ -144,6 +150,47 @@ export default async function StudentPage() {
       .filter((item) => !item.expired && !item.unavailable)
       .map((item) => item.course.id),
   );
+  const activeCourseIdList = Array.from(activePaidCourseIds);
+
+  let liveClassesCount: number | null = null;
+  try {
+    const nowDate = new Date();
+    const [upcomingClasses, activeSessions] = await Promise.all([
+      prisma.liveClass.count({
+        where: {
+          startsAt: { gte: nowDate },
+          OR: [
+            { courseId: null },
+            ...(activeCourseIdList.length > 0
+              ? [{ courseId: { in: activeCourseIdList } }]
+              : []),
+          ],
+        },
+      }),
+      prisma.liveSession.count({
+        where: {
+          status: { in: ["SCHEDULED", "LIVE"] },
+          OR: [
+            { seriesId: null },
+            {
+              series: {
+                isActive: true,
+                OR: [
+                  { courseId: null },
+                  ...(activeCourseIdList.length > 0
+                    ? [{ courseId: { in: activeCourseIdList } }]
+                    : []),
+                ],
+              },
+            },
+          ],
+        },
+      }),
+    ]);
+    liveClassesCount = upcomingClasses + activeSessions;
+  } catch {
+    liveClassesCount = null;
+  }
 
   const recordings: StudentDashboardRecordingItem[] = dbRecordings
     .filter((rec) => rec.courseId === null || activePaidCourseIds.has(rec.courseId))
@@ -164,6 +211,8 @@ export default async function StudentPage() {
       studentName={user.name || "Student"}
       courses={courses}
       recordings={recordings}
+      liveClassesCount={liveClassesCount}
+      certificatesCount={certificatesCount}
     />
   );
 }
