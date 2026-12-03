@@ -11,3 +11,4 @@ yarn-debug.log*
 pnpm-debug.log*
 .vercel/
 *.tsbuildinfo
+src/generated/prisma/query_engine-windows.dll.node.tmp*
