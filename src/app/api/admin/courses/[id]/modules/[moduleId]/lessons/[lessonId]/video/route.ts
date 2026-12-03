@@ -9,6 +9,7 @@ import {
   deleteBunnyVideo,
   getBunnyEmbedUrl,
   getBunnyVideo,
+  isBunnyVideoFailedStatus,
 } from "@/lib/bunny";
 
 type Params = {
@@ -52,7 +53,9 @@ export async function GET(
 
     const libraryId = process.env.BUNNY_STREAM_LIBRARY_ID || "";
     const embedUrl =
-      lesson.bunnyVideoId && libraryId
+      lesson.bunnyVideoId &&
+      lesson.videoStatus === "READY" &&
+      libraryId
         ? getBunnyEmbedUrl(libraryId, lesson.bunnyVideoId)
         : null;
 
@@ -136,12 +139,11 @@ export async function PUT(
       if (targetPendingId) {
         try {
           const check = await getBunnyVideo(targetPendingId);
-          // If the pending video is valid and not in a failed state (5 or 6), reuse it!
+          // If the pending video is valid and not in a failed state (5 or 8), reuse it!
           if (
             check &&
             check.guid &&
-            check.status !== 5 &&
-            check.status !== 6
+            !isBunnyVideoFailedStatus(check.status)
           ) {
             // Reusing existing pending video - do not create a duplicate
           } else {

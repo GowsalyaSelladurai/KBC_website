@@ -4,7 +4,7 @@ import type { PublicCourse } from "@/components/CourseCard";
 import { prisma } from "@/lib/prisma";
 import WelcomeBanner from "@/components/WelcomeBanner";
 import HomeIntroGate from "@/components/HomeIntroGate";
-import GoldenParticleCursor from "@/components/GoldenParticleCursor";
+// import GoldenParticleCursor from "@/components/GoldenParticleCursor";
 import GoldenButterflyFlight from "@/components/GoldenButterflyFlight";
 import BeautyTransformation from "@/components/BeautyTransformation";
 import FloatingCommentsBanner from "@/components/FloatingCommentsBanner";
@@ -181,7 +181,7 @@ export default async function Home() {
 
   return (
     <HomeIntroGate>
-      <GoldenParticleCursor />
+      {/* <GoldenParticleCursor /> */}
  
       <main className="overflow-hidden bg-[#FAF5ED] text-[#121414]">
         {/* 01. HERO SECTION */}
@@ -331,6 +331,49 @@ export default async function Home() {
 
         {/* 05. FLOATING STUDENT COMMENTS */}
         <FloatingCommentsBanner />
+
+          {/* 05.5. A NEW CHAPTER BEGINS - LIGHT CHAMPAGNE */}
+        <section className="relative overflow-hidden bg-[#F5EFE5] px-5 py-12 text-center md:py-16">
+ 
+          {/* Soft champagne decoration */}
+          <div className="pointer-events-none absolute -left-20 top-0 h-40 w-40 rounded-full bg-[#D8BD83]/20 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 bottom-0 h-40 w-40 rounded-full bg-[#C9A45C]/15 blur-3xl" />
+ 
+          <div className="relative mx-auto max-w-3xl">
+ 
+            {/* Decorative top line */}
+            <div className="mb-5 flex items-center justify-center gap-3">
+              <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A45C]" />
+              <Sparkles className="h-4 w-4 text-[#B18A45]" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#A17D3F]">
+                The KBC Experience
+              </span>
+              <Sparkles className="h-4 w-4 text-[#B18A45]" />
+              <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A45C]" />
+            </div>
+ 
+            {/* Main heading */}
+            <h2 className="font-serif text-3xl leading-tight text-[#242018] sm:text-4xl md:text-5xl">
+              A New Chapter{" "}
+              <span className="italic text-[#B18A45]">
+                Begins Here.
+              </span>
+            </h2>
+ 
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#777064]">
+              Discover your passion, explore your creativity and take
+              the next step in your beautiful learning journey.
+            </p>
+ 
+            {/* Bottom ornament */}
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#C9A45C]/70" />
+              <Crown className="h-4 w-4 text-[#B18A45]" />
+              <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#C9A45C]/70" />
+            </div>
+ 
+          </div>
+        </section>
  
         {/* 06. LEARNING JOURNEY */}
         <section className="relative isolate overflow-hidden bg-[#090908] py-20 text-[#FAF5ED] md:py-24">

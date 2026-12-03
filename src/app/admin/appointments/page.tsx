@@ -123,7 +123,6 @@ const statusBadgeStyles: Record<AppointmentStatus, string> = {
     "border-red-400/25 bg-red-400/15 text-red-200",
 };
 
-// Reusable panel with deep charcoal default and champagne hover/touch state.
 const panel =
   "gold-ambient-card rounded-2xl border border-[#EFE8A8]/15 bg-[#121414]";
 
@@ -1108,7 +1107,7 @@ export default function AppointmentsPage() {
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
 
               <p className="gold-card-muted text-[10px] font-semibold uppercase tracking-[0.25em] text-[#EFE8A8]/75 transition-colors duration-300">
-                KBC Salon Academy / Operations
+                Kavyas Beauty Centre / Operations
               </p>
             </div>
 
@@ -1374,13 +1373,9 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* ================================================
-          CALENDAR + SELECTED DAY PANEL
-      ================================================ */}
+      {/* CALENDAR + SELECTED DAY PANEL */}
 
       <section className={`${panel}`}>
-        {/* CALENDAR HEADER */}
-
         <div className="border-b border-[#EFE8A8]/10 p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
             <SectionHeading
@@ -1781,9 +1776,7 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* ================================================
-          APPOINTMENT MANAGEMENT TABLE
-      ================================================ */}
+      {/* APPOINTMENT MANAGEMENT TABLE */}
 
       <section className={`${panel}`}>
         <div className="flex flex-col justify-between gap-4 border-b border-[#EFE8A8]/10 p-5 sm:p-6 xl:flex-row xl:items-center">
@@ -1902,9 +1895,7 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* ================================================
-          CREATE / EDIT MODAL
-      ================================================ */}
+      {/* CREATE / EDIT MODAL */}
 
       {modalOpen && (
         <div
@@ -1915,7 +1906,9 @@ export default function AppointmentsPage() {
             }
           }}
         >
-          <div className="gold-ambient-card my-auto w-full max-w-2xl rounded-2xl border border-[#EFE8A8]/20 bg-[#121414] shadow-2xl animate-modalIn">
+          {/* FIXED MODAL: REMOVED gold-ambient-card */}
+
+          <div className="appointment-modal my-auto w-full max-w-2xl rounded-2xl border border-[#EFE8A8]/20 bg-[#121414] text-[#F5F3E8] shadow-2xl animate-modalIn">
             {/* MODAL HEADER */}
 
             <div className="relative overflow-hidden rounded-t-2xl border-b border-[#EFE8A8]/10 bg-[#121414] px-5 py-5 sm:px-7">
@@ -1925,7 +1918,7 @@ export default function AppointmentsPage() {
                     <Sparkles size={13} className="text-[#EFE8A8]" />
 
                     <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#EFE8A8]/70">
-                      KBC Salon Academy
+                      Kavyas beauty centre
                     </p>
                   </div>
 
@@ -2236,9 +2229,7 @@ export default function AppointmentsPage() {
         </div>
       )}
 
-      {/* ================================================
-          ANIMATIONS + CHAMPAGNE HOVER & GOLDEN GLOW
-      ================================================ */}
+      {/* ANIMATIONS + CHAMPAGNE HOVER & GOLDEN GLOW */}
 
       <style jsx global>{`
         .gold-ambient-card {
@@ -2338,6 +2329,7 @@ export default function AppointmentsPage() {
         }
 
         /* Table rows champagne hover & mobile touch */
+
         .gold-table-row {
           -webkit-tap-highlight-color: transparent;
           touch-action: manipulation;
@@ -2390,9 +2382,7 @@ export default function AppointmentsPage() {
           transform: scale(0.99);
         }
 
-        /* ---------------------------------------------
-           PAGE ANIMATIONS
-        --------------------------------------------- */
+        /* PAGE ANIMATIONS */
 
         @keyframes fadeInUp {
           from {
