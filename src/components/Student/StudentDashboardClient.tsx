@@ -1128,37 +1128,11 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
     unavailable = false,
   } = item;
 
-  const courseName = course.name.toLowerCase();
+  const courseImage = course.imageUrl || "/makeup.png";
 
-  const courseImage = course.imageUrl
-    ? course.imageUrl
-    : courseName.includes("makeup")
-      ? "/courses/makeup.jpg"
-      : courseName.includes("hair")
-        ? "/courses/hair-styling.jpg"
-        : courseName.includes("nail")
-          ? "/courses/nail-art.jpg"
-          : courseName.includes("eyebrow") || courseName.includes("eyelash")
-            ? "/courses/eyebrow-eyelash.jpg"
-            : courseName.includes("skin")
-              ? "/courses/skincare.jpg"
-              : "/beauty-banner.png";
-
-  const description = course.description
-    ? course.description
-    : courseName.includes("makeup")
-      ? "Master professional makeup, bridal looks, HD makeup and advanced beauty techniques."
-      : courseName.includes("hair")
-        ? "Discover beautiful hairstyles, blow-drying, curls and professional hair styling."
-        : courseName.includes("nail")
-          ? "Explore creative nail art, nail care, gel designs and professional nail techniques."
-          : courseName.includes("eyebrow") || courseName.includes("eyelash")
-            ? "Learn eyebrow mapping, shaping, threading, lash lifting and eyelash styling techniques."
-            : courseName.includes("skin")
-              ? "Learn skincare routines, facial treatments and essential professional beauty care."
-              : courseName.includes("saree")
-                ? "Master elegant saree draping, pleating and professional styling techniques."
-                : "Build your beauty skills with expert-led lessons and practical training.";
+  const description =
+    course.description ||
+    "Build your beauty skills with expert-led lessons and practical training.";
 
   return (
     <article className="group w-[290px] min-w-[290px] snap-start overflow-hidden rounded-[28px] border border-[#D8C49C]/75 bg-[#FFFDF8] shadow-[0_14px_35px_rgba(112,79,35,0.12)] transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.015] hover:border-[#B58A49] hover:shadow-[0_25px_55px_rgba(126,91,43,0.20)] sm:w-[320px] sm:min-w-[320px] animate-[courseSlideIn_650ms_ease-out_both]">
@@ -1264,7 +1238,7 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
                 ? "Re-enroll"
                 : completed
                   ? "Review Course"
-                  : "Explore Course"}
+                  : "Continue Learning"}
 
               <span className="transition-transform duration-300 group-hover/button:translate-x-1">
                 ↗

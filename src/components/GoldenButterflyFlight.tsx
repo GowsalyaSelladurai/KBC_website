@@ -1,5 +1,5 @@
 "use client";
- 
+
 const butterflies = [
   "kbc-butterfly-one",
   "kbc-butterfly-two",
@@ -10,7 +10,7 @@ const butterflies = [
   "kbc-butterfly-seven",
   "kbc-butterfly-eight",
 ];
- 
+
 function GoldenButterfly() {
   return (
     <svg
@@ -26,12 +26,12 @@ function GoldenButterfly() {
           <stop offset="70%" stopColor="#C58A28" />
           <stop offset="100%" stopColor="#FFF0A3" />
         </linearGradient>
- 
+
         <radialGradient id="kbcWingLight">
           <stop offset="0%" stopColor="#FFF8C9" stopOpacity="0.75" />
           <stop offset="100%" stopColor="#E9AD35" stopOpacity="0.12" />
         </radialGradient>
- 
+
         <filter id="kbcButterflyGlow" x="-80%" y="-80%" width="260%" height="260%">
           <feGaussianBlur stdDeviation="2.2" result="blur" />
           <feMerge>
@@ -40,7 +40,7 @@ function GoldenButterfly() {
           </feMerge>
         </filter>
       </defs>
- 
+
       {/* LEFT WINGS */}
       <g className="kbc-butterfly-wing kbc-butterfly-wing-left">
         {/* Upper wing */}
@@ -51,7 +51,7 @@ function GoldenButterfly() {
           strokeWidth="1.5"
           filter="url(#kbcButterflyGlow)"
         />
- 
+
         {/* Lower wing */}
         <path
           d="M59 53 C43 57 24 59 15 76 C7 91 20 103 33 96 C46 90 54 72 60 59 Z"
@@ -60,7 +60,7 @@ function GoldenButterfly() {
           strokeWidth="1.4"
           filter="url(#kbcButterflyGlow)"
         />
- 
+
         {/* Upper wing veins */}
         <g className="kbc-butterfly-veins">
           <path d="M58 49 C42 34 26 17 11 13" />
@@ -71,7 +71,7 @@ function GoldenButterfly() {
           <path d="M17 15 C17 30 22 45 33 58" />
           <path d="M48 45 C43 30 43 19 42 14" />
         </g>
- 
+
         {/* Lower wing veins */}
         <g className="kbc-butterfly-veins">
           <path d="M58 56 C41 65 26 78 19 91" />
@@ -80,7 +80,7 @@ function GoldenButterfly() {
           <path d="M27 67 C34 72 44 76 52 75" />
           <path d="M16 78 C28 82 39 83 49 81" />
         </g>
- 
+
         <path
           d="M11 17 C17 13 24 16 28 22 M14 84 C20 78 26 78 31 81"
           fill="none"
@@ -89,7 +89,7 @@ function GoldenButterfly() {
           opacity=".9"
         />
       </g>
- 
+
       {/* RIGHT WINGS */}
       <g className="kbc-butterfly-wing kbc-butterfly-wing-right">
         {/* Upper wing */}
@@ -100,7 +100,7 @@ function GoldenButterfly() {
           strokeWidth="1.5"
           filter="url(#kbcButterflyGlow)"
         />
- 
+
         {/* Lower wing */}
         <path
           d="M61 53 C77 57 96 59 105 76 C113 91 100 103 87 96 C74 90 66 72 60 59 Z"
@@ -109,7 +109,7 @@ function GoldenButterfly() {
           strokeWidth="1.4"
           filter="url(#kbcButterflyGlow)"
         />
- 
+
         {/* Upper wing veins */}
         <g className="kbc-butterfly-veins">
           <path d="M62 49 C78 34 94 17 109 13" />
@@ -120,7 +120,7 @@ function GoldenButterfly() {
           <path d="M103 15 C103 30 98 45 87 58" />
           <path d="M72 45 C77 30 77 19 78 14" />
         </g>
- 
+
         {/* Lower wing veins */}
         <g className="kbc-butterfly-veins">
           <path d="M62 56 C79 65 94 78 101 91" />
@@ -129,7 +129,7 @@ function GoldenButterfly() {
           <path d="M93 67 C86 72 76 76 68 75" />
           <path d="M104 78 C92 82 81 83 71 81" />
         </g>
- 
+
         <path
           d="M109 17 C103 13 96 16 92 22 M106 84 C100 78 94 78 89 81"
           fill="none"
@@ -138,7 +138,7 @@ function GoldenButterfly() {
           opacity=".9"
         />
       </g>
- 
+
       {/* BODY AND ANTENNAE */}
       <g filter="url(#kbcButterflyGlow)">
         <path
@@ -157,7 +157,7 @@ function GoldenButterfly() {
         />
         <circle cx="42" cy="17" r="1.5" fill="#FFF4BC" />
         <circle cx="78" cy="17" r="1.5" fill="#FFF4BC" />
- 
+
         <ellipse cx="60" cy="44" rx="3.5" ry="5" fill="#FFF2A7" />
         <path
           d="M60 48 C56 58 57 75 60 88 C63 75 64 58 60 48 Z"
@@ -173,7 +173,7 @@ function GoldenButterfly() {
           strokeLinecap="round"
         />
       </g>
- 
+
       {/* GOLDEN SPARKLES */}
       <g className="kbc-butterfly-sparkles" fill="#FFF3B0">
         <circle cx="18" cy="35" r="1.2" />
@@ -188,7 +188,7 @@ function GoldenButterfly() {
     </svg>
   );
 }
- 
+
 export default function GoldenButterflyFlight() {
   return (
     <div className="kbc-butterfly-flight" aria-hidden="true">
@@ -198,7 +198,7 @@ export default function GoldenButterflyFlight() {
           <span className="kbc-butterfly-trail" />
         </div>
       ))}
- 
+
       <div className="kbc-butterfly-dust">
         {Array.from({ length: 24 }).map((_, index) => (
           <span

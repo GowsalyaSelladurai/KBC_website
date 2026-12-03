@@ -64,7 +64,8 @@ export const ModelName = {
   LiveAttendance: 'LiveAttendance',
   Payment: 'Payment',
   OtpCode: 'OtpCode',
-  RemovedCredential: 'RemovedCredential'
+  RemovedCredential: 'RemovedCredential',
+  Certificate: 'Certificate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -223,6 +224,7 @@ export type RecordingScalarFieldEnum = (typeof RecordingScalarFieldEnum)[keyof t
 
 export const LiveClassSeriesScalarFieldEnum = {
   id: 'id',
+  publicId: 'publicId',
   title: 'title',
   description: 'description',
   frequency: 'frequency',
@@ -347,6 +349,24 @@ export const RemovedCredentialScalarFieldEnum = {
 } as const
 
 export type RemovedCredentialScalarFieldEnum = (typeof RemovedCredentialScalarFieldEnum)[keyof typeof RemovedCredentialScalarFieldEnum]
+
+
+export const CertificateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  courseId: 'courseId',
+  certificateNumber: 'certificateNumber',
+  verificationToken: 'verificationToken',
+  studentName: 'studentName',
+  courseTitle: 'courseTitle',
+  issuedAt: 'issuedAt',
+  status: 'status',
+  revokedAt: 'revokedAt',
+  revokeReason: 'revokeReason',
+  createdAt: 'createdAt'
+} as const
+
+export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
 
 
 export const SortOrder = {

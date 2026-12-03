@@ -153,15 +153,15 @@ export default function StudentVideoPlayer({
   ]);
   if (!lesson) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-[#D6AD65]/25 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
-        <div className="max-w-md space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D6AD65]/30 bg-[#1B1713] text-lg text-[#D6AD65]">
+      <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
+        <div className="max-w-md space-y-2.5">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#B89970]/40 bg-[#FAF5ED] text-lg text-[#B89970]">
             ✦
           </div>
-          <p className="font-serif text-lg font-medium text-white">
+          <p className="font-serif text-xl font-semibold text-[#292522]">
             No lesson available to play yet
           </p>
-          <p className="text-sm text-[#BDB4A7]">
+          <p className="text-sm text-[#777067]">
             Lessons will appear here once course videos are ready.
           </p>
         </div>
@@ -171,15 +171,15 @@ export default function StudentVideoPlayer({
 
   if (!lesson.isEligible) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-[#D6AD65]/25 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+      <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
         <div className="max-w-md space-y-2.5">
-          <span className="inline-block rounded-full border border-[#D6AD65]/35 bg-[#211A12] px-3 py-1 text-xs font-medium text-[#F1D69A]">
+          <span className="inline-block rounded-full border border-[#B89970]/40 bg-[#F7E8C7] px-3 py-1 text-xs font-semibold text-[#94651F]">
             Video Unavailable
           </span>
-          <h3 className="font-serif text-xl font-medium text-white">
+          <h3 className="font-serif text-xl font-semibold text-[#292522]">
             {lesson.title}
           </h3>
-          <p className="text-sm text-[#BDB4A7]">
+          <p className="text-sm leading-relaxed text-[#777067]">
             This lesson&apos;s video is currently{" "}
             {lesson.videoStatus === "PROCESSING"
               ? "processing"
@@ -194,15 +194,15 @@ export default function StudentVideoPlayer({
 
   if (!lesson.isUnlocked) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-[#D6AD65]/25 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+      <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
         <div className="max-w-md space-y-2.5">
-          <span className="inline-block rounded-full border border-[#D6AD65]/25 bg-[#15120F] px-3 py-1 text-xs font-medium text-[#BDB4A7]">
+          <span className="inline-block rounded-full border border-[#E8DDCE] bg-[#FAF5ED] px-3 py-1 text-xs font-medium text-[#777067]">
             Lesson Locked
           </span>
-          <h3 className="font-serif text-xl font-medium text-white">
+          <h3 className="font-serif text-xl font-semibold text-[#292522]">
             {lesson.title}
           </h3>
-          <p className="text-sm text-[#BDB4A7]">
+          <p className="text-sm leading-relaxed text-[#777067]">
             Complete the preceding lessons in order to unlock this lesson.
           </p>
         </div>
@@ -212,10 +212,10 @@ export default function StudentVideoPlayer({
 
   if (loading) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-[#D6AD65]/25 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+      <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
         <div className="space-y-3">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#D6AD65] border-t-transparent" />
-          <p className="text-sm text-[#BDB4A7]">Loading lesson player...</p>
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#B89970] border-t-transparent" />
+          <p className="text-sm text-[#777067]">Loading lesson player...</p>
         </div>
       </div>
     );
@@ -223,15 +223,15 @@ export default function StudentVideoPlayer({
 
   if (error || !playback?.embedUrl) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-rose-500/30 bg-[#090807] p-6 text-center shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+      <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-rose-200 bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
         <div className="max-w-md space-y-3">
-          <p className="text-sm text-rose-300">
+          <p className="text-sm text-rose-700">
             {error || "Unable to load lesson video right now."}
           </p>
           <button
             type="button"
             onClick={onRetry}
-            className="kbc-outline-btn !rounded-full"
+            className="rounded-full border border-[#E8DDCE] bg-white px-5 py-2 text-xs font-semibold text-[#292522] transition hover:border-[#B89970] hover:bg-[#FAF5ED]"
           >
             Try Again
           </button>
@@ -241,7 +241,7 @@ export default function StudentVideoPlayer({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#D6AD65]/30 bg-black shadow-[0_18px_48px_rgba(0,0,0,0.65)]">
+    <div className="overflow-hidden rounded-[24px] border border-[#DCCBB7] bg-[#1C1814] shadow-[0_18px_46px_rgba(75,55,30,.14)]">
       <div className="aspect-video w-full">
         <iframe
           ref={iframeRef}
@@ -249,7 +249,7 @@ export default function StudentVideoPlayer({
           src={playback.embedUrl}
           title={lesson.title}
           className="h-full w-full border-0"
-          allow="accelerometer; gyroscope; encrypted-media; picture-in-picture"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
         />

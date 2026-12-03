@@ -1,26 +1,26 @@
-
-
-"use client";
-import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getUser } from "@/lib/auth";
 
-export default function SiteLayout({
+export default async function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  const hideFooter = pathname === "/student";
+  const user = await getUser();
+  const isStudent = Boolean(user && user.role === "student");
 
   return (
     <>
-      <Navbar />
+      <div className="print:hidden">
+        <Navbar isStudent={isStudent} />
+      </div>
 
       <main>{children}</main>
 
-      {!hideFooter && <Footer />}
+      <div className="print:hidden">
+        <Footer />
+      </div>
     </>
   );
 }

@@ -13,6 +13,8 @@ import {
   WatchVerificationError,
 } from "@/lib/learning/watchVerification";
 
+import { issueCertificateIfEligible } from "@/lib/certificates/issueCertificate";
+
 export const dynamic = "force-dynamic";
 
 export async function POST(
@@ -64,7 +66,10 @@ export async function POST(
 
     if (!targetLesson.isUnlocked) {
       return NextResponse.json(
-        { error: "Previous lesson must be completed before completing this lesson." },
+        {
+          error:
+            "Previous lesson must be completed before completing this lesson.",
+        },
         { status: 403 },
       );
     }
@@ -75,7 +80,10 @@ export async function POST(
         body = await request.json();
       } catch {
         return NextResponse.json(
-          { error: "Watch verification token is required to complete this lesson." },
+          {
+            error:
+              "Watch verification token is required to complete this lesson.",
+          },
           { status: 400 },
         );
       }
@@ -102,12 +110,38 @@ export async function POST(
       lessonId: lessonCheck.value,
     });
 
+    let certificate = null;
+
+    if (
+      result.summary.totalEligibleLessons > 0 &&
+      result.summary.completedLessons === result.summary.totalEligibleLessons
+    ) {
+      try {
+        const issuance = await issueCertificateIfEligible({
+          userId: access.userId,
+          courseId: access.numericCourseId,
+        });
+
+        if (issuance.eligible && issuance.certificate) {
+          certificate = {
+            certificateNumber: issuance.certificate.certificateNumber,
+            issuedAt: issuance.certificate.issuedAt,
+          };
+        }
+      } catch (certificateError) {
+        console.error("Certificate issuance failed:", certificateError);
+      }
+    }
     return NextResponse.json({
       ...result,
       accessMode: access.mode,
+      certificate,
     });
   } catch (err) {
-    if (err instanceof WatchVerificationError || err instanceof LearningRuleError) {
+    if (
+      err instanceof WatchVerificationError ||
+      err instanceof LearningRuleError
+    ) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
     console.error("Failed to complete lesson:", err);

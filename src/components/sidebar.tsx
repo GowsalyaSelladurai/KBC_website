@@ -1,5 +1,5 @@
-
 "use client";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
@@ -18,6 +18,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Sparkles,
+  MoreHorizontal,
 } from "lucide-react";
 
 const cormorant = Cormorant_Garamond({
@@ -33,16 +34,39 @@ const jakarta = Plus_Jakarta_Sans({
 type SidebarProps = {
   activeItem: string;
   onNavigate: (item: string) => void;
+  courseCount?: number;
+  /** The signed-in student's name from the database (shown in the profile block). */
+  studentName?: string;
 };
 
 const menuGroups = [
   {
     title: "LEARNING SPACE",
     items: [
-      { id: "dashboard", name: "Overview", icon: LayoutDashboard, count: 0 },
-      { id: "courses", name: "My Courses", icon: BookOpen, count: 4 },
-      { id: "live", name: "Live Classes", icon: Radio, count: 2 },
-      { id: "rec", name: "Recordings", icon: PlayCircle, count: 0 },
+      {
+        id: "dashboard",
+        name: "Overview",
+        icon: LayoutDashboard,
+        count: 0,
+      },
+      {
+        id: "courses",
+        name: "My Courses",
+        icon: BookOpen,
+        count: 4,
+      },
+      {
+        id: "live",
+        name: "Live Classes",
+        icon: Radio,
+        count: 2,
+      },
+      {
+        id: "rec",
+        name: "Recordings",
+        icon: PlayCircle,
+        count: 0,
+      },
     ],
   },
 ];
@@ -50,12 +74,17 @@ const menuGroups = [
 export default function Sidebar({
   activeItem,
   onNavigate,
+  
+  studentName = "Student",
 }: SidebarProps) {
-  const [search, setSearch] = useState("");
+  const studentInitial = studentName.trim().charAt(0).toUpperCase() || "S";
   const [isOpen, setIsOpen] = useState(true);
+  const [search, setSearch] = useState("");
 
-  // CTRL + B KEYBOARD SHORTCUT
-  useEffect(() => {
+  // "My Courses" shows the student's real number of enrolments when the dashboard provides it.
+  
+  // Ctrl + B: Collapse / Expand
+ useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
 
@@ -340,6 +369,40 @@ export default function Sidebar({
           </p>
 
         </div>
+         {/* PROFILE */}
+        <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.09] bg-white/[0.045] p-2 transition-all duration-300 hover:border-[#C9A45C]/30 hover:bg-white/[0.075]">
+
+          <div className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#C9A45C]/60 bg-gradient-to-br from-[#EFE8A8] to-[#C9A45C] text-xs font-bold text-[#121414] shadow-[0_0_15px_rgba(201,164,92,0.16)]">
+            {studentInitial}
+
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#171714] bg-emerald-400" />
+          </div>
+
+          {isOpen && (
+            <>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[11px] font-semibold text-[#FAF5ED]">
+                  {studentName}
+                </p>
+
+                <p className="mt-0.5 truncate text-[9px] text-[#E8D8C5]/45">
+                  Student Account
+                </p>
+              </div>
+
+              <button
+                type="button"
+                title="Profile options"
+                aria-label="Profile options"
+                className="rounded-md p-1 text-[#E8D8C5]/45 transition hover:bg-white/10 hover:text-[#EFE8A8]"
+              >
+                <MoreHorizontal size={17} />
+              </button>
+            </>
+          )}
+
+        </div>
+
 
       </aside>
 
@@ -387,3 +450,6 @@ export default function Sidebar({
     </>
   );
 }
+
+       
+       

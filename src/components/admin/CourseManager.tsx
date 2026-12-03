@@ -256,7 +256,7 @@ export default function CourseManager() {
     "grid w-full min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3";
 
   return (
-    <div className="animate-kbc-in relative mx-auto w-full min-w-0 max-w-[1600px] overflow-hidden space-y-7 rounded-t-[48px] bg-[#FAF5ED] px-4 py-5 text-[#121414] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+    <div className="animate-kbc-in relative mx-auto w-full min-w-0 max-w-[1600px] overflow-hidden space-y-7 rounded-none bg-[#FAF5ED] px-4 py-5 text-[#121414] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
       {/* HERO HEADER */}
       <div className="relative space-y-6">
         <div className="relative isolate min-h-[230px] overflow-hidden rounded-[24px] border border-[#E8D8C5] bg-[#FAF5ED] shadow-[0_4px_20px_rgba(201,164,92,0.06)] sm:min-h-[260px] lg:min-h-[290px]">

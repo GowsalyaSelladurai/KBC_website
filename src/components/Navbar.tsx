@@ -79,22 +79,22 @@ export const navigation = [
       },
       {
         label: "Students",
-        href: "admin/students",
+        href: "/admin/students",
         icon: Users,
       },
       {
         label: "Courses & Programs",
-        href: "admin/courses",
+        href: "/admin/courses",
         icon: GraduationCap,
       },
       {
         label: "Video Library",
-        href: "admin/videos",
+        href: "/admin/videos",
         icon: Video,
       },
       {
         label: "Live Classes",
-        href: "/live-classes",
+        href: "/admin/live",
         icon: Radio,
       },
       {
@@ -197,12 +197,17 @@ const stu = [
 // NAVBAR COMPONENT
 // ==========================================
 
-export default function Navbar() {
+export default function Navbar({ isStudent = false }: { isStudent?: boolean }) {
   const p = usePathname();
   const [open, setOpen] = useState(false);
 
-  const inStu =
-    p.startsWith("/student") || p.startsWith("/watch");
+  const isCourseOrStudentRoute =
+    p.startsWith("/courses") ||
+    p.startsWith("/student") ||
+    p.startsWith("/learn") ||
+    p.startsWith("/watch");
+
+  const inStu = p !== "/" && isStudent && isCourseOrStudentRoute;
 
   const links = inStu ? stu : pub;
 
@@ -445,8 +450,8 @@ export default function Navbar() {
   // ==========================================
 
   return (
-    <nav className="sticky top-0 z-30 border-b border-line bg-ink/90 backdrop-blur">
-      <div className="wrap flex h-16 items-center justify-between">
+     <nav className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-md">
+      <div className="wrap flex h-20 items-center justify-between gap-3">
 
         {/* =====================================
             BRAND LOGO
@@ -457,7 +462,7 @@ export default function Navbar() {
           className="group flex min-w-0 shrink-0 items-center gap-3 font-serif font-bold text-gold"
         >
           {/* TRANSPARENT LOGO WITH GOLDEN GLOW */}
- 
+
           <span
             className="
               relative grid h-16 w-16 shrink-0
@@ -471,7 +476,7 @@ export default function Navbar() {
             "
           >
             <img
-              src="/KBC logo.png"
+              src="/kavyas-logo.png"
               alt="Kavyas Beauty Center Logo"
               className="
                 h-full w-full
@@ -482,14 +487,14 @@ export default function Navbar() {
               "
             />
           </span>
- 
+
           {/* UPDATED BRAND NAME */}
- 
+
           <span className="truncate text-base font-bold tracking-wide sm:text-lg">
             Kavyas Beauty Center
           </span>
         </Link>
- 
+
 
 
         {/* PUBLIC MOBILE MENU BUTTON */}

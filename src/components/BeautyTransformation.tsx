@@ -61,22 +61,22 @@ export default function BeautyTransformation() {
             <div className="relative overflow-hidden rounded-[1.6rem] border border-[#C9A45C]/70 bg-[#FAF5ED] shadow-[0_8px_30px_rgba(120,85,30,0.15)] transition-all duration-500 group-hover:border-[#EFE8A8] group-hover:shadow-[0_0_15px_rgba(239,232,168,0.5),0_0_40px_rgba(201,164,92,0.35)]">
 
               {/* IMAGE COMPARISON AREA */}
-              <div className="relative w-full overflow-hidden bg-[#FAF5ED]">
+              <div className="relative aspect-[9/10] w-full overflow-hidden bg-[#FAF5ED]">
 
-                {/* BEFORE IMAGE - FULL SIZE BASE */}
+                {/* BEFORE IMAGE */}
                 <img
                   src={beforeImage}
                   alt="Before professional makeup transformation"
                   draggable={false}
-                  className="block h-auto w-full select-none"
+                  className="absolute inset-0 h-full w-full select-none object-cover object-top"
                 />
 
-                {/* AFTER IMAGE - REVEALED FROM THE RIGHT */}
+                {/* AFTER IMAGE */}
                 <img
                   src={afterImage}
                   alt="After professional makeup transformation"
                   draggable={false}
-                  className="absolute inset-0 z-10 h-full w-full select-none object-fill"
+                  className="absolute inset-0 z-10 h-full w-full select-none object-cover object-top"
                   style={{
                     clipPath: `inset(0 0 0 ${position}%)`,
                   }}

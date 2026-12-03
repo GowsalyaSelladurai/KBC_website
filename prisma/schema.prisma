@@ -152,6 +152,7 @@ model User {
   payments      Payment[]
   otpCodes      OtpCode[]
   removedCredentials RemovedCredential[]
+  certificates  Certificate[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
@@ -185,6 +186,8 @@ model Course {
   liveClassSeries LiveClassSeries[]
   liveRecordings  LiveRecording[]
   payments       Payment[]
+  certificates   Certificate[]
+
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
@@ -379,6 +382,7 @@ model Recording {
 
 model LiveClassSeries {
   id          Int     @id @default(autoincrement())
+  publicId String @unique @default(cuid())
   title       String
   description String?
 
@@ -584,4 +588,37 @@ model RemovedCredential {
   removedBy   User? @relation(fields: [removedById], references: [id], onDelete: SetNull)
 
   @@map("removed_credentials")
+}
+
+// =====================================================
+// CERTIFICATES
+// =====================================================
+
+model Certificate {
+  id Int @id @default(autoincrement())
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  courseId Int    @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  certificateNumber String @unique @map("certificate_number")
+  verificationToken String @unique @map("verification_token")
+
+  studentName String @map("student_name")
+  courseTitle String @map("course_title")
+
+  issuedAt DateTime @default(now()) @map("issued_at") @db.Timestamptz
+
+  status      String   @default("ACTIVE") @map("status")
+  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz
+  revokeReason String?  @map("revoke_reason")
+  
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
+  @@map("certificates")
 }

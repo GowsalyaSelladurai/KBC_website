@@ -1,10 +1,15 @@
 import Link from "next/link";
 import CourseBrowser from "@/components/CourseBrowser";
+import type { PublicCourse } from "@/components/CourseCard";
+import { prisma } from "@/lib/prisma";
 import WelcomeBanner from "@/components/WelcomeBanner";
-import BeautyTransformation from "@/components/BeautyTransformation";
 import HomeIntroGate from "@/components/HomeIntroGate";
 import GoldenParticleCursor from "@/components/GoldenParticleCursor";
 import GoldenButterflyFlight from "@/components/GoldenButterflyFlight";
+import BeautyTransformation from "@/components/BeautyTransformation";
+import FloatingCommentsBanner from "@/components/FloatingCommentsBanner";
+import KBCChatbot from "@/components/KBCChatbot";
+import HomeBubbleCursor from "@/components/HomeBubbleCursor";
  
 import {
   Sparkles,
@@ -145,7 +150,35 @@ const lessonCard =
 const featureCard =
   "group flex gap-4 rounded-2xl border border-[#C9A45C]/50 bg-gradient-to-br from-[#242116] via-[#15140F] to-[#090908] p-4 text-[#FAF5ED] transition-all duration-500 hover:-translate-y-1 hover:border-[#8C692C] hover:bg-gradient-to-br hover:from-[#FFF4CE] hover:via-[#E8D39A] hover:to-[#C9A45C] hover:text-[#17140D] hover:shadow-[0_0_20px_rgba(201,164,92,0.3)] active:border-[#8C692C] active:bg-gradient-to-br active:from-[#FFF4CE] active:via-[#E8D39A] active:to-[#C9A45C] active:text-[#17140D]";
  
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const dbCourses = await prisma.course.findMany({
+    where: {
+      status: "PUBLISHED",
+      active: true,
+    },
+    orderBy: { createdAt: "desc" },
+    include: {
+      modules: {
+        include: {
+          _count: { select: { lessons: true } },
+        },
+      },
+    },
+  });
+
+  const courses: PublicCourse[] = dbCourses.map((c) => ({
+    id: String(c.id),
+    courseCode: c.courseCode,
+    title: c.title,
+    description: c.description,
+    imageUrl: c.imageUrl,
+    duration: c.durationDays === 1 ? "1 Day" : `${c.durationDays} Days`,
+    price: Number(c.price),
+    lessonCount: c.modules.reduce((sum, m) => sum + m._count.lessons, 0),
+  }));
+
   return (
     <HomeIntroGate>
       <GoldenParticleCursor />
@@ -289,17 +322,21 @@ export default function Home() {
               </Link>
             </div>
  
-            <CourseBrowser />
+            <CourseBrowser courses={courses} />
           </div>
         </section>
- 
+
         {/* 04. BEAUTY TRANSFORMATION SHOWCASE */}
         <BeautyTransformation />
+
+        {/* 05. FLOATING STUDENT COMMENTS */}
+        <FloatingCommentsBanner />
  
-        {/* 05. LEARNING JOURNEY */}
+        {/* 06. LEARNING JOURNEY */}
         <section className="relative isolate overflow-hidden bg-[#090908] py-20 text-[#FAF5ED] md:py-24">
           <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#C9A45C]/15 blur-[100px]" />
           <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#EFE8A8]/10 blur-[100px]" />
+
  
           {/* GOLDEN BUTTERFLY ANIMATION */}
           <GoldenButterflyFlight />
@@ -813,6 +850,9 @@ export default function Home() {
             </p>
           </div>
         </section>
+        {/* 11. KBC AI CHATBOT */}
+        <KBCChatbot />
+        <HomeBubbleCursor />
       </main>
     </HomeIntroGate>
   );

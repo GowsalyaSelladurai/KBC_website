@@ -97,3 +97,8 @@ export type OtpCode = Prisma.OtpCodeModel
  * 
  */
 export type RemovedCredential = Prisma.RemovedCredentialModel
+/**
+ * Model Certificate
+ * 
+ */
+export type Certificate = Prisma.CertificateModel
