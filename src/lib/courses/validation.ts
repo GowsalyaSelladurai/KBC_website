@@ -89,8 +89,8 @@ export function parseCourseDurationDays(
 }
 
 /**
- * Counts lessons that have an actual uploaded video (READY or PROCESSING with a video ID).
- * Excludes empty lesson placeholders, NOT_UPLOADED, and FAILED uploads.
+ * Counts lessons that have a confirmed READY uploaded video with a Bunny video ID.
+ * Excludes empty placeholders, NOT_UPLOADED, PROCESSING, and FAILED uploads.
  */
 export function countValidUploadedVideos(
   modules?: Array<{
@@ -109,9 +109,7 @@ export function countValidUploadedVideos(
       const hasVideoId =
         typeof lesson.bunnyVideoId === "string" &&
         lesson.bunnyVideoId.trim().length > 0;
-      const isUploadedStatus =
-        lesson.videoStatus === "READY" || lesson.videoStatus === "PROCESSING";
-      if (hasVideoId && isUploadedStatus) {
+      if (hasVideoId && lesson.videoStatus === "READY") {
         count++;
       }
     }
@@ -120,7 +118,7 @@ export function countValidUploadedVideos(
 }
 
 /**
- * Validates that the number of actual uploaded lesson videos is at least
+ * Validates that the number of READY lesson videos is at least
  * equal to the course duration in days. Returns an error message or null if valid.
  */
 export function validateMinimumCourseVideos(
@@ -137,13 +135,99 @@ export function validateMinimumCourseVideos(
     return null;
   }
 
-  const uploadedCount = countValidUploadedVideos(modules);
-  if (uploadedCount < requiredDays) {
+  const readyCount = countValidUploadedVideos(modules);
+  if (readyCount < requiredDays) {
     const videoLabel = requiredDays === 1 ? "video" : "videos";
-    return `A ${requiredDays}-day course requires at least ${requiredDays} uploaded lesson ${videoLabel}. Currently ${uploadedCount} uploaded.`;
+    return `A ${requiredDays}-day course requires at least ${requiredDays} READY lesson ${videoLabel}. Currently ${readyCount} ready.`;
   }
 
   return null;
+}
+
+export type BlockingPublishLesson = {
+  id?: number;
+  title: string;
+  moduleTitle?: string;
+  videoStatus: string;
+};
+
+export function validateCourseVideoReadinessForPublish(
+  modules?: Array<{
+    title?: string;
+    lessons?: Array<{
+      id?: number;
+      title?: string;
+      bunnyVideoId?: string | null;
+      videoStatus?: string | null;
+    }>;
+  }>,
+): {
+  ready: boolean;
+  blockingLessons: BlockingPublishLesson[];
+  error: string | null;
+} {
+  if (!Array.isArray(modules)) {
+    return { ready: true, blockingLessons: [], error: null };
+  }
+
+  const blockingLessons: BlockingPublishLesson[] = [];
+
+  for (const mod of modules) {
+    if (!Array.isArray(mod.lessons)) continue;
+    for (const lesson of mod.lessons) {
+      const hasVideoId =
+        typeof lesson.bunnyVideoId === "string" &&
+        lesson.bunnyVideoId.trim().length > 0;
+      const status =
+        typeof lesson.videoStatus === "string" && lesson.videoStatus
+          ? lesson.videoStatus
+          : "NOT_UPLOADED";
+
+      if (!hasVideoId || status !== "READY") {
+        blockingLessons.push({
+          id: lesson.id,
+          title: lesson.title || "Untitled Lesson",
+          moduleTitle: mod.title,
+          videoStatus: hasVideoId ? status : "NOT_UPLOADED",
+        });
+      }
+    }
+  }
+
+  if (blockingLessons.length === 0) {
+    return { ready: true, blockingLessons: [], error: null };
+  }
+
+  const processingCount = blockingLessons.filter(
+    (l) => l.videoStatus === "PROCESSING",
+  ).length;
+  const failedCount = blockingLessons.filter(
+    (l) => l.videoStatus === "FAILED",
+  ).length;
+  const notUploadedCount = blockingLessons.filter(
+    (l) => l.videoStatus === "NOT_UPLOADED",
+  ).length;
+
+  const parts: string[] = [];
+  if (processingCount > 0) parts.push(`${processingCount} still preparing`);
+  if (failedCount > 0) parts.push(`${failedCount} failed`);
+  if (notUploadedCount > 0) parts.push(`${notUploadedCount} missing upload`);
+
+  const summary = parts.length > 0 ? ` (${parts.join(", ")})` : "";
+  const previewNames = blockingLessons
+    .slice(0, 3)
+    .map((l) => l.title)
+    .join(", ");
+  const suffix =
+    blockingLessons.length > 3
+      ? `, and ${blockingLessons.length - 3} more`
+      : "";
+
+  return {
+    ready: false,
+    blockingLessons,
+    error: `All lesson videos must be READY before publishing${summary}: ${previewNames}${suffix}.`,
+  };
 }
 
 export function validateCreateCourse(input: unknown): ValidationResult {

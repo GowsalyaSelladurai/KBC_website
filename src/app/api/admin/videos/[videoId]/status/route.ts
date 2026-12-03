@@ -2,9 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { HttpError } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import {
+  extractBunnyDurationSeconds,
   getBunnyConfig,
   getBunnyEmbedUrl,
   getBunnyVideoOptional,
+  mapBunnyStatusToVideoStatus,
+  type BunnyVideoDetails,
 } from "@/lib/bunny";
 
 export async function GET(
@@ -33,38 +36,20 @@ export async function GET(
       );
     }
 
-    let videoStatus: "NOT_UPLOADED" | "PROCESSING" | "READY" | "FAILED";
-    switch (bunnyVideo.status) {
-      case 4:
-      case 8:
-        videoStatus = "READY";
-        break;
-      case 5:
-      case 6:
-        videoStatus = "FAILED";
-        break;
-      case 1:
-      case 2:
-      case 3:
-      case 7:
-        videoStatus = "PROCESSING";
-        break;
-      case 0:
-      default:
-        videoStatus = afterUpload ? "PROCESSING" : "NOT_UPLOADED";
-        break;
-    }
-
-    const durationSeconds =
-      typeof bunnyVideo.length === "number" && bunnyVideo.length > 0
-        ? Math.round(bunnyVideo.length)
-        : null;
+    const typedBunnyVideo = bunnyVideo as BunnyVideoDetails;
+    const videoStatus = mapBunnyStatusToVideoStatus(
+      typedBunnyVideo.status,
+      afterUpload ? "PROCESSING" : "NOT_UPLOADED",
+      { afterUpload },
+    );
+    const durationSeconds = extractBunnyDurationSeconds(typedBunnyVideo, null);
 
     return NextResponse.json({
       exists: true,
       videoStatus,
       durationSeconds,
-      embedUrl: getBunnyEmbedUrl(libraryId, videoId),
+      embedUrl:
+        videoStatus === "READY" ? getBunnyEmbedUrl(libraryId, videoId) : null,
     });
   } catch (error) {
     if (error instanceof HttpError) {

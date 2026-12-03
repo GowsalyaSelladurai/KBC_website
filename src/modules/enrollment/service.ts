@@ -29,18 +29,60 @@ async function upsertEnrollment(c: Db, p: { userId: number; course: any; source:
 
 // ───────────── Self-enrolment (online) ─────────────
 
-export async function startCheckout(i: Contact & { courseId: number }) {
+export async function startCheckout(
+  i:
+    | (Contact & { courseId: number; authenticatedStudent?: never })
+    | {
+        courseId: number;
+        authenticatedStudent: {
+          id: number;
+          name: string;
+          email: string;
+          phone: string;
+        };
+      },
+) {
   const course = await loadCourse(pool, i.courseId);
   if (!(course.price > 0)) throw new HttpError(400, "This course cannot be bought online. Please contact the academy.");
   assertGatewayReady();
-  const existing = await findStudentForContact(pool, i.email, i.phone);
-  if (existing) {
-    const { rows: [a] } = await pool.query("select 1 from enrollments where user_id=$1 and course_id=$2 and payment_status='paid' and expires_at>now()", [existing.id, course.id]);
+
+  let payerName: string;
+  let payerEmail: string;
+  let payerPhone: string;
+  let ownerUserId: number | null = null;
+
+  if ("authenticatedStudent" in i && i.authenticatedStudent) {
+    const { id, name, email, phone } = i.authenticatedStudent;
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 8 || digits.length > 15) {
+      throw new HttpError(400, "Enter a valid mobile number.", "PHONE_REQUIRED");
+    }
+    ownerUserId = id;
+    payerName = name;
+    payerEmail = email;
+    payerPhone = phone;
+
+    const { rows: [a] } = await pool.query(
+      "select 1 from enrollments where user_id=$1 and course_id=$2 and payment_status='paid' and expires_at>now()",
+      [ownerUserId, course.id],
+    );
     if (a) throw new HttpError(409, "You are already enrolled in this course and your access is still active.", "ALREADY_ENROLLED");
+  } else {
+    const guest = i as Contact & { courseId: number };
+    payerName = guest.name;
+    payerEmail = guest.email;
+    payerPhone = guest.phone;
+    const existing = await findStudentForContact(pool, guest.email, guest.phone);
+    if (existing) {
+      const { rows: [a] } = await pool.query("select 1 from enrollments where user_id=$1 and course_id=$2 and payment_status='paid' and expires_at>now()", [existing.id, course.id]);
+      if (a) throw new HttpError(409, "You are already enrolled in this course and your access is still active.", "ALREADY_ENROLLED");
+      ownerUserId = existing.id;
+    }
   }
+
   const provider = paymentMode();
   const { rows: [pay] } = await pool.query(`insert into payments(user_id,course_id,payer_name,payer_email,payer_phone,amount,provider,source) values($1,$2,$3,$4,$5,$6,$7,'online') returning id`,
-    [existing?.id ?? null, course.id, i.name, i.email, i.phone, course.price, provider]);
+    [ownerUserId, course.id, payerName, payerEmail, payerPhone, course.price, provider]);
   try {
     const order = await createGatewayOrder({ provider, paymentId: pay.id, amount: course.price, currency: "INR" });
     await pool.query("update payments set provider_order_id=$2 where id=$1", [pay.id, order.orderId]);
@@ -62,7 +104,25 @@ async function fulfill(paymentId: number, providerPaymentId: string) {
     if (!p) throw new HttpError(404, "Payment not found");
     if (p.fulfilled_at) return { replay: true as const, p };
     const course = await loadCourse(c, p.course_id).catch(() => { throw new HttpError(409, "This course is no longer available. Please contact the academy with your payment reference."); });
-    const { user, created } = await resolveStudentAccount(c, { name: p.payer_name, email: p.payer_email, phone: p.payer_phone });
+    let user: { id: number; name: string; email: string; phone: string | null; role: string; status: string };
+    let created = false;
+    if (p.user_id) {
+      const { rows: [authUser] } = await c.query(
+        "select id,name,email,phone,role,status from users where id=$1",
+        [p.user_id],
+      );
+      if (!authUser || authUser.role !== "student") {
+        throw new HttpError(409, "Student account could not be resolved for enrollment.");
+      }
+      if (authUser.status === "disabled") {
+        throw new HttpError(403, "This account is disabled. Please contact the academy.", "ACCOUNT_DISABLED");
+      }
+      user = authUser;
+    } else {
+      const resolved = await resolveStudentAccount(c, { name: p.payer_name, email: p.payer_email, phone: p.payer_phone });
+      user = resolved.user;
+      created = resolved.created;
+    }
     const enr = await upsertEnrollment(c, { userId: user.id, course, source: "online", paymentStatus: "paid", paymentId: p.id, paymentRef: providerPaymentId });
     await c.query("update payments set status='paid',provider_payment_id=$2,user_id=$3,account_created=$4,failure_reason=null,paid_at=now(),fulfilled_at=now() where id=$1", [p.id, providerPaymentId, user.id, created]);
     return { replay: false as const, p, user, created, enr, course };

@@ -3,7 +3,15 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { api } from "@/lib/client";
+
+export type EnrollStudentProfile = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+};
 
 const loadRazorpay = () =>
   new Promise<boolean>((resolve) => {
@@ -18,9 +26,17 @@ const loadRazorpay = () =>
 // steps: 1 details → 2 payment → 3 success → 4 payment failed
 export default function EnrollButton({
   course,
+  student = null,
 }: {
   course: { id: number; name: string; days: number; price: number };
+  student?: EnrollStudentProfile | null;
 }) {
+  const router = useRouter();
+  const isAuthenticatedStudent = Boolean(student && student.id > 0);
+  const studentPhoneDigits = (student?.phone ?? "").replace(/\D/g, "");
+  const hasValidStudentPhone =
+    studentPhoneDigits.length >= 8 && studentPhoneDigits.length <= 15;
+
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
@@ -63,19 +79,25 @@ export default function EnrollButton({
   const validEmail = /^\S+@\S+\.\S+$/.test(f.email.trim());
   const phoneDigits = f.phone.replace(/\D/g, "");
   const validPhone = phoneDigits.length >= 8 && phoneDigits.length <= 15;
-  const valid = f.name.trim().length >= 2 && validEmail && validPhone;
+  const valid = isAuthenticatedStudent
+    ? hasValidStudentPhone || validPhone
+    : f.name.trim().length >= 2 && validEmail && validPhone;
 
   // Step 1 → create payment order on the server.
   const startPayment = async () => {
     setBusy(true);
     setErr(null);
     try {
-      setOrder(
-        await api("/api/enroll/checkout", "POST", {
-          ...f,
-          courseId: course.id,
-        }),
-      );
+      const payload = isAuthenticatedStudent
+        ? {
+            courseId: course.id,
+            ...(hasValidStudentPhone ? {} : { phone: f.phone }),
+          }
+        : {
+            ...f,
+            courseId: course.id,
+          };
+      setOrder(await api("/api/enroll/checkout", "POST", payload));
       setStep(2);
     } catch (e: any) {
       setErr(e.message);
@@ -83,11 +105,30 @@ export default function EnrollButton({
     setBusy(false);
   };
 
+  const handleOpen = () => {
+    setOpen(true);
+    setErr(null);
+    setOrder(null);
+    setRes(null);
+    if (isAuthenticatedStudent && hasValidStudentPhone) {
+      setStep(2);
+      void startPayment();
+    } else {
+      setStep(1);
+    }
+  };
+
   const finish = (r: any) => {
     setRes(r);
     setStep(3);
-    if (r.account?.activationRequired)
-      sessionStorage.setItem("kbc_activate_id", f.phone.trim());
+    if (r.account?.activationRequired) {
+      sessionStorage.setItem(
+        "kbc_activate_id",
+        (isAuthenticatedStudent ? student?.phone : null) || f.phone.trim(),
+      );
+    } else if (isAuthenticatedStudent) {
+      router.refresh();
+    }
   };
 
   const confirm = async (extra: Record<string, any>) => {
@@ -125,7 +166,11 @@ export default function EnrollButton({
       currency: order.currency,
       name: "KBC Saloon Academy",
       description: order.course.name,
-      prefill: { name: f.name, email: f.email, contact: f.phone },
+      prefill: {
+        name: isAuthenticatedStudent ? student?.name : f.name,
+        email: isAuthenticatedStudent ? student?.email : f.email,
+        contact: isAuthenticatedStudent ? student?.phone || f.phone : f.phone,
+      },
       handler: (r: any) =>
         confirm({
           razorpay_payment_id: r.razorpay_payment_id,
@@ -171,7 +216,7 @@ export default function EnrollButton({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={handleOpen}
         className="w-full rounded-2xl border border-[#C9A45C]/40 bg-[#24221C] px-5 py-4 text-center text-sm font-semibold text-[#F5E8C8] shadow-[0_8px_20px_rgba(36,34,28,0.16)] transition duration-200 hover:border-[#A77B32] hover:bg-[#A77B32] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF5ED] active:scale-[0.99]"
       >
         Enroll Now
@@ -263,45 +308,72 @@ export default function EnrollButton({
                 </div>
 
                 <div className="mt-5 space-y-4">
-                  {(["name", "email", "phone"] as const).map((k) => (
-                    <div key={k}>
-                      <label
-                        htmlFor={`enroll-${k}`}
-                        className={labelClass}
-                      >
-                        {k === "phone" ? "Mobile number" : k}
-                      </label>
-                      <input
-                        id={`enroll-${k}`}
-                        className={inputClass}
-                        type={
-                          k === "email"
-                            ? "email"
-                            : k === "phone"
-                              ? "tel"
-                              : "text"
-                        }
-                        autoComplete={
-                          k === "name"
-                            ? "name"
-                            : k === "email"
+                  {isAuthenticatedStudent ? (
+                    <>
+                      <div className="rounded-2xl border border-[#E5D6BC] bg-white p-4 text-xs text-[#716758]">
+                        <p className="font-semibold text-[#211C17]">
+                          {student?.name}
+                        </p>
+                        <p className="mt-0.5">{student?.email}</p>
+                      </div>
+                      <div>
+                        <label htmlFor="enroll-phone" className={labelClass}>
+                          Mobile number
+                        </label>
+                        <input
+                          id="enroll-phone"
+                          className={inputClass}
+                          type="tel"
+                          autoComplete="tel"
+                          placeholder="Enter your mobile number"
+                          value={f.phone}
+                          onChange={(e) =>
+                            setF({ ...f, phone: e.target.value })
+                          }
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    (["name", "email", "phone"] as const).map((k) => (
+                      <div key={k}>
+                        <label
+                          htmlFor={`enroll-${k}`}
+                          className={labelClass}
+                        >
+                          {k === "phone" ? "Mobile number" : k}
+                        </label>
+                        <input
+                          id={`enroll-${k}`}
+                          className={inputClass}
+                          type={
+                            k === "email"
                               ? "email"
-                              : "tel"
-                        }
-                        placeholder={
-                          k === "name"
-                            ? "Enter your full name"
-                            : k === "email"
-                              ? "Enter your email address"
-                              : "Enter your mobile number"
-                        }
-                        value={f[k]}
-                        onChange={(e) =>
-                          setF({ ...f, [k]: e.target.value })
-                        }
-                      />
-                    </div>
-                  ))}
+                              : k === "phone"
+                                ? "tel"
+                                : "text"
+                          }
+                          autoComplete={
+                            k === "name"
+                              ? "name"
+                              : k === "email"
+                                ? "email"
+                                : "tel"
+                          }
+                          placeholder={
+                            k === "name"
+                              ? "Enter your full name"
+                              : k === "email"
+                                ? "Enter your email address"
+                                : "Enter your mobile number"
+                          }
+                          value={f[k]}
+                          onChange={(e) =>
+                            setF({ ...f, [k]: e.target.value })
+                          }
+                        />
+                      </div>
+                    ))
+                  )}
                 </div>
 
                 {errorBox}
@@ -322,6 +394,42 @@ export default function EnrollButton({
                   </p>
                 )}
               </>
+            )}
+
+            {/* Step 2: Preparing order for authenticated student */}
+            {step === 2 && !order && (
+              <div className="py-4 text-center">
+                <h3
+                  id="enroll-modal-title"
+                  className="font-serif text-2xl font-semibold tracking-tight text-[#211C17]"
+                >
+                  {busy ? "Preparing payment…" : "Unable to start payment"}
+                </h3>
+                {busy && (
+                  <p className="mt-2 text-sm text-[#716758]">
+                    Connecting to secure checkout for your account.
+                  </p>
+                )}
+                {errorBox}
+                {!busy && (
+                  <div className="mt-5 flex flex-col gap-2">
+                    <button
+                      type="button"
+                      className={primaryClass}
+                      onClick={startPayment}
+                    >
+                      Try Again
+                    </button>
+                    <button
+                      type="button"
+                      onClick={close}
+                      className="w-full rounded-2xl border border-[#E5D6BC] bg-white px-5 py-3 text-sm font-medium text-[#716758] transition hover:bg-[#F0E4D2] hover:text-[#211C17]"
+                    >
+                      Close
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
 
             {/* Step 2: Payment */}
@@ -474,6 +582,32 @@ export default function EnrollButton({
                     >
                       Verify &amp; Activate Account
                     </Link>
+                  </>
+                ) : isAuthenticatedStudent &&
+                  res.enrollment &&
+                  (!res.enrollment.expiresAt ||
+                    new Date(res.enrollment.expiresAt).getTime() >
+                      Date.now()) ? (
+                  <>
+                    <p className="mt-4 text-sm leading-relaxed text-[#716758]">
+                      This course has been added to your account and your
+                      learning access is active.
+                    </p>
+
+                    <div className="mt-5 space-y-2.5">
+                      <Link
+                        href={`/learn/${course.id}`}
+                        className={`${primaryClass} block`}
+                      >
+                        Start / Continue Learning →
+                      </Link>
+                      <Link
+                        href="/student"
+                        className="block w-full rounded-2xl border border-[#E5D6BC] bg-white px-5 py-3 text-center text-sm font-medium text-[#211C17] transition hover:border-[#C9A45C] hover:bg-[#F5EFE6]"
+                      >
+                        My Dashboard
+                      </Link>
+                    </div>
                   </>
                 ) : (
                   <>

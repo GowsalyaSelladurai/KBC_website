@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LessonVideoUploader from "./LessonVideoUploader";
 import { detectVideoDuration, formatVideoDuration } from "@/lib/videoDuration";
+import { useProcessingVideoPoller } from "@/lib/hooks/useProcessingVideoPoller";
 
 type Lesson = {
   id: string;
@@ -464,6 +465,54 @@ export default function CurriculumManager({
     if (!lessonModuleId) return "";
     return modules.find((m) => m.id === lessonModuleId)?.title || "";
   }, [lessonModuleId, modules]);
+
+  const processingTargets = useMemo(() => {
+    const targets: Array<{ key: string; statusUrl: string }> = [];
+    for (const mod of modules) {
+      for (const lesson of mod.lessons) {
+        if (
+          lesson.videoStatus === "PROCESSING" &&
+          lesson.bunnyVideoId?.trim() &&
+          lesson.id !== editingLessonId
+        ) {
+          targets.push({
+            key: `${mod.id}:${lesson.id}`,
+            statusUrl: `/api/admin/courses/${courseId}/modules/${mod.id}/lessons/${lesson.id}/video/status`,
+          });
+        }
+      }
+    }
+    return targets;
+  }, [courseId, modules, editingLessonId]);
+
+  useProcessingVideoPoller({
+    targets: processingTargets,
+    onStatusUpdate: (key, update) => {
+      const [modId, lesId] = key.split(":");
+      if (!modId || !lesId) return;
+      setModules((prevModules) =>
+        prevModules.map((m) =>
+          m.id === modId
+            ? {
+                ...m,
+                lessons: m.lessons.map((l) =>
+                  l.id === lesId
+                    ? {
+                        ...l,
+                        videoStatus: update.videoStatus,
+                        durationSeconds:
+                          update.durationSeconds !== undefined
+                            ? update.durationSeconds
+                            : l.durationSeconds,
+                      }
+                    : l,
+                ),
+              }
+            : m,
+        ),
+      );
+    },
+  });
 
   if (loading) {
     return (

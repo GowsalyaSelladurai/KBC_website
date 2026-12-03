@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { HttpError } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
+import { syncProcessingLessonsBatch } from "@/lib/bunny";
 import {
   parsePositiveIntId,
   validateCreateCourse,
@@ -60,6 +61,21 @@ export async function GET(
         { message: "Course not found." },
         { status: 404 }
       );
+    }
+
+    const allLessons = course.modules.flatMap((mod) => mod.lessons);
+    const syncResults = await syncProcessingLessonsBatch(allLessons);
+
+    if (syncResults.size > 0) {
+      for (const mod of course.modules) {
+        for (const lesson of mod.lessons) {
+          const synced = syncResults.get(lesson.id);
+          if (synced) {
+            lesson.videoStatus = synced.videoStatus;
+            lesson.durationSeconds = synced.durationSeconds;
+          }
+        }
+      }
     }
 
     return NextResponse.json(serializeCourse(course), { status: 200 });
@@ -302,6 +318,21 @@ export async function PUT(
         { message: "Course not found." },
         { status: 404 }
       );
+    }
+
+    const allLessons = course.modules.flatMap((mod) => mod.lessons);
+    const syncResults = await syncProcessingLessonsBatch(allLessons);
+
+    if (syncResults.size > 0) {
+      for (const mod of course.modules) {
+        for (const lesson of mod.lessons) {
+          const synced = syncResults.get(lesson.id);
+          if (synced) {
+            lesson.videoStatus = synced.videoStatus;
+            lesson.durationSeconds = synced.durationSeconds;
+          }
+        }
+      }
     }
 
     return NextResponse.json(serializeCourse(course), { status: 200 });

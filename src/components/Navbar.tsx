@@ -77,17 +77,17 @@ export const navigation = [
       },
       {
         label: "Students",
-        href: "admin/students",
+        href: "/admin/students",
         icon: Users,
       },
       {
         label: "Courses & Programs",
-        href: "admin/courses",
+        href: "/admin/courses",
         icon: GraduationCap,
       },
       {
         label: "Video Library",
-        href: "admin/videos",
+        href: "/admin/videos",
         icon: Video,
       },
       {
@@ -97,7 +97,7 @@ export const navigation = [
       },
       {
         label: "Enrollments",
-        href: "admin/enrollments",
+        href: "/admin/enrollments",
         icon: ClipboardList,
       },
     ],

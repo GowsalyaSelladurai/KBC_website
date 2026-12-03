@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
+type LessonVideoStatus = "NOT_UPLOADED" | "PROCESSING" | "READY" | "FAILED";
+
 type Course = {
   id: string;
   courseCode: string;
@@ -15,7 +17,12 @@ type Course = {
   modules: {
     id: string;
     title: string;
-    lessons: { id: string }[];
+    lessons: {
+      id: string;
+      title: string;
+      bunnyVideoId?: string | null;
+      videoStatus: LessonVideoStatus;
+    }[];
   }[];
 };
 
@@ -57,6 +64,69 @@ export default function PublishConfirmationPage() {
     }
     loadCourse();
   }, [courseId]);
+
+  const totalModules = course?.modules?.length ?? 0;
+  const allLessons = (course?.modules ?? []).flatMap((m) =>
+    (m.lessons ?? []).map((lesson) => ({
+      ...lesson,
+      moduleTitle: m.title,
+      effectiveStatus: (
+        lesson.bunnyVideoId?.trim() ? lesson.videoStatus : "NOT_UPLOADED"
+      ) as LessonVideoStatus,
+    })),
+  );
+  const totalLessons = allLessons.length;
+  const readyCount = allLessons.filter(
+    (l) => l.effectiveStatus === "READY",
+  ).length;
+  const processingCount = allLessons.filter(
+    (l) => l.effectiveStatus === "PROCESSING",
+  ).length;
+  const failedCount = allLessons.filter(
+    (l) => l.effectiveStatus === "FAILED",
+  ).length;
+  const notUploadedCount = allLessons.filter(
+    (l) => l.effectiveStatus === "NOT_UPLOADED",
+  ).length;
+  const allVideosReady =
+    totalModules > 0 && totalLessons > 0 && readyCount === totalLessons;
+
+  useEffect(() => {
+    if (processingCount === 0) return;
+
+    let isCancelled = false;
+    let isInFlight = false;
+    let activeController: AbortController | null = null;
+
+    const timer = window.setInterval(async () => {
+      if (isCancelled || isInFlight) return;
+
+      isInFlight = true;
+      activeController = new AbortController();
+      try {
+        const response = await fetch(`/api/admin/courses/${courseId}`, {
+          cache: "no-store",
+          signal: activeController.signal,
+        });
+        if (!response.ok || isCancelled) return;
+        const data = await response.json();
+        if (!isCancelled) {
+          setCourse(data);
+        }
+      } catch {
+        // Keep current state on abort or transient polling errors
+      } finally {
+        isInFlight = false;
+        activeController = null;
+      }
+    }, 6000);
+
+    return () => {
+      isCancelled = true;
+      window.clearInterval(timer);
+      activeController?.abort();
+    };
+  }, [courseId, processingCount]);
 
   async function handlePublish() {
     if (!course) return;
@@ -103,10 +173,6 @@ export default function PublishConfirmationPage() {
       </div>
     );
   }
-
-  const totalModules = course.modules?.length ?? 0;
-  const totalLessons =
-    course.modules?.reduce((t, m) => t + (m.lessons?.length ?? 0), 0) ?? 0;
 
   return (
     <div className="mx-auto max-w-4xl space-y-7 pb-10">
@@ -271,6 +337,94 @@ export default function PublishConfirmationPage() {
         </div>
       </div>
 
+      {/* Video Readiness Checklist */}
+      <div className="rounded-2xl border border-[#3d3224]/60 bg-[#121110] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#241f1a] pb-4">
+          <div>
+            <h4 className="text-sm font-semibold text-[#f4e5c5]">
+              Video Readiness Checklist
+            </h4>
+            <p className="mt-0.5 text-xs text-[#8a857b]">
+              {allVideosReady
+                ? "All lesson videos are ready for student playback."
+                : "Publishing is disabled until every lesson video is READY."}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">
+              {readyCount} Ready
+            </span>
+            {processingCount > 0 && (
+              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-amber-300">
+                {processingCount} Preparing
+              </span>
+            )}
+            {failedCount > 0 && (
+              <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-rose-300">
+                {failedCount} Failed
+              </span>
+            )}
+            {notUploadedCount > 0 && (
+              <span className="rounded-full border border-[#5a5030]/40 bg-[#1d1914] px-2.5 py-1 text-[#b8b0a2]">
+                {notUploadedCount} Upload Required
+              </span>
+            )}
+          </div>
+        </div>
+
+        {totalLessons === 0 ? (
+          <p className="pt-4 text-xs text-rose-300">
+            Add at least one module and lesson video before publishing.
+          </p>
+        ) : (
+          <ul className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-1">
+            {allLessons.map((lesson) => {
+              const badge =
+                lesson.effectiveStatus === "READY"
+                  ? {
+                      label: "Ready",
+                      cls: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+                    }
+                  : lesson.effectiveStatus === "PROCESSING"
+                    ? {
+                        label: "Preparing",
+                        cls: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+                      }
+                    : lesson.effectiveStatus === "FAILED"
+                      ? {
+                          label: "Failed / Unavailable",
+                          cls: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+                        }
+                      : {
+                          label: "Upload Required",
+                          cls: "border-[#5a5030]/40 bg-[#1d1914] text-[#b8b0a2]",
+                        };
+
+              return (
+                <li
+                  key={lesson.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#241f1a] bg-[#0e0d0c] px-3.5 py-2.5 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-[#e8dfd1]">
+                      {lesson.title}
+                    </p>
+                    <p className="truncate text-[11px] text-[#7a7469]">
+                      {lesson.moduleTitle}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${badge.cls}`}
+                  >
+                    {badge.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+
       {/* Important Notice Box */}
       <div className="flex items-center gap-3.5 rounded-2xl border border-[#c9a66a]/30 bg-[#c9a66a]/5 p-4 sm:p-5">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c9a66a]/20 text-xs font-bold text-[#f4e5c5]">
@@ -296,9 +450,9 @@ export default function PublishConfirmationPage() {
         </button>
 
         <button
-          disabled={publishing}
+          disabled={publishing || !allVideosReady}
           onClick={handlePublish}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#d5a45a] to-[#f0cf91] px-8 py-3 text-xs font-semibold text-[#1a140d] shadow-lg shadow-[#c9a66a]/25 transition hover:brightness-110 disabled:opacity-50 sm:w-auto"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#d5a45a] to-[#f0cf91] px-8 py-3 text-xs font-semibold text-[#1a140d] shadow-lg shadow-[#c9a66a]/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           <span>🚀</span>
           <span>{publishing ? "Publishing..." : "Confirm Publish"}</span>

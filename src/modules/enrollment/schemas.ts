@@ -6,6 +6,10 @@ export const contactSchema = z.object({
   phone: z.string().trim().max(25).transform(normalizePhone).refine((p) => p.length >= 8 && p.length <= 15, "Enter a valid mobile number"),
 });
 export const checkoutSchema = contactSchema.extend({ courseId: z.coerce.number().int().positive("Select a course") });
+export const authenticatedCheckoutSchema = z.object({
+  courseId: z.coerce.number().int().positive("Select a course"),
+  phone: z.string().trim().max(25).transform(normalizePhone).optional(),
+});
 export const confirmSchema = z.object({
   paymentId: z.coerce.number().int().positive(),
   razorpay_payment_id: z.string().optional(), razorpay_signature: z.string().optional(),

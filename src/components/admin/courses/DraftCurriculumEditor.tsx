@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import * as tus from "tus-js-client";
 import { detectVideoDuration, formatVideoDuration } from "@/lib/videoDuration";
+import { useProcessingVideoPoller } from "@/lib/hooks/useProcessingVideoPoller";
 import {
   countValidUploadedVideos,
   parseCourseDurationDays,
@@ -144,6 +145,57 @@ export default function DraftCurriculumEditor({
 
   const requiredVideos = parseCourseDurationDays(duration);
   const uploadedCount = countValidUploadedVideos(modules);
+
+  const modulesRef = useRef(modules);
+  modulesRef.current = modules;
+
+  const backgroundProcessingTargets = useMemo(() => {
+    const targets: Array<{ key: string; statusUrl: string }> = [];
+    for (const mod of modules) {
+      for (const lesson of mod.lessons) {
+        if (
+          lesson.videoStatus === "PROCESSING" &&
+          lesson.bunnyVideoId?.trim() &&
+          lesson.clientId !== editingLessonClientId
+        ) {
+          targets.push({
+            key: `${mod.clientId}:${lesson.clientId}`,
+            statusUrl: `/api/admin/videos/${encodeURIComponent(lesson.bunnyVideoId)}/status?afterUpload=1`,
+          });
+        }
+      }
+    }
+    return targets;
+  }, [modules, editingLessonClientId]);
+
+  useProcessingVideoPoller({
+    targets: backgroundProcessingTargets,
+    onStatusUpdate: (key, update) => {
+      const [modClientId, lesClientId] = key.split(":");
+      if (!modClientId || !lesClientId) return;
+      const nextModules = modulesRef.current.map((m) =>
+        m.clientId === modClientId
+          ? {
+              ...m,
+              lessons: m.lessons.map((l) =>
+                l.clientId === lesClientId
+                  ? {
+                      ...l,
+                      videoStatus: update.videoStatus,
+                      durationSeconds:
+                        update.durationSeconds !== undefined
+                          ? update.durationSeconds
+                          : l.durationSeconds,
+                    }
+                  : l,
+              ),
+            }
+          : m,
+      );
+      modulesRef.current = nextModules;
+      onChange(nextModules);
+    },
+  });
 
   function stopPolling() {
     if (pollRef.current) {

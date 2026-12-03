@@ -60,7 +60,13 @@ export default function StudentVideoPlayer({
 
     updateState({ isPlaying: false, isSeeking: false });
 
-    if (!lesson || !playback?.embedUrl || !lesson.isEligible || !lesson.isUnlocked) {
+    if (
+      !lesson ||
+      !playback?.embedUrl ||
+      !lesson.isEligible ||
+      lesson.videoStatus !== "READY" ||
+      !lesson.isUnlocked
+    ) {
       return;
     }
 
@@ -169,23 +175,21 @@ export default function StudentVideoPlayer({
     );
   }
 
-  if (!lesson.isEligible) {
+  if (!lesson.isEligible || lesson.videoStatus !== "READY") {
+    const isProcessing = lesson.videoStatus === "PROCESSING";
     return (
       <div className="flex aspect-video w-full items-center justify-center rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6 text-center shadow-[0_14px_38px_rgba(75,55,30,.08)]">
         <div className="max-w-md space-y-2.5">
           <span className="inline-block rounded-full border border-[#B89970]/40 bg-[#F7E8C7] px-3 py-1 text-xs font-semibold text-[#94651F]">
-            Video Unavailable
+            {isProcessing ? "Preparing Video" : "Video Unavailable"}
           </span>
           <h3 className="font-serif text-xl font-semibold text-[#292522]">
             {lesson.title}
           </h3>
           <p className="text-sm leading-relaxed text-[#777067]">
-            This lesson&apos;s video is currently{" "}
-            {lesson.videoStatus === "PROCESSING"
-              ? "processing"
-              : "unavailable"}
-            . Subsequent lessons remain locked until this lesson is ready and
-            completed.
+            {isProcessing
+              ? "This lesson's video is currently being prepared for playback. Please check back in a moment."
+              : "This lesson's video is currently unavailable. Subsequent lessons remain locked until this lesson is ready and completed."}
           </p>
         </div>
       </div>

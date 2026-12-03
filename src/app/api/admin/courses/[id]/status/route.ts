@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { HttpError } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
+import { syncProcessingLessonsBatch } from "@/lib/bunny";
 import {
   parsePositiveIntId,
+  validateCourseVideoReadinessForPublish,
   validateMinimumCourseVideos,
 } from "@/lib/courses/validation";
 
@@ -77,6 +79,31 @@ export async function PATCH(
       if (!hasLessons) {
         return NextResponse.json(
           { error: "Add at least one lesson before publishing" },
+          { status: 400 }
+        );
+      }
+
+      const allLessons = course.modules.flatMap((module) => module.lessons);
+      const syncResults = await syncProcessingLessonsBatch(allLessons);
+      if (syncResults.size > 0) {
+        for (const mod of course.modules) {
+          for (const lesson of mod.lessons) {
+            const synced = syncResults.get(lesson.id);
+            if (synced) {
+              lesson.videoStatus = synced.videoStatus;
+              lesson.durationSeconds = synced.durationSeconds;
+            }
+          }
+        }
+      }
+
+      const readiness = validateCourseVideoReadinessForPublish(course.modules);
+      if (!readiness.ready) {
+        return NextResponse.json(
+          {
+            error: readiness.error,
+            blockingLessons: readiness.blockingLessons,
+          },
           { status: 400 }
         );
       }
