@@ -1,4 +1,3 @@
-//src\app\api\student\live-classes\route.ts
 
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
