@@ -59,10 +59,14 @@ export default function StudentDashboardClient({
   studentName,
   courses,
   recordings,
+  liveClassesCount = null,
+  certificatesCount = null,
 }: {
   studentName: string;
   courses: StudentDashboardCourseItem[];
   recordings: StudentDashboardRecordingItem[];
+  liveClassesCount?: number | null;
+  certificatesCount?: number | null;
 }) {
   const router = useRouter();
   const [tab, setTab] = useState("dashboard");
@@ -212,7 +216,13 @@ export default function StudentDashboardClient({
 
       {/* SIDEBAR - PRESERVED */}
 
-      <Sidebar activeItem={tab} onNavigate={setTab} />
+      <Sidebar
+        activeItem={tab}
+        onNavigate={setTab}
+        coursesCount={courses.length}
+        liveClassesCount={liveClassesCount}
+        certificatesCount={certificatesCount}
+      />
 
       {/* MAIN DASHBOARD CONTENT */}
 

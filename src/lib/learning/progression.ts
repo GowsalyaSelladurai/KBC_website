@@ -1,5 +1,10 @@
-import { Prisma, VideoStatus } from "@prisma/client";
-import { getAuthorizedBunnyPlayback, type BunnyPlaybackInfo } from "@/lib/bunny";
+import { Prisma, VideoStatus } from "@/generated/prisma/client";
+import {
+  getAuthorizedBunnyPlayback,
+  syncLessonWithBunny,
+  syncProcessingLessonsBatch,
+  type BunnyPlaybackInfo,
+} from "@/lib/bunny";
 import { prisma } from "@/lib/prisma";
 
 export type LockedReason =
@@ -259,6 +264,23 @@ export async function getCourseProgression(params: {
     throw new LearningRuleError(404, "Published course not found.");
   }
 
+  // Fallback sync only for PROCESSING lessons when not inside an active transaction
+  if (db === prisma) {
+    const allLessons = course.modules.flatMap((mod) => mod.lessons);
+    const syncResults = await syncProcessingLessonsBatch(allLessons);
+    if (syncResults.size > 0) {
+      for (const mod of course.modules) {
+        for (const lesson of mod.lessons) {
+          const synced = syncResults.get(lesson.id);
+          if (synced) {
+            lesson.videoStatus = synced.videoStatus;
+            lesson.durationSeconds = synced.durationSeconds;
+          }
+        }
+      }
+    }
+  }
+
   const courseLessonIds = course.modules.flatMap((mod) =>
     mod.lessons.map((lesson) => lesson.id),
   );
@@ -428,10 +450,26 @@ export async function getLessonPlaybackForStudent(params: {
     );
   }
 
+  if (
+    foundLesson.videoStatus === "PROCESSING" &&
+    foundLesson.bunnyVideoId?.trim()
+  ) {
+    const synced = await syncLessonWithBunny({
+      id: foundLesson.id,
+      bunnyVideoId: foundLesson.bunnyVideoId,
+      videoStatus: foundLesson.videoStatus,
+      durationSeconds: foundLesson.durationSeconds,
+    });
+    foundLesson.videoStatus = synced.videoStatus;
+    foundLesson.durationSeconds = synced.durationSeconds;
+  }
+
   if (!isLessonEligibleForLearning(foundLesson)) {
     throw new LearningRuleError(
       409,
-      "Lesson video is not ready for playback.",
+      foundLesson.videoStatus === "PROCESSING"
+        ? "This lesson's video is still being prepared. Please check back shortly."
+        : "Lesson video is not ready for playback.",
     );
   }
 

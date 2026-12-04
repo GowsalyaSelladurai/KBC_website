@@ -11,6 +11,7 @@ import type {
 import type { WatchVerificationState } from "@/lib/learning/watchVerification";
 import { formatVideoDuration } from "@/lib/videoDuration";
 import CurriculumSidebar from "./CurriculumSidebar";
+import EnrollmentExpiredModal from "./EnrollmentExpiredModal";
 import StudentVideoPlayer, {
   type PlaybackPayload,
   type PlayerPlaybackState,
@@ -109,6 +110,7 @@ export default function CourseLearningWorkspace({
   const [playback, setPlayback] = useState<PlaybackPayload | null>(null);
   const [loadingPlayback, setLoadingPlayback] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
+  const [enrollmentExpired, setEnrollmentExpired] = useState(false);
 
   const [watchState, setWatchState] = useState<WatchVerificationState | null>(
     null,
@@ -247,6 +249,11 @@ export default function CourseLearningWorkspace({
         if (requestId !== playbackRequestIdRef.current) return;
 
         if (!res.ok || !data?.playback?.embedUrl) {
+          if (data?.reason === "ENROLLMENT_EXPIRED") {
+            setPlayback(null);
+            setEnrollmentExpired(true);
+            return;
+          }
           setPlaybackError(
             data?.error || "Unable to load playback for this lesson.",
           );
@@ -739,6 +746,8 @@ export default function CourseLearningWorkspace({
           />
         </div>
       )}
+
+      {enrollmentExpired && <EnrollmentExpiredModal courseId={course.id} />}
     </div>
   );
 }

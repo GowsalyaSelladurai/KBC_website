@@ -1,39 +1,24 @@
-
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
-  Menu,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  LogOut,
-} from "lucide-react";
+import { Menu, X, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 
 import { navigation } from "./Navbar";
-import { api } from "@/lib/client";
 import MagneticHover from "./admin/MagneticHover";
-import { useAdminSession } from "./admin/AdminSession";
 
-export default function AdminSidebar() {
+interface AdminSidebarProps {
+  collapsed: boolean;
+  onCollapsedChange: (value: boolean) => void;
+}
+
+export default function AdminSidebar({
+  collapsed,
+  onCollapsedChange,
+}: AdminSidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const admin = useAdminSession();
-  const adminInitial = admin.name.trim().charAt(0).toUpperCase() || "A";
 
-  const handleLogout = async () => {
-    try {
-      await api("/api/auth/logout", "POST");
-    } catch {
-      /* the session cookie is cleared server-side; fall through to the login screen */
-    }
-    router.push("/admin");
-    router.refresh();
-  };
-
-  const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -90,15 +75,11 @@ export default function AdminSidebar() {
 
           {/* Collapse Button */}
           <button
-            onClick={() => setCollapsed(!collapsed)}
+            onClick={() => onCollapsedChange(!collapsed)}
             className="hidden rounded-lg p-2 text-gray-400 transition-all duration-300 hover:bg-[#EFE8A8]/10 hover:text-[#FFF0A6] hover:shadow-[0_0_14px_rgba(255,215,75,0.45)] lg:block"
             aria-label="Collapse sidebar"
           >
-            {collapsed ? (
-              <ChevronRight size={18} />
-            ) : (
-              <ChevronLeft size={18} />
-            )}
+            {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
           </button>
 
           {/* Mobile Close Button */}
@@ -125,16 +106,18 @@ export default function AdminSidebar() {
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
+                  const currentPath =
+                    pathname.length > 1
+                      ? pathname.replace(/\/+$/, "")
+                      : pathname;
                   const active =
-                    pathname === item.href ||
-                    (item.href !== "/" &&
-                      pathname.startsWith(item.href + "/"));
+                    item.href === "/admin"
+                      ? currentPath === "/admin"
+                      : currentPath === item.href ||
+                        currentPath.startsWith(`${item.href}/`);
 
                   return (
-                    <MagneticHover
-                      key={item.href}
-                      strength={3}
-                    >
+                    <MagneticHover key={item.href} strength={3}>
                       <Link
                         href={item.href}
                         title={collapsed ? item.label : undefined}
@@ -265,24 +248,19 @@ export default function AdminSidebar() {
         <div className="shrink-0 border-t border-white/10 p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFF0A6]/70 bg-gradient-to-br from-[#FFF0A6] to-[#B69A43] font-bold text-[#121414] shadow-[0_0_15px_rgba(255,215,75,0.3)]">
-              {adminInitial}
+              K
             </div>
 
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-white">
-                  {admin.name}
-                </p>
-                <p className="truncate text-xs text-gray-400">
-                  {admin.roleLabel}
-                </p>
+                <p className="text-sm font-semibold text-white">Kavya</p>
+                <p className="text-xs text-gray-400">Super Administrator</p>
               </div>
             )}
 
             <button
               title="Logout"
               aria-label="Logout"
-              onClick={handleLogout}
               className="rounded-lg p-2 text-gray-400 transition-all duration-300 hover:bg-red-500/10 hover:text-red-400 hover:shadow-[0_0_12px_rgba(248,113,113,0.35)]"
             >
               <LogOut size={18} />

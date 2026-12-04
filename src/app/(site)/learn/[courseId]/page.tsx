@@ -4,6 +4,7 @@ import CourseLearningWorkspace, {
   type LearningCertificateInfo,
   type LearningCourseMeta,
 } from "@/components/learning/CourseLearningWorkspace";
+import EnrollmentExpiredModal from "@/components/learning/EnrollmentExpiredModal";
 import { verifyCourseLearningAccess } from "@/lib/learning/accessBoundary";
 import { prisma } from "@/lib/prisma";
 
@@ -72,15 +73,50 @@ export default async function LearnCoursePage({
     }
 
     if (access.reason === "ENROLLMENT_EXPIRED") {
+      const expiredCourseId = Number(params.courseId);
+      const courseSummary =
+        Number.isSafeInteger(expiredCourseId) && expiredCourseId > 0
+          ? await prisma.course.findFirst({
+              where: { id: expiredCourseId },
+              select: { title: true },
+            })
+          : null;
+
       return (
-        <AccessStatusCard
-          title="Enrollment Expired"
-          message="Your enrollment for this course has ended. Re-enroll to continue learning."
-          primaryHref={`/courses/${encodeURIComponent(params.courseId)}`}
-          primaryLabel="Re-enroll"
-          secondaryHref="/student"
-          secondaryLabel="My Dashboard"
-        />
+        <div className="relative min-h-[calc(100vh-4rem)] bg-[#F5F0E8] text-[#292522]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none opacity-60 blur-[1px]"
+          >
+            <div className="wrap py-10">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E8DDCE] pb-5">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A742B]">
+                    KBC Academy · Course Learning
+                  </p>
+                  <h1 className="mt-1.5 font-serif text-2xl font-semibold text-[#292522] sm:text-3xl">
+                    {courseSummary?.title || "Course Learning"}
+                  </h1>
+                </div>
+                <span className="rounded-full border border-[#E8DDCE] bg-[#FFFCF8] px-4 py-1.5 text-xs font-medium text-[#777067]">
+                  Access Ended
+                </span>
+              </div>
+
+              <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+                <div className="aspect-video rounded-[24px] border border-[#E8DDCE] bg-[#171714]/90" />
+                <div className="space-y-3 rounded-[24px] border border-[#E8DDCE] bg-[#FFFCF8] p-6">
+                  <div className="h-4 w-32 rounded bg-[#E8DDCE]" />
+                  <div className="h-12 rounded-xl bg-[#F5F0E8]" />
+                  <div className="h-12 rounded-xl bg-[#F5F0E8]" />
+                  <div className="h-12 rounded-xl bg-[#F5F0E8]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <EnrollmentExpiredModal courseId={params.courseId} />
+        </div>
       );
     }
 

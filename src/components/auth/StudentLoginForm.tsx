@@ -1,92 +1,248 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, GraduationCap, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  LockKeyhole,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { api } from "@/lib/client";
 import Notice from "@/components/ui/Notice";
 
 export default function StudentLoginForm() {
   const router = useRouter();
-  const [id, setId] = useState("");
-  const [pw, setPw] = useState("");
-  const [err, setErr] = useState<string | null>(null);
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [code, setCode] = useState<string | null>(null);
   const [activated, setActivated] = useState(false);
 
   useEffect(() => {
-    setActivated(new URLSearchParams(window.location.search).get("activated") === "1");
+    setActivated(
+      new URLSearchParams(window.location.search).get("activated") === "1",
+    );
   }, []);
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
-    setErr(null);
-    setCode(null);
+    setError(null);
+    setErrorCode(null);
+
     try {
-      const data = await api("/api/auth/login", "POST", { identifier: id, password: pw, expectedRole: "student" });
+      const data = await api<{ role: string }>("/api/auth/login", "POST", {
+        identifier,
+        password,
+        expectedRole: "student",
+      });
       router.push(data.role === "admin" ? "/admin" : "/student");
       router.refresh();
-    } catch (error: any) {
-      setErr(error.message);
-      setCode(error.code ?? null);
+    } catch (err: unknown) {
+      const e = err as { message?: string; code?: string };
+      setError(e?.message || "Unable to sign in.");
+      setErrorCode(e?.code ?? null);
       setBusy(false);
     }
-  };
+  }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101211] px-4 py-10 text-[#f5f3e8] sm:px-6">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_15%,rgba(245,215,110,0.12),transparent_35%),radial-gradient(ellipse_at_90%_90%,rgba(245,215,110,0.07),transparent_34%)]" />
-      <div className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full border border-[#f5d76e]/10" />
-      <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full border border-[#f5d76e]/10" />
+    <main className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-[#F7F1E8] px-4 py-10 text-[#171714] sm:px-6 lg:py-14">
+      <div className="pointer-events-none absolute -left-28 top-12 h-80 w-80 rounded-full bg-[#C5A052]/12 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-[#C5A052]/10 blur-3xl" />
 
-      <section className="relative grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-[#514a32] bg-[#191c1a]/95 shadow-[0_30px_100px_rgba(0,0,0,0.5)] lg:grid-cols-[1fr_1fr]">
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#29271e,#171a18_72%)] p-10 lg:flex xl:p-14">
-          <div className="absolute -bottom-20 -left-16 h-72 w-72 rounded-full bg-[#f5d76e]/[0.08] blur-3xl" />
+      <section className="relative grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-[#C5A052]/40 bg-white shadow-[0_24px_70px_rgba(23,23,20,0.08)] lg:grid-cols-[1.02fr_0.98fr]">
+        {/* Left Editorial Column */}
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-[#171714] p-10 text-[#F7F1E8] lg:flex xl:p-12">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-[#C5A052]/20" />
+          <div className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full border border-[#C5A052]/15" />
+
           <div className="relative">
-            <div className="mb-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#f5d76e]/35 bg-[#f5d76e]/10 text-[#ffe98a]"><GraduationCap size={29} /></div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-[#f5d76e]">KBC Saloon Academy</p>
-            <h1 className="max-w-md font-serif text-4xl font-semibold leading-tight text-[#fff4c4] xl:text-5xl">Learn. Practice.<br />Create your future.</h1>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-[#aaa995]">Continue your learning journey with your courses, lessons and academy resources.</p>
+            <div className="mb-10 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C5A052]/45 bg-[#C5A052]/10 text-[#C5A052]">
+              <GraduationCap className="h-6 w-6" />
+            </div>
+
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C5A052]">
+              Kavyas Beauty Centre
+            </p>
+            <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight text-[#F7F1E8] xl:text-[42px]">
+              Your craft.
+              <br />
+              Your sanctuary.
+            </h1>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-[#CFC7B8]">
+              Sign in to access your enrolled beauty courses, track lesson
+              progress, and download verified certificates.
+            </p>
           </div>
-          <div className="relative grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-[#49422d] bg-black/20 p-4"><BookOpen size={20} className="mb-3 text-[#f5d76e]" /><p className="text-sm font-medium text-[#eee7ce]">Your courses</p><p className="mt-1 text-xs text-[#99988c]">Pick up where you left off</p></div>
-            <div className="rounded-2xl border border-[#49422d] bg-black/20 p-4"><ShieldCheck size={20} className="mb-3 text-[#f5d76e]" /><p className="text-sm font-medium text-[#eee7ce]">Secure learning</p><p className="mt-1 text-xs text-[#99988c]">Your account, your progress</p></div>
+
+          <div className="relative space-y-3 rounded-2xl border border-[#C5A052]/30 bg-white/[0.03] p-4">
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C5A052]/15 text-[#C5A052]">
+                <ShieldCheck className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#F7F1E8]">
+                  Single-Device Protection
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#BEB5A4]">
+                  Videos play on one device at a time. Logging in here signs you
+                  out of other devices.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center px-6 py-10 sm:px-10 lg:px-12 xl:px-14">
+        {/* Right Login Form Column */}
+        <div className="flex items-center bg-[#FFFDF9] px-6 py-10 sm:px-10 lg:px-12">
           <form onSubmit={submit} className="mx-auto w-full max-w-md">
-            <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#f5d76e]/35 bg-[#f5d76e]/10 text-[#ffe98a]"><GraduationCap size={24} /></div>
-              <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#f5d76e]">KBC Saloon Academy</p><p className="text-xs text-[#99988c]">Student learning portal</p></div>
-            </div>
-
-            <div className="mb-8">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#f5d76e]/20 bg-[#f5d76e]/[0.07] px-3 py-1.5 text-xs font-medium text-[#f5d76e]"><GraduationCap size={14} /> STUDENT PORTAL</div>
-              <h2 className="font-serif text-3xl font-semibold tracking-tight text-[#fff4c4] sm:text-4xl">Welcome back!</h2>
-              <p className="mt-2 text-sm leading-6 text-[#aaa995]">Sign in to continue learning and growing your skills.</p>
-            </div>
-
-            <div className="space-y-5">
-              <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#c8c2ad]" htmlFor="student-identifier">Email or phone</label>
-                <div className="relative"><Mail size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#aaa995]" /><input id="student-identifier" className="w-full rounded-xl border border-[#41443b] bg-[#101311] py-3.5 pl-11 pr-4 text-sm text-[#f5f3e8] outline-none transition placeholder:text-[#77786e] focus:border-[#e5c65e] focus:ring-2 focus:ring-[#e5c65e]/10" value={id} onChange={(event) => setId(event.target.value)} autoComplete="username" placeholder="Enter your email or phone" required /></div>
+            {/* Mobile Brand Header */}
+            <div className="mb-7 flex items-center gap-3 lg:hidden">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C5A052]/45 bg-[#F7F1E8] text-[#9A742B]">
+                <GraduationCap className="h-5 w-5" />
               </div>
               <div>
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#c8c2ad]" htmlFor="student-password">Password</label>
-                <div className="relative"><LockKeyhole size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#aaa995]" /><input id="student-password" className="w-full rounded-xl border border-[#41443b] bg-[#101311] py-3.5 pl-11 pr-4 text-sm text-[#f5f3e8] outline-none transition placeholder:text-[#77786e] focus:border-[#e5c65e] focus:ring-2 focus:ring-[#e5c65e]/10" type="password" value={pw} onChange={(event) => setPw(event.target.value)} autoComplete="current-password" placeholder="Enter your password" required /></div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A742B]">
+                  Kavyas Beauty Centre
+                </p>
+                <p className="text-xs text-[#6F685D]">Student Portal</p>
               </div>
             </div>
 
-            <div className="my-5 flex items-start gap-3 rounded-xl border border-[#49422d] bg-[#f5d76e]/[0.045] p-3.5"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-[#f5d76e]" /><p className="text-xs leading-5 text-[#aaa995]">Videos play on one device at a time. Logging in here signs you out of other devices.</p></div>
-            <Notice msg={err ? { ok: false, t: err } : activated ? { ok: true, t: "Your account is activated. Please log in." } : null} />
-            {code === "NOT_ACTIVATED" && <p className="mb-3 mt-3 text-sm"><Link href="/activate" className="font-medium text-[#f5d76e] underline-offset-4 hover:underline">Verify &amp; Activate Account →</Link></p>}
-            <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f5d76e] to-[#e9c354] px-5 py-3.5 text-sm font-bold text-[#171812] shadow-[0_8px_24px_rgba(229,198,94,0.16)] transition hover:-translate-y-0.5 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60" disabled={busy}>{busy ? "Logging in…" : "Login to Student Portal"}{!busy && <span aria-hidden="true">→</span>}</button>
-            <p className="mt-7 text-center text-xs text-[#85867b]">Keep learning · Keep creating · KBC Saloon Academy</p>
+            <div className="mb-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A052]/40 bg-[#F7F1E8] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C6A27]">
+                <Sparkles className="h-3 w-3" />
+                Student Sign In
+              </span>
+              <h2 className="mt-3.5 font-serif text-3xl font-semibold tracking-tight text-[#171714] sm:text-4xl">
+                Welcome back
+              </h2>
+              <p className="mt-2 text-sm text-[#6F685D]">
+                Enter your enrolled email or mobile number to continue learning.
+              </p>
+            </div>
+
+            <Notice
+              variant="light"
+              msg={
+                error
+                  ? { ok: false, t: error }
+                  : activated
+                    ? {
+                        ok: true,
+                        t: "Your account is activated. Please log in.",
+                      }
+                    : null
+              }
+            />
+
+            {errorCode === "NOT_ACTIVATED" && (
+              <div className="mb-4 rounded-xl border border-[#C5A052]/45 bg-[#F7F1E8] px-4 py-3 text-xs text-[#171714]">
+                <Link
+                  href="/activate"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#8C6A27] underline-offset-4 hover:underline"
+                >
+                  Verify &amp; Activate Account
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="student-identifier"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-[#4C473F]"
+                >
+                  Email or phone
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8577]" />
+                  <input
+                    id="student-identifier"
+                    type="text"
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    autoComplete="username"
+                    placeholder="Enter your email or mobile number"
+                    required
+                    className="w-full rounded-xl border border-[#DFD3C0] bg-white py-3 pl-10 pr-4 text-sm text-[#171714] outline-none transition placeholder:text-[#A49B8D] focus:border-[#C5A052] focus:ring-2 focus:ring-[#C5A052]/20"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="student-password"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-[#4C473F]"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8577]" />
+                  <input
+                    id="student-password"
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    placeholder="Enter your password"
+                    required
+                    className="w-full rounded-xl border border-[#DFD3C0] bg-white py-3 pl-10 pr-11 text-sm text-[#171714] outline-none transition placeholder:text-[#A49B8D] focus:border-[#C5A052] focus:ring-2 focus:ring-[#C5A052]/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#8E8577] transition hover:text-[#171714]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 flex items-center gap-2 text-xs text-[#7D7568] lg:hidden">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#9A742B]" />
+              <span>
+                Videos play on one device at a time. Logging in signs out other
+                devices.
+              </span>
+            </p>
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#C5A052] px-5 py-3.5 text-sm font-semibold text-[#171714] shadow-[0_8px_22px_rgba(197,160,82,0.28)] transition hover:bg-[#B89242] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span>{busy ? "Signing in…" : "Sign In"}</span>
+              {!busy && <ArrowRight className="h-4 w-4" />}
+            </button>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECE2D3] pt-5 text-xs text-[#6F685D]">
+              <span>New enrolled student?</span>
+              <Link
+                href="/activate"
+                className="font-semibold text-[#8C6A27] transition hover:text-[#171714]"
+              >
+                Activate your account →
+              </Link>
+            </div>
           </form>
         </div>
       </section>
