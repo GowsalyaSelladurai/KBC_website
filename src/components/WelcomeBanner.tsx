@@ -183,7 +183,7 @@ export default function WelcomeBanner() {
               <Sparkles size={16} className="text-[#EFE8A8]" />
 
               <span className="text-[10px] font-semibold tracking-[0.32em] text-[#EFE8A8] sm:text-xs">
-                KBC SALOON ACADEMY
+                KAVYAS BEAUTY CENTRE
               </span>
             </div>
 

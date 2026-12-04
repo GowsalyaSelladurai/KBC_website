@@ -93,14 +93,14 @@ const secondaryButtonClass =
   "flex items-center justify-center gap-2 rounded-xl border border-[#E8D39A]/45 bg-[#121414] px-4 py-3 text-xs font-semibold text-[#FFF4CE] transition hover:bg-gradient-to-r hover:from-[#FFF4CE] hover:via-[#E8D39A] hover:to-[#C9A45C] hover:text-[#17140D]";
 
 const defaultSettings: SettingsData = {
-  academyName: "KBC Salon Academy",
+  academyName:    "Kavyas Beauty Centre",
   tagline: "Beauty • Education • Excellence",
-  email: "info@kbcsalonacademy.com",
+  email: "info@kavyasbeautycentre.com",
   phone: "+91 98765 43210",
-  website: "www.kbcsalonacademy.com",
+  website: "www.kavyasbeautycentre.com",
   address: "Salem, Tamil Nadu, India",
   adminName: "Administrator",
-  adminEmail: "admin@kbcsalonacademy.com",
+  adminEmail: "admin@kavyasbeautycentre.com",
   adminPhone: "+91 98765 43210",
   language: "English",
   currency: "INR",

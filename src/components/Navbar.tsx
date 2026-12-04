@@ -12,7 +12,6 @@ import {
   GraduationCap,
   Video,
   Radio,
-  ClipboardList,
   Wallet,
   Receipt,
   Scissors,
@@ -35,13 +34,12 @@ export const navigation = [
     title: "MAIN MENU",
     items: [
       { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+      { label: "Students", href: "/admin/students", icon: Users },
+      { label: "Courses & Programs", href: "/admin/courses", icon: GraduationCap },
+      { label: "Video Library", href: "/admin/videos", icon: Video },
+      { label: "Live Classes", href: "/admin/live-classes", icon: Radio },
       { label: "Appointments", href: "/admin/appointments", icon: CalendarDays },
       { label: "Salon Services", href: "/admin/salon-services", icon: Scissors },
-      { label: "Students", href: "/students", icon: Users },
-      { label: "Courses & Programs", href: "/courses", icon: GraduationCap },
-      { label: "Video Library", href: "/videos", icon: Video },
-      { label: "Live Classes", href: "/live-classes", icon: Radio },
-      { label: "Enrollments", href: "/enrollments", icon: ClipboardList },
     ],
   },
   {
@@ -100,16 +98,12 @@ export default function Navbar() {
     <nav className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-md">
       <div className="wrap flex h-20 items-center justify-between gap-3">
 
-        {/* =====================================
-            BRAND LOGO
-        ===================================== */}
+        {/* BRAND LOGO */}
 
         <Link
           href="/"
           className="group flex min-w-0 shrink-0 items-center gap-3 font-serif font-bold text-gold"
         >
-          {/* TRANSPARENT LOGO WITH GOLDEN GLOW */}
-
           <span
             className="
               relative grid h-16 w-16 shrink-0
@@ -135,16 +129,12 @@ export default function Navbar() {
             />
           </span>
 
-          {/* UPDATED BRAND NAME */}
-
           <span className="truncate text-base font-bold tracking-wide sm:text-lg">
             Kavyas Beauty Center
           </span>
         </Link>
 
-        {/* =====================================
-            MOBILE MENU BUTTON
-        ===================================== */}
+        {/* MOBILE MENU BUTTON */}
 
         <button
           aria-label="Menu"
@@ -155,9 +145,7 @@ export default function Navbar() {
           ☰
         </button>
 
-        {/* =====================================
-            NAVIGATION LINKS
-        ===================================== */}
+        {/* NAVIGATION LINKS */}
 
         <div
           className={`${
@@ -179,9 +167,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {/* =====================================
-              STUDENT LOGOUT / ENROLLMENT
-          ===================================== */}
+          {/* STUDENT LOGOUT / ENROLLMENT */}
 
           {inStu ? (
             <Link

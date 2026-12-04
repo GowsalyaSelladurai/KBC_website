@@ -364,7 +364,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
             WELCOME TO
           </span>
 
-          <h1>KBC SALON ACADEMY</h1>
+          <h1>KAVYAS BEAUTY CENTRE</h1>
 
           <div className="kbc-brand-divider">
             <span />

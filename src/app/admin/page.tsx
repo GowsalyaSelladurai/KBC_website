@@ -252,7 +252,7 @@ export default function AdminDashboard() {
         <div className="kbc-owner-content">
           <div className="kbc-owner-eyebrow">
             <span className="kbc-eyebrow-line" />
-            <span>✦ KBC SALON ACADEMY ✦</span>
+            <span>✦ kavyas beauty centre ✦</span>
             <span className="kbc-eyebrow-line" />
           </div>
 

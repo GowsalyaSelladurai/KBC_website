@@ -109,7 +109,7 @@ export default function FloatingCommentsBanner() {
         <div className="kbc-banner-top-decoration">
           <span>✦</span>
           <span className="kbc-banner-label">
-            KBC SALON ACADEMY
+            kavyas beauty centres
           </span>
           <span>✦</span>
         </div>

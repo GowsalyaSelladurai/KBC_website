@@ -9,10 +9,10 @@ export default function HomeBubbleCursor() {
 
     const colors = [
       "#5B2C83", // Royal Purple
-      "#006D68", // Emerald Teal
-      "#173B68", // Midnight Blue
+      "#FFC2D1", // Warm Blush Peach
+      "#C98778", // Rose Gold
       "#A83250", // Ruby Red
-      "#80CBC4", // Mint Green
+      "#FF9EBB", // Soft Rose Pink
     ];
 
     const bubbles = colors.map((color, index) => {

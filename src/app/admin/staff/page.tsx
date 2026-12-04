@@ -2026,7 +2026,7 @@ export default function StaffPage() {
           <div>
             <div className="gold-card-accent mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#E8D39A]">
               <span className="h-px w-7 bg-current" />
-              KBC Salon Academy
+              Kavyas beauty care
             </div>
 
             <h1 className="gold-card-title text-3xl font-semibold tracking-tight text-[#FFF4CE] sm:text-4xl">

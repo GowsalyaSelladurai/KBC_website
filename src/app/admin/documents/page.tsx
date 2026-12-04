@@ -717,7 +717,7 @@ export default function DocumentsPage() {
 
   const downloadCertificatePreview = (item: DocumentItem) => {
     const certificate = `
-KBC SALON ACADEMY
+KAVYAS BEAUTY CENTRE
 
 CERTIFICATE OF COMPLETION
 
@@ -732,7 +732,7 @@ ${item.course || item.title}
 Certificate Number: ${item.certificateNumber}
 Issue Date: ${formatDate(item.issueDate)}
 
-KBC SALON ACADEMY
+Kavyas beauty centre
     `.trim();
 
     const blob = new Blob([certificate], {
@@ -1293,7 +1293,7 @@ KBC SALON ACADEMY
 
             <span className="flex items-center gap-1.5">
               <Sparkles size={13} className="text-[#D9D19A]" />
-              Document register · KBC Salon Academy
+              Document register · Kavyas Beauty Centre
             </span>
           </div>
         </section>
@@ -1612,7 +1612,7 @@ KBC SALON ACADEMY
                   </div>
 
                   <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#7E713D]">
-                    KBC Salon Academy
+                    Kavyas Beauty Centre
                   </p>
 
                   <h3 className="mt-5 font-serif text-2xl font-bold sm:text-3xl">
@@ -1654,7 +1654,7 @@ KBC SALON ACADEMY
                   </div>
 
                   <p className="mt-8 text-[10px] uppercase tracking-wider text-[#8A805C]">
-                    KBC Salon Academy · Certificate preview
+                    Kavyas Beauty Centre · Certificate preview
                   </p>
                 </div>
               ) : (

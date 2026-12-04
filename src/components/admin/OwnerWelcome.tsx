@@ -66,7 +66,7 @@ export default function OwnerWelcome() {
         <div className="kbc-welcome-label mb-5 flex items-center gap-2">
           <Sparkles size={16} className="text-[#EFE8A8]" />
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#EFE8A8]">
-            KBC Salon Academy
+            Kavyas Beauty Centre
           </span>
         </div>
 

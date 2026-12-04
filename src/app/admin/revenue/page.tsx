@@ -1140,7 +1140,7 @@ export default function RevenuePage() {
         )}
 
         <p className="pb-3 text-center text-xs font-medium text-[#6B6457]">
-          KBC Salon Academy · Financial Dashboard
+          Kavyas Beauty Centre · Financial Dashboard
         </p>
       </div>
 

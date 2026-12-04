@@ -1718,7 +1718,7 @@ export default function ExpensesPaymentsPage() {
         )}
 
         <footer className="pb-3 pt-2 text-center text-xs font-medium text-[#6B6457]">
-          KBC Salon Academy · Financial Management
+          Kavyas Beauty Centre · Financial Management
         </footer>
       </div>
 

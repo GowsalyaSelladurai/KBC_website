@@ -1124,7 +1124,7 @@ export default function ReportsPage() {
           <div>
             <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#92733D]">
               <Activity size={14} />
-              KBC Salon Academy
+              Kavyas beauty centre
             </div>
 
             <h1 className="text-2xl font-semibold tracking-tight text-[#17140D] sm:text-3xl">
@@ -2104,7 +2104,7 @@ export default function ReportsPage() {
         {/* FOOTER */}
 
         <div className="flex flex-col justify-between gap-2 border-t border-[#D9C9A9] pt-4 text-xs text-[#716858] sm:flex-row">
-          <span>KBC Salon Academy · Reports & Analytics</span>
+          <span>Kavyas Beauty Centre · Reports & Analytics</span>
 
           <span>
             Reports are calculated from saved browser records. Revenue includes completed appointments only.

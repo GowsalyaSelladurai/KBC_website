@@ -1185,7 +1185,7 @@ export default function CustomersPage() {
 
           {/* FOOTER */}
           <div className="border-t border-[#C9A45C]/25 pt-5 text-center text-xs text-[#777064]">
-            KBC Salon Academy · Customer Management
+            Kavyas Beauty Centre · Customer Management
           </div>
         </div>
       </div>

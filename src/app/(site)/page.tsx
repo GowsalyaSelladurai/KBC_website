@@ -152,6 +152,7 @@ export default function Home() {
   return (
     <HomeIntroGate>
       <main className="overflow-hidden bg-[#FAF5ED] text-[#121414]">
+
         {/* 01. HERO SECTION */}
         <WelcomeBanner />
 
@@ -164,7 +165,7 @@ export default function Home() {
               <div>
                 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#C9A45C]/40 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9B793B]">
                   <Sparkles size={15} />
-                  Welcome to KBC Academy
+                  Welcome to Kavyas beauty centre
                 </div>
 
                 <h2 className="max-w-xl font-serif text-4xl leading-tight md:text-6xl">
@@ -175,10 +176,7 @@ export default function Home() {
                 </h2>
 
                 <p className="mt-7 max-w-lg text-base leading-8 text-[#746D62]">
-                  Welcome to KBC Saloon Academy, Kavyas Beauty Centre.
-                  A place where creativity meets professional beauty
-                  education. Discover new techniques, develop your
-                  artistic abilities and take your passion to the next level.
+                  Welcome to Kavyas Beauty Centre, where creativity meets professional beauty education. Discover new techniques, develop your artistic abilities and take your passion to the next level.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -216,7 +214,7 @@ export default function Home() {
                 <div className="relative overflow-hidden rounded-[32px] border-[7px] border-[#C9A45C] bg-[#090908] shadow-[0_20px_65px_rgba(0,0,0,0.35),0_0_25px_rgba(201,164,92,0.25)] transition-all duration-500 group-hover:border-[#EFE8A8] group-hover:shadow-[0_0_30px_rgba(239,232,168,0.4),0_20px_65px_rgba(0,0,0,0.35)]">
                   <img
                     src="/kbc-salon-hero.png"
-                    alt="KBC Saloon Academy beauty and makeup artistry"
+                    alt="KAVYAS BEAUTY CENTRE beauty and makeup artistry"
                     className="h-[440px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
@@ -232,9 +230,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div
-                  className={`absolute -left-8 top-16 hidden sm:block ${floatingCard}`}
-                >
+                <div className={`absolute -left-8 top-16 hidden sm:block ${floatingCard}`}>
                   <Sparkles
                     className="mb-2 text-[#EFE8A8] transition-colors group-hover:text-[#5D4218] group-active:text-[#5D4218]"
                     size={23}
@@ -299,6 +295,49 @@ export default function Home() {
 
         {/* 05. FLOATING STUDENT COMMENTS */}
         <FloatingCommentsBanner />
+
+        {/* 05.5. A NEW CHAPTER BEGINS - LIGHT CHAMPAGNE */}
+        <section className="relative overflow-hidden bg-[#F5EFE5] px-5 py-12 text-center md:py-16">
+
+          {/* Soft champagne decoration */}
+          <div className="pointer-events-none absolute -left-20 top-0 h-40 w-40 rounded-full bg-[#D8BD83]/20 blur-3xl" />
+          <div className="pointer-events-none absolute -right-20 bottom-0 h-40 w-40 rounded-full bg-[#C9A45C]/15 blur-3xl" />
+
+          <div className="relative mx-auto max-w-3xl">
+
+            {/* Decorative top line */}
+            <div className="mb-5 flex items-center justify-center gap-3">
+              <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A45C]" />
+              <Sparkles className="h-4 w-4 text-[#B18A45]" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#A17D3F]">
+                The KBC Experience
+              </span>
+              <Sparkles className="h-4 w-4 text-[#B18A45]" />
+              <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A45C]" />
+            </div>
+
+            {/* Main heading */}
+            <h2 className="font-serif text-3xl leading-tight text-[#242018] sm:text-4xl md:text-5xl">
+              A New Chapter{" "}
+              <span className="italic text-[#B18A45]">
+                Begins Here.
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#777064]">
+              Discover your passion, explore your creativity and take
+              the next step in your beautiful learning journey.
+            </p>
+
+            {/* Bottom ornament */}
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#C9A45C]/70" />
+              <Crown className="h-4 w-4 text-[#B18A45]" />
+              <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#C9A45C]/70" />
+            </div>
+
+          </div>
+        </section>
 
         {/* 06. LEARNING JOURNEY */}
         <section className="relative isolate overflow-hidden bg-[#090908] py-20 text-[#FAF5ED] md:py-24">
@@ -781,7 +820,7 @@ export default function Home() {
             <p className="mx-auto mt-6 max-w-xl leading-8 text-white/55">
               Discover your potential, explore professional beauty
               courses and begin your creative journey with
-              KBC Saloon Academy.
+              KAVYAS BEAUTY CENTRE.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -808,7 +847,7 @@ export default function Home() {
             <div className="mx-auto mt-10 h-px max-w-xs bg-gradient-to-r from-transparent via-[#C9A45C]/70 to-transparent" />
 
             <p className="mt-6 font-serif text-lg italic text-[#EFE8A8]/80">
-              KBC SALOON ACADEMY
+              KAVYAS BEAUTY CENTRE
             </p>
 
             <p className="mt-2 text-[10px] uppercase tracking-[0.35em] text-white/35">
@@ -820,6 +859,7 @@ export default function Home() {
         {/* 11. KBC AI CHATBOT */}
         <KBCChatbot />
         <HomeBubbleCursor />
+
       </main>
     </HomeIntroGate>
   );

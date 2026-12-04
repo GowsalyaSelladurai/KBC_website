@@ -1311,7 +1311,7 @@ export default function InventoryPage() {
           <div>
             <div className="gold-card-muted mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D39A]">
               <Sparkles size={14} className="gold-card-accent" />
-              KBC Salon Academy
+              Kavyas beauty centre
             </div>
 
             <h1 className="gold-card-title text-2xl font-semibold tracking-tight text-[#FFF4CE] sm:text-3xl">

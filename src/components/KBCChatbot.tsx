@@ -71,7 +71,7 @@ declare global {
 const welcomeMessage: ChatMessage = {
   role: "assistant",
   content:
-    "Vanakkam! வணக்கம்! ✨ Welcome to KBC Salon Academy. I'm your KBC Beauty Assistant. Ask me about our courses, makeup lessons, hair styling or enrolment. How can I help you today?",
+    "Vanakkam! வணக்கம்! ✨ Welcome to Kavyas Beauty Centre. I'm your Kavyas Beauty Assistant. Ask me about our courses, makeup lessons, hair styling or enrolment. How can I help you today?",
 };
 
 const quickQuestions = [
@@ -394,7 +394,7 @@ export default function KBCChatbot() {
 
           <img
             src="/kavyas-logo.png"
-            alt="KBC Salon Academy Logo"
+            alt="Kavyas Beauty Centre Logo"
             className="kbc-ai-launcher-logo"
           />
 
@@ -678,7 +678,7 @@ export default function KBCChatbot() {
           {/* FOOTER */}
           <div className="kbc-ai-footer">
             <Sparkles size={11} />
-            Powered by AI · KBC Salon Academy
+            Powered by AI · Kavyas Beauty Centre
           </div>
         </div>
       )}
