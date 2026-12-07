@@ -598,7 +598,7 @@ export default function AdminDashboardClient({
 
       {/* BOTTOM NOTE */}
       <div className={styles.bottomNote}>
-        KBC SALOON ACADEMY <span>┬╖</span> Dashboard overview
+        Kavyas Beauty Centre <span>┬╖</span> Dashboard overview
       </div>
 
       {/* NOTIFICATION BUTTON */}
