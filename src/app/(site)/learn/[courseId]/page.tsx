@@ -5,8 +5,10 @@ import CourseLearningWorkspace, {
   type LearningCourseMeta,
 } from "@/components/learning/CourseLearningWorkspace";
 import EnrollmentExpiredModal from "@/components/learning/EnrollmentExpiredModal";
+import { buildAutoCompletionKey } from "@/lib/certificates/issueCertificate";
 import { verifyCourseLearningAccess } from "@/lib/learning/accessBoundary";
 import { prisma } from "@/lib/prisma";
+import { maskEmail } from "@/modules/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -146,37 +148,42 @@ export default async function LearnCoursePage({
     );
   }
 
-  const existingCertificate = await prisma.certificate.findUnique({
-    where: {
-      userId_courseId: {
-        userId: access.userId,
-        courseId: access.numericCourseId,
+  const [existingCertificate, course, studentRecord] = await Promise.all([
+    prisma.certificate.findUnique({
+      where: {
+        autoCompletionKey: buildAutoCompletionKey(
+          access.userId,
+          access.numericCourseId,
+        ),
       },
-    },
-    select: {
-      certificateNumber: true,
-      studentName: true,
-      courseTitle: true,
-      issuedAt: true,
-      status: true,
-      revokeReason: true,
-    },
-  });
-
-  const course = await prisma.course.findFirst({
-    where: {
-      id: access.numericCourseId,
-      status: "PUBLISHED",
-      active: true,
-    },
-    select: {
-      id: true,
-      title: true,
-      description: true,
-      imageUrl: true,
-      durationDays: true,
-    },
-  });
+      select: {
+        certificateNumber: true,
+        studentName: true,
+        courseTitle: true,
+        issuedAt: true,
+        status: true,
+        revokeReason: true,
+      },
+    }),
+    prisma.course.findFirst({
+      where: {
+        id: access.numericCourseId,
+        status: "PUBLISHED",
+        active: true,
+      },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        imageUrl: true,
+        durationDays: true,
+      },
+    }),
+    prisma.user.findUnique({
+      where: { id: access.userId },
+      select: { email: true },
+    }),
+  ]);
 
   if (!course) {
     return (
@@ -208,11 +215,16 @@ export default async function LearnCoursePage({
       }
     : null;
 
+  const watermarkLabel = studentRecord?.email
+    ? maskEmail(studentRecord.email)
+    : "Authorized Student";
+
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-[#F5F0E8] text-[#292522]">
       <CourseLearningWorkspace
         course={courseMeta}
         initialCertificate={initialCertificate}
+        watermarkLabel={watermarkLabel}
       />
     </div>
   );

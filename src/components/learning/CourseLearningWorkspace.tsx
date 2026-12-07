@@ -90,9 +90,11 @@ export type LearningCertificateInfo = {
 export default function CourseLearningWorkspace({
   course,
   initialCertificate = null,
+  watermarkLabel = null,
 }: {
   course: LearningCourseMeta;
   initialCertificate?: LearningCertificateInfo | null;
+  watermarkLabel?: string | null;
 }) {
   const router = useRouter();
   const [certificate, setCertificate] =
@@ -254,6 +256,20 @@ export default function CourseLearningWorkspace({
             setEnrollmentExpired(true);
             return;
           }
+          if (res.status === 401 || res.status === 403) {
+            setPlaybackError(
+              data?.error ||
+                "Your playback authorization has expired. Please click Try Again to refresh your session.",
+            );
+            return;
+          }
+          if (res.status === 404 || res.status === 409) {
+            setPlaybackError(
+              data?.error ||
+                "This lesson video is currently unavailable for playback.",
+            );
+            return;
+          }
           setPlaybackError(
             data?.error || "Unable to load playback for this lesson.",
           );
@@ -279,7 +295,9 @@ export default function CourseLearningWorkspace({
         }
       } catch {
         if (requestId !== playbackRequestIdRef.current) return;
-        setPlaybackError("Network error while loading lesson playback.");
+        setPlaybackError(
+          "Network error while loading lesson playback. Please check your internet connection and try again.",
+        );
       } finally {
         if (requestId === playbackRequestIdRef.current) {
           setLoadingPlayback(false);
@@ -573,6 +591,7 @@ export default function CourseLearningWorkspace({
               playback={playback}
               loading={loadingPlayback}
               error={playbackError}
+              watermarkLabel={watermarkLabel}
               onPlaybackStateChange={setPlayerState}
               onRetry={() => {
                 if (selectedLesson) {
