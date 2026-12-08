@@ -979,6 +979,8 @@ export default function StaffPage() {
   const [clockRecords, setClockRecords] = useState<AttendanceRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [canHoverTilt, setCanHoverTilt] = useState(false);
+  const [syncingStaff, setSyncingStaff] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<Tab>("Overview");
 
@@ -1109,7 +1111,43 @@ export default function StaffPage() {
     localStorage.setItem(CLOCK_KEY, JSON.stringify(clockRecords));
   }, [clockRecords, loaded]);
 
-  const refreshAppointments = useCallback(() => {
+
+  // Manually synchronize eligible staff with the salon database.
+  const handleSyncStaff = async () => {
+    try {
+      setSyncingStaff(true);
+      setSyncMessage(null);
+
+      const response = await fetch("/api/admin/salon-staff", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ members }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Staff synchronization failed"
+        );
+      }
+
+      setSyncMessage(
+        `Synced ${data.result.synced} staff members. Excluded ${data.result.excluded}.`
+      );
+    } catch (error) {
+      setSyncMessage(
+        error instanceof Error
+          ? error.message
+          : "Staff synchronization failed"
+      );
+    } finally {
+      setSyncingStaff(false);
+    }
+  };
+const refreshAppointments = useCallback(() => {
     try {
       const saved = localStorage.getItem(APPOINTMENTS_KEY);
       const parsed = saved ? JSON.parse(saved) : [];
@@ -2197,6 +2235,14 @@ export default function StaffPage() {
                   <Download size={15} />
                   Export
                 </button>
+                 {/* Synchronize staff with PostgreSQL */}
+                <button
+                   onClick={handleSyncStaff}
+                   disabled={!loaded || syncingStaff}
+                   className={secondaryButton}
+                      >
+                 {syncingStaff ? "Syncing..." : "Sync Staff"}
+              </button>
 
                 <button onClick={openAddMember} className={primaryButton}>
                   <Plus size={16} />
@@ -2204,6 +2250,11 @@ export default function StaffPage() {
                 </button>
               </div>
             </div>
+            {syncMessage && (
+               <p className="mt-3 text-sm text-[#D5B66F]">
+                     {syncMessage}
+              </p>
+                  )}
 
             <div className="mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               <div className="relative">

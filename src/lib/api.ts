@@ -7,6 +7,17 @@ export const route = (fn: (req: Request, ctx: any) => Promise<Response>) => asyn
     if (e instanceof ZodError) return ok({ error: e.issues[0].message }, 400);
     if (e instanceof HttpError) return ok({ error: e.message, ...(e.code ? { code: e.code } : {}) }, e.status);
     if (e?.code === "23505") return ok({ error: "Already exists" }, 409);
-    console.error(e); return ok({ error: "Server error" }, 500);
+    console.error("API ERROR DETAILS:", e);
+
+return ok(
+  {
+    error: "Server error",
+    details:
+      e instanceof Error
+        ? e.message
+        : String(e),
+  },
+  500
+);
   }
 };

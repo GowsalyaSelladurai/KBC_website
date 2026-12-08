@@ -94,7 +94,7 @@ export const navigation = [
       },
       {
         label: "Live Classes",
-        href: "/live-classes",
+        href: "/admin/live",
         icon: Radio,
       },
       {
@@ -180,7 +180,7 @@ export const navigation = [
 const pub = [
   { href: "/", label: "Home", icon: Home },
   { href: "/courses", label: "Courses", icon: BookOpen },
-  
+
   { href: "/login", label: "Student Login", icon: LogIn },
 ];
 
@@ -451,13 +451,13 @@ export default function Navbar() {
         {/* =====================================
             BRAND LOGO
         ===================================== */}
- 
+
         <Link
           href="/"
           className="group flex min-w-0 shrink-0 items-center gap-3 font-serif font-bold text-gold"
         >
           {/* TRANSPARENT LOGO WITH GOLDEN GLOW */}
- 
+
           <span
             className="
               relative grid h-16 w-16 shrink-0
@@ -482,14 +482,14 @@ export default function Navbar() {
               "
             />
           </span>
- 
+
           {/* UPDATED BRAND NAME */}
- 
+
           <span className="truncate text-base font-bold tracking-wide sm:text-lg">
             Kavyas Beauty Center
           </span>
         </Link>
- 
+
 
 
         {/* PUBLIC MOBILE MENU BUTTON */}

@@ -45,7 +45,7 @@ type SalonService = {
   createdAt: string;
 };
 
-const STORAGE_KEY = "kbc_salon_services_v1";
+
 
 const categories = [
   "Hair Styling",
@@ -72,6 +72,7 @@ const initialForm = {
 
 export default function SalonServicesPage() {
   const [services, setServices] = useState<SalonService[]>([]);
+
   const [loaded, setLoaded] = useState(false);
 
   const [search, setSearch] = useState("");
@@ -87,39 +88,52 @@ export default function SalonServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   // LOAD SERVICES
+
+  // LOAD SERVICES FROM POSTGRESQL
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+    let cancelled = false;
 
-      if (saved) {
-        const parsed = JSON.parse(saved);
+    const loadServices = async () => {
+      try {
+        const response = await fetch("/api/admin/salon-services");
 
-        if (Array.isArray(parsed)) {
-          setServices(parsed);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load services");
+        }
+
+        if (!cancelled) {
+          const databaseServices: SalonService[] =
+            data.services.map((service: any) => ({
+              ...service,
+              price: Number(service.price),
+              duration: Number(service.duration),
+              description: service.description || "",
+              image: service.image || "",
+              status:
+                service.status === "ACTIVE" ? "Active" : "Inactive",
+            }));
+
+          setServices(databaseServices);
+        }
+      } catch (error) {
+        console.error("Unable to load salon services:", error);
+      } finally {
+        if (!cancelled) {
+          setLoaded(true);
         }
       }
-    } catch {
-      console.error("Unable to load salon services.");
-    }
+    };
 
-    setLoaded(true);
+    loadServices();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  // SAVE SERVICES
-  useEffect(() => {
-    if (loaded) {
-      try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(services)
-        );
-      } catch {
-        alert(
-          "Unable to save services. An uploaded image may be too large."
-        );
-      }
-    }
-  }, [services, loaded]);
+
 
   // CLOSE ACTION MENU
   useEffect(() => {
@@ -268,106 +282,178 @@ export default function SalonServicesPage() {
   };
 
   // SAVE SERVICE
-  const handleSubmit = (
-    event: FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
 
-    if (!form.name.trim()) {
-      alert("Please enter a service name.");
-      return;
+
+const handleSubmit = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
+
+  if (!form.name.trim()) {
+    alert("Please enter a service name.");
+    return;
+  }
+
+  if (
+    !form.price ||
+    !Number.isFinite(Number(form.price)) ||
+    Number(form.price) < 0
+  ) {
+    alert("Please enter a valid service price.");
+    return;
+  }
+
+  if (
+    !form.duration ||
+    !Number.isFinite(Number(form.duration)) ||
+    Number(form.duration) <= 0
+  ) {
+    alert("Please enter a valid service duration.");
+    return;
+  }
+
+  try {
+    const payload = {
+      name: form.name.trim(),
+      category: form.category,
+      description: form.description.trim(),
+      price: Number(form.price),
+      duration: Number(form.duration),
+      image: form.image,
+      status: form.status,
+    };
+
+    const response = await fetch(
+      editingId
+        ? `/api/admin/salon-services/${editingId}`
+        : "/api/admin/salon-services",
+      {
+        method: editingId ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to save service");
     }
 
-    if (
-      !form.price ||
-      !Number.isFinite(Number(form.price)) ||
-      Number(form.price) < 0
-    ) {
-      alert("Please enter a valid service price.");
-      return;
-    }
-
-    if (
-      !form.duration ||
-      !Number.isFinite(Number(form.duration)) ||
-      Number(form.duration) <= 0
-    ) {
-      alert("Please enter a valid service duration.");
-      return;
-    }
+    const savedService: SalonService = {
+      ...data.service,
+      price: Number(data.service.price),
+      duration: Number(data.service.duration),
+      image: data.service.image || "",
+      description: data.service.description || "",
+      status: data.service.status === "ACTIVE" ? "Active" : "Inactive",
+    };
 
     if (editingId) {
       setServices((previous) =>
         previous.map((service) =>
-          service.id === editingId
-            ? {
-                ...service,
-                name: form.name.trim(),
-                category: form.category,
-                description: form.description.trim(),
-                price: Number(form.price),
-                duration: Number(form.duration),
-                image: form.image,
-                status: form.status,
-              }
-            : service
+          service.id === editingId ? savedService : service
         )
       );
     } else {
-      const newService: SalonService = {
-        id: crypto.randomUUID(),
-        name: form.name.trim(),
-        category: form.category,
-        description: form.description.trim(),
-        price: Number(form.price),
-        duration: Number(form.duration),
-        image: form.image,
-        status: form.status,
-        createdAt: new Date().toISOString(),
-      };
-
-      setServices((previous) => [
-        newService,
-        ...previous,
-      ]);
+      setServices((previous) => [savedService, ...previous]);
     }
 
     closeModal();
-  };
+    alert("Service saved successfully!");
+  } catch (error) {
+    alert(
+      error instanceof Error ? error.message : "Unable to save service"
+    );
+  }
+};
+
 
   // DELETE SERVICE
-  const deleteService = (id: string) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this service?"
+  // DELETE SERVICE FROM POSTGRESQL
+const deleteService = async (id: string) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this service?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(
+      `/api/admin/salon-services/${id}`,
+      {
+        method: "DELETE",
+      }
     );
 
-    if (!confirmed) return;
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to delete service");
+    }
 
     setServices((previous) =>
       previous.filter((service) => service.id !== id)
     );
 
     setMenuId(null);
-  };
 
-  // ACTIVATE / DEACTIVATE
-  const toggleStatus = (id: string) => {
+    alert("Service deleted successfully!");
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Unable to delete service"
+    );
+  }
+};
+// ACTIVATE / DEACTIVATE IN POSTGRESQL
+const toggleStatus = async (id: string) => {
+  const service = services.find((item) => item.id === id);
+
+  if (!service) return;
+
+  const updatedStatus =
+    service.status === "Active" ? "Inactive" : "Active";
+
+  try {
+    const response = await fetch(
+      `/api/admin/salon-services/${id}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...service,
+          status: updatedStatus,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to update service status");
+    }
+
     setServices((previous) =>
-      previous.map((service) =>
-        service.id === id
-          ? {
-              ...service,
-              status:
-                service.status === "Active"
-                  ? "Inactive"
-                  : "Active",
-            }
-          : service
+      previous.map((item) =>
+        item.id === id
+          ? { ...item, status: updatedStatus }
+          : item
       )
     );
 
     setMenuId(null);
-  };
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Unable to update service status"
+    );
+  }
+};
 
   // CLEAR FILTERS
   const clearFilters = () => {
@@ -740,6 +826,7 @@ export default function SalonServicesPage() {
                     Add service
                   </span>
                 </button>
+                {/* NEW BUTTON — ADD BELOW */}
               </div>
             </div>
 

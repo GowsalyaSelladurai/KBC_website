@@ -47,102 +47,10 @@ type Customer = {
   favoriteService: string;
   status: "Active" | "Inactive";
   notes: string;
+  address?: string;
 };
 
-const STORAGE_KEY = "kbc_customers_v1";
 
-const initialCustomers: Customer[] = [
-  {
-    id: "CUS001",
-    name: "Priya Sharma",
-    phone: "9876543210",
-    email: "priya@example.com",
-    membership: "VIP",
-    visits: 28,
-    points: 2450,
-    spent: 48500,
-    lastVisit: "2026-11-24",
-    joined: "2025-04-12",
-    favoriteService: "Hair Styling",
-    status: "Active",
-    notes: "Prefers evening appointments.",
-  },
-  {
-    id: "CUS002",
-    name: "Ananya Kumar",
-    phone: "9876543211",
-    email: "ananya@example.com",
-    membership: "Gold",
-    visits: 19,
-    points: 1680,
-    spent: 32700,
-    lastVisit: "2026-11-22",
-    joined: "2025-07-18",
-    favoriteService: "Facial",
-    status: "Active",
-    notes: "Regular skincare customer.",
-  },
-  {
-    id: "CUS003",
-    name: "Meera Krishnan",
-    phone: "9876543212",
-    email: "meera@example.com",
-    membership: "Silver",
-    visits: 12,
-    points: 890,
-    spent: 18400,
-    lastVisit: "2026-11-18",
-    joined: "2025-10-05",
-    favoriteService: "Hair Spa",
-    status: "Active",
-    notes: "",
-  },
-  {
-    id: "CUS004",
-    name: "Divya Raj",
-    phone: "9876543213",
-    email: "divya@example.com",
-    membership: "Regular",
-    visits: 3,
-    points: 150,
-    spent: 4200,
-    lastVisit: "2026-10-10",
-    joined: "2026-08-15",
-    favoriteService: "Manicure",
-    status: "Inactive",
-    notes: "",
-  },
-  {
-    id: "CUS005",
-    name: "Sneha Reddy",
-    phone: "9876543214",
-    email: "sneha@example.com",
-    membership: "VIP",
-    visits: 34,
-    points: 3200,
-    spent: 62500,
-    lastVisit: "2026-11-25",
-    joined: "2024-12-20",
-    favoriteService: "Premium Hair Color",
-    status: "Active",
-    notes: "VIP customer. Prefers senior stylist.",
-  },
-  {
-    id: "CUS006",
-    name: "Kavya Mohan",
-    phone: "9876543215",
-    email: "kavya@example.com",
-    membership: "Gold",
-    visits: 16,
-    points: 1420,
-    spent: 28600,
-    lastVisit: "2026-11-12",
-    joined: "2025-05-22",
-    favoriteService: "Bridal Makeup",
-    status: "Active",
-    notes: "",
-  },
-];
 
 const emptyCustomer: Customer = {
   id: "",
@@ -264,7 +172,6 @@ function MembershipBadge({ type }: { type: Membership }) {
 
 export default function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [loaded, setLoaded] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [activeCustomer, setActiveCustomer] = useState<Customer | null>(null);
@@ -274,28 +181,48 @@ export default function CustomersPage() {
   const [toast, setToast] = useState("");
   const [menuCustomer, setMenuCustomer] = useState<string | null>(null);
 
-  useEffect(() => {
+ useEffect(() => {
+  async function loadCustomers() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const response = await fetch("/api/admin/salon-customers");
+      const result = await response.json();
 
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setCustomers(Array.isArray(parsed) ? parsed : initialCustomers);
-      } else {
-        setCustomers(initialCustomers);
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to load customers");
       }
-    } catch {
-      setCustomers(initialCustomers);
-    }
 
-    setLoaded(true);
-  }, []);
+      const databaseCustomers: Customer[] = result.customers.map(
+        (customer: any) => ({
+          id: customer.id,
+          name: customer.name,
+          phone: customer.phone,
+          email: customer.email || "",
+          notes: customer.notes || "",
+          address: customer.address || "",
 
-  useEffect(() => {
-    if (loaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+          // These fields are not stored in the current database.
+          membership: "Regular",
+          visits: 0,
+          points: 0,
+          spent: 0,
+          lastVisit: "",
+          joined: customer.createdAt
+            ? new Date(customer.createdAt).toISOString().slice(0, 10)
+            : "",
+          favoriteService: "",
+          status: "Active",
+        })
+      );
+
+      setCustomers(databaseCustomers);
+    } catch (error) {
+      console.error("Customer loading error:", error);
+      setToast("Unable to load customers from database.");
     }
-  }, [customers, loaded]);
+  }
+
+  loadCustomers();
+}, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -333,13 +260,13 @@ export default function CustomersPage() {
   const totalRevenue = customers.reduce((sum, c) => sum + c.spent, 0);
 
   function openAddForm() {
-    setEditingCustomer(null);
-    setFormData({
-      ...emptyCustomer,
-      id: `CUS${String(Date.now()).slice(-6)}`,
-    });
-    setShowForm(true);
-  }
+  setEditingCustomer(null);
+  setFormData({
+    ...emptyCustomer,
+    id: "",
+  });
+  setShowForm(true);
+}
 
   function openEditForm(customer: Customer) {
     setEditingCustomer(customer);
@@ -348,44 +275,117 @@ export default function CustomersPage() {
     setMenuCustomer(null);
   }
 
-  function saveCustomer() {
-    if (!formData.name.trim() || !formData.phone.trim()) {
-      setToast("Please enter customer name and phone number.");
-      return;
+  async function saveCustomer() {
+  if (!formData.name.trim() || !formData.phone.trim()) {
+    setToast("Please enter customer name and phone number.");
+    return;
+  }
+
+  if (!/^[0-9+\-\s]{8,15}$/.test(formData.phone.trim())) {
+    setToast("Please enter a valid phone number.");
+    return;
+  }
+
+  try {
+    const isEditing = Boolean(editingCustomer);
+
+    const response = await fetch(
+      isEditing
+        ? `/api/admin/salon-customers/${editingCustomer!.id}`
+        : "/api/admin/salon-customers",
+      {
+        method: isEditing ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          address: formData.address || "",
+          notes: formData.notes || "",
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to save customer");
     }
 
-    if (!/^[0-9+\-\s]{8,15}$/.test(formData.phone.trim())) {
-      setToast("Please enter a valid phone number.");
-      return;
-    }
+    const saved = result.customer;
 
-    if (editingCustomer) {
-      setCustomers((previous) =>
-        previous.map((c) => (c.id === editingCustomer.id ? formData : c))
-      );
+    const customer: Customer = {
+      ...(isEditing ? editingCustomer! : emptyCustomer),
+      id: saved.id,
+      name: saved.name,
+      phone: saved.phone,
+      email: saved.email || "",
+      address: saved.address || "",
+      notes: saved.notes || "",
+      joined: saved.createdAt
+        ? new Date(saved.createdAt).toISOString().slice(0, 10)
+        : "",
+    };
 
-      setToast("Customer details updated successfully.");
-    } else {
-      setCustomers((previous) => [formData, ...previous]);
-      setToast("New customer added successfully.");
-    }
+    setCustomers((previous) =>
+      isEditing
+        ? previous.map((c) => (c.id === customer.id ? customer : c))
+        : [customer, ...previous]
+    );
+
+    setToast(
+      isEditing
+        ? "Customer details updated successfully."
+        : "New customer added successfully."
+    );
 
     setShowForm(false);
     setEditingCustomer(null);
+  } catch (error) {
+    console.error("Customer save error:", error);
+    setToast(
+      error instanceof Error ? error.message : "Unable to save customer."
+    );
   }
+}
 
-  function deleteCustomer(customer: Customer) {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete ${customer.name}?`
+  async function deleteCustomer(customer: Customer) {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete ${customer.name}?`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(
+      `/api/admin/salon-customers/${customer.id}`,
+      {
+        method: "DELETE",
+      }
     );
 
-    if (!confirmed) return;
+    const result = await response.json();
 
-    setCustomers((previous) => previous.filter((c) => c.id !== customer.id));
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to delete customer");
+    }
+
+    setCustomers((previous) =>
+      previous.filter((c) => c.id !== customer.id)
+    );
+
     setMenuCustomer(null);
     setActiveCustomer(null);
     setToast("Customer deleted successfully.");
+  } catch (error) {
+    console.error("Customer delete error:", error);
+    setToast(
+      error instanceof Error ? error.message : "Unable to delete customer."
+    );
   }
+}
 
   function exportCustomers() {
     const headers = [

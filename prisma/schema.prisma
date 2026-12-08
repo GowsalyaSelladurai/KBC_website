@@ -585,3 +585,237 @@ model RemovedCredential {
 
   @@map("removed_credentials")
 }
+// =====================================================
+// KBC SALON APPOINTMENT MODULE
+// =====================================================
+
+// -----------------------------------------------------
+// 1. SALON CUSTOMERS
+// -----------------------------------------------------
+
+model SalonCustomer {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  phone     String
+  email     String?
+  address   String?
+  notes     String?
+
+  appointments Appointment[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([phone])
+  @@index([name])
+  @@map("salon_customers")
+}
+
+// -----------------------------------------------------
+// 2. SALON STAFF
+// -----------------------------------------------------
+
+model SalonStaff {
+  id           String  @id @default(uuid()) @db.Uuid
+  sourceStaffId String? @unique @map("source_staff_id")
+  name         String
+  email        String?
+  phone        String
+  designation  String
+  staffType    String  @map("staff_type")
+  department   String?
+  status       String  @default("ACTIVE")
+
+  // Existing HR information
+  salary       Decimal  @default(0) @db.Decimal(10, 2)
+  joiningDate  DateTime @default(now()) @map("joining_date") @db.Date
+  dateOfBirth  DateTime? @map("date_of_birth") @db.Date
+  attendance   String   @default("Absent")
+  avatar       String?
+  experience   Int      @default(0)
+  skills       String[] @default([])
+
+  appointments Appointment[]
+  workingHours SalonStaffWorkingHour[]
+  leaves       SalonStaffLeave[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([status, staffType])
+  @@index([name])
+  @@map("salon_staff")
+}
+
+// -----------------------------------------------------
+// 3. SALON SERVICES
+// -----------------------------------------------------
+
+model SalonService {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String
+  category    String
+  description String?
+  price       Decimal @db.Decimal(10, 2)
+  duration    Int
+  image       String?
+  status      String  @default("ACTIVE")
+
+  appointments Appointment[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([status])
+  @@index([category])
+  @@map("salon_services")
+}
+
+// -----------------------------------------------------
+// 4. APPOINTMENTS
+// -----------------------------------------------------
+
+model Appointment {
+  id                String   @id @default(uuid()) @db.Uuid
+  appointmentNumber String   @unique @map("appointment_number")
+
+  customerId String        @map("customer_id") @db.Uuid
+  customer   SalonCustomer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  // Customer details snapshot
+  customerName  String @map("customer_name")
+  customerPhone String @map("customer_phone")
+
+  staffId String?    @map("staff_id") @db.Uuid
+  staff   SalonStaff? @relation(fields: [staffId], references: [id], onDelete: Restrict)
+  serviceId String       @map("service_id") @db.Uuid
+  service   SalonService @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  // Service details snapshot
+  serviceName     String  @map("service_name")
+  durationMinutes Int     @map("duration_minutes")
+  amount          Decimal @db.Decimal(10, 2)
+
+  appointmentDate DateTime @map("appointment_date") @db.Date
+  startTime       DateTime @map("start_time") @db.Time(6)
+  endTime         DateTime @map("end_time") @db.Time(6)
+
+  status String @default("PENDING")
+  notes  String?
+
+  // Existing admin user IDs; no changes to Academy User model
+  createdBy Int  @map("created_by")
+  updatedBy Int? @map("updated_by")
+
+  history  AppointmentHistory[]
+  payments AppointmentPayment[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([customerId])
+  @@index([staffId, appointmentDate])
+  @@index([serviceId])
+  @@index([appointmentDate, status])
+  @@map("appointments")
+}
+
+// -----------------------------------------------------
+// 5. APPOINTMENT HISTORY
+// -----------------------------------------------------
+
+model AppointmentHistory {
+  id            String      @id @default(uuid()) @db.Uuid
+  appointmentId String      @map("appointment_id") @db.Uuid
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+
+  action     String
+  oldValues  Json?  @map("old_values") @db.JsonB
+  newValues  Json?  @map("new_values") @db.JsonB
+  changedBy  Int    @map("changed_by")
+  reason     String?
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([appointmentId, createdAt])
+  @@index([changedBy])
+  @@map("appointment_history")
+}
+
+// -----------------------------------------------------
+// 6. APPOINTMENT PAYMENTS
+// -----------------------------------------------------
+
+model AppointmentPayment {
+  id            String      @id @default(uuid()) @db.Uuid
+  appointmentId String      @map("appointment_id") @db.Uuid
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+
+  // PAYMENT or REFUND
+  transactionType String @default("PAYMENT") @map("transaction_type")
+
+  amount        Decimal @db.Decimal(10, 2)
+  paymentMethod String  @map("payment_method")
+
+  // PENDING, PAID, FAILED
+  status String @default("PENDING")
+
+  transactionReference String? @map("transaction_reference")
+  notes                String?
+
+  receivedBy Int? @map("received_by")
+  paidAt     DateTime? @map("paid_at") @db.Timestamptz
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([appointmentId, status])
+  @@index([transactionReference])
+  @@map("appointment_payments")
+}
+
+// -----------------------------------------------------
+// 7. STAFF WORKING HOURS
+// -----------------------------------------------------
+
+model SalonStaffWorkingHour {
+  id      String    @id @default(uuid()) @db.Uuid
+  staffId String    @map("staff_id") @db.Uuid
+  staff   SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  dayOfWeek Int      @map("day_of_week")
+  startTime DateTime @map("start_time") @db.Time(6)
+  endTime   DateTime @map("end_time") @db.Time(6)
+  isWorking Boolean  @default(true) @map("is_working")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([staffId, dayOfWeek])
+  @@map("salon_staff_working_hours")
+}
+
+// -----------------------------------------------------
+// 8. STAFF LEAVES
+// -----------------------------------------------------
+
+model SalonStaffLeave {
+  id      String    @id @default(uuid()) @db.Uuid
+  staffId String    @map("staff_id") @db.Uuid
+  staff   SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+
+  reason     String?
+  status     String  @default("PENDING")
+  approvedBy Int?    @map("approved_by")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([staffId, startDate, endDate])
+  @@index([status])
+  @@map("salon_staff_leaves")
+}
