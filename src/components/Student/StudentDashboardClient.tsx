@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -8,6 +9,7 @@ import Countdown from "@/components/Countdown";
 import LiveList from "@/components/LiveList";
 import Sidebar from "@/components/sidebar";
 import StudentLearningBanner from "@/components/Student/StudentLearningBanner";
+import StudentLearningStudio from "@/components/Student/StudentLearningStudio";
 import ButterflyCursor from "@/components/ButterflyCursor";
 
 // ============================================
@@ -45,15 +47,27 @@ export type StudentDashboardRecordingItem = {
   durationLabel: string;
 };
 
+export type LeaderboardStudent = {
+  id: number;
+  name: string;
+  completedLessons: number;
+  coursesCompleted: number;
+  points: number;
+};
+
 type CourseFilter = "all" | "active" | "completed" | "expired";
 
-const goldText = "text-[#98702E]";
 const mutedText = "text-[#786B58]";
+
 const panel =
   "rounded-[28px] border border-[#D8C49C]/70 bg-gradient-to-br from-[#FFFDF8] via-[#FBF5E9] to-[#F2E5CF] shadow-[0_14px_40px_rgba(112,79,35,0.09)]";
 
 const goldButton =
   "rounded-xl border border-[#B58A49] bg-gradient-to-r from-[#A87932] via-[#D5B66F] to-[#B58A49] px-4 py-2.5 text-xs font-bold text-white shadow-[0_7px_18px_rgba(168,121,50,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_25px_rgba(168,121,50,0.28)]";
+
+// ============================================
+// STUDENT DASHBOARD CLIENT
+// ============================================
 
 export default function StudentDashboardClient({
   studentName,
@@ -61,14 +75,17 @@ export default function StudentDashboardClient({
   recordings,
   liveClassesCount = null,
   certificatesCount = null,
+  leaderboard = [],
 }: {
   studentName: string;
   courses: StudentDashboardCourseItem[];
   recordings: StudentDashboardRecordingItem[];
   liveClassesCount?: number | null;
   certificatesCount?: number | null;
+  leaderboard?: LeaderboardStudent[];
 }) {
   const router = useRouter();
+
   const [tab, setTab] = useState("dashboard");
   const [courseFilter, setCourseFilter] = useState<CourseFilter>("all");
 
@@ -114,7 +131,9 @@ export default function StudentDashboardClient({
   const completedCourses = courses.filter((item) => item.completed).length;
 
   const courseCompletionRate =
-    totalCourses > 0 ? Math.round((completedCourses / totalCourses) * 100) : 0;
+    totalCourses > 0
+      ? Math.round((completedCourses / totalCourses) * 100)
+      : 0;
 
   const filteredCourses = courses.filter((item) => {
     if (courseFilter === "active") {
@@ -144,7 +163,7 @@ export default function StudentDashboardClient({
   ];
 
   return (
-    <main className="student-dashboard-cursor relative flex min-h-screen overflow-x-hidden bg-[radial-gradient(ellipse_at_10%_5%,rgba(239,232,168,0.55),transparent_32%),radial-gradient(ellipse_at_90%_80%,rgba(201,164,92,0.22),transparent_35%),linear-gradient(135deg,#FFFCF5_0%,#F8EFDF_48%,#EADBC4_100%)] text-[#33291D]">
+    <main className="student-dashboard-cursor relative flex min-h-screen bg-[radial-gradient(ellipse_at_10%_5%,rgba(239,232,168,0.55),transparent_32%),radial-gradient(ellipse_at_90%_80%,rgba(201,164,92,0.22),transparent_35%),linear-gradient(135deg,#FFFCF5_0%,#F8EFDF_48%,#EADBC4_100%)] text-[#33291D]">
       <ButterflyCursor />
 
       <style jsx global>{`
@@ -176,10 +195,6 @@ export default function StudentDashboardClient({
           50% {
             transform: translateY(-5px);
           }
-        }
-
-        .student-dashboard-cursor {
-          isolation: isolate;
         }
 
         .student-dashboard-cursor ::selection {
@@ -214,7 +229,7 @@ export default function StudentDashboardClient({
         }
       `}</style>
 
-      {/* SIDEBAR - PRESERVED */}
+      {/* SIDEBAR */}
 
       <Sidebar
         activeItem={tab}
@@ -306,9 +321,7 @@ export default function StudentDashboardClient({
             ))}
           </div>
 
-          {/* ======================================
-              DASHBOARD OVERVIEW
-          ====================================== */}
+          {/* DASHBOARD OVERVIEW */}
 
           {tab === "dashboard" && (
             <div className="space-y-9">
@@ -694,7 +707,7 @@ export default function StudentDashboardClient({
                 </div>
               </div>
 
-              {/* LIVE CLASSES */}
+              {/* LIVE CLASSES - MOVED ABOVE LEADERBOARD */}
 
               <div className={`${panel} p-7`}>
                 <SectionHeading
@@ -708,7 +721,7 @@ export default function StudentDashboardClient({
                 </div>
               </div>
 
-              {/* RECENT RECORDINGS */}
+              {/* RECENT RECORDINGS - MOVED ABOVE LEADERBOARD */}
 
               <div>
                 <SectionHeading
@@ -731,12 +744,22 @@ export default function StudentDashboardClient({
                   )}
                 </div>
               </div>
+
+              {/* STUDENT LEADERBOARD - NOW BELOW LIVE CLASSES AND RECORDINGS */}
+
+              <StudentLeaderboard leaderboard={leaderboard} />
+
+              {/* STUDENT LEARNING STUDIO */}
+
+              <StudentLearningStudio
+                completedLessons={completedLessons}
+                completedCourses={completedCourses}
+                totalLessons={totalLessons}
+              />
             </div>
           )}
 
-          {/* ======================================
-              COURSES PAGE
-          ====================================== */}
+          {/* COURSES PAGE */}
 
           {tab === "courses" && (
             <div>
@@ -823,6 +846,156 @@ export default function StudentDashboardClient({
         </div>
       </section>
     </main>
+  );
+}
+
+// ============================================
+// STUDENT LEADERBOARD
+// ============================================
+
+function StudentLeaderboard({
+  leaderboard,
+}: {
+  leaderboard: LeaderboardStudent[];
+}) {
+  const sortedLeaderboard = [...leaderboard].sort(
+    (a, b) => b.points - a.points,
+  );
+
+  const medals = ["🥇", "🥈", "🥉"];
+
+  return (
+    <section className={`${panel} relative overflow-hidden p-6 sm:p-8`}>
+      <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#D9BD83]/25 blur-[80px]" />
+
+      <div className="relative">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-bold tracking-[2px] text-[#98702E]">
+              STUDENT ACHIEVEMENTS
+            </p>
+
+            <h2 className="mt-2 text-2xl font-bold text-[#33291D]">
+              Student Leaderboard
+            </h2>
+
+            <p className="mt-2 text-xs text-[#786B58]">
+              Celebrate learning progress and student achievements.
+            </p>
+          </div>
+
+          <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#D4B77E] bg-white/80 text-3xl shadow-sm">
+            🏆
+          </div>
+        </div>
+
+        {sortedLeaderboard.length > 0 ? (
+          <>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {sortedLeaderboard.slice(0, 3).map((student, index) => (
+                <div
+                  key={student.id}
+                  className={`relative overflow-hidden rounded-[24px] border p-5 text-center transition duration-300 hover:-translate-y-1 ${
+                    index === 0
+                      ? "border-[#C9A45C] bg-gradient-to-br from-[#FFF5D9] to-[#EAD19A] shadow-[0_12px_30px_rgba(168,121,50,0.16)]"
+                      : "border-[#D8C49C] bg-white/75"
+                  }`}
+                >
+                  <div className="text-4xl">{medals[index]}</div>
+
+                  <p className="mt-3 text-sm font-bold text-[#33291D]">
+                    {student.name}
+                  </p>
+
+                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#98702E]">
+                    Rank #{index + 1}
+                  </p>
+
+                  <p className="mt-4 text-2xl font-bold text-[#98702E]">
+                    {student.points.toLocaleString("en-IN")}
+                  </p>
+
+                  <p className="text-[10px] text-[#786B58]">
+                    Learning points
+                  </p>
+
+                  <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#D8C49C]/70 pt-4">
+                    <div>
+                      <p className="text-sm font-bold text-[#33291D]">
+                        {student.completedLessons}
+                      </p>
+                      <p className="text-[9px] text-[#786B58]">Lessons</p>
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-bold text-[#33291D]">
+                        {student.coursesCompleted}
+                      </p>
+                      <p className="text-[9px] text-[#786B58]">Courses</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 overflow-x-auto rounded-2xl border border-[#D8C49C] bg-white/75">
+              <div className="min-w-[520px]">
+                <div className="grid grid-cols-[65px_minmax(0,1fr)_90px_90px_100px] gap-2 border-b border-[#E2D3B8] bg-[#F7EACB] px-4 py-4 text-[9px] font-bold uppercase tracking-wider text-[#98702E]">
+                  <span>Rank</span>
+                  <span>Student</span>
+                  <span className="text-center">Lessons</span>
+                  <span className="text-center">Courses</span>
+                  <span className="text-right">Points</span>
+                </div>
+
+                <div className="divide-y divide-[#E2D3B8]">
+                  {sortedLeaderboard.map((student, index) => (
+                    <div
+                      key={student.id}
+                      className="grid grid-cols-[65px_minmax(0,1fr)_90px_90px_100px] items-center gap-2 px-4 py-4 transition hover:bg-[#FBF1DF]"
+                    >
+                      <span className="text-xs font-bold text-[#98702E]">
+                        #{index + 1}
+                      </span>
+
+                      <span className="truncate text-xs font-semibold text-[#33291D]">
+                        {student.name}
+                      </span>
+
+                      <span className="text-center text-xs text-[#786B58]">
+                        {student.completedLessons}
+                      </span>
+
+                      <span className="text-center text-xs text-[#786B58]">
+                        {student.coursesCompleted}
+                      </span>
+
+                      <span className="text-right text-xs font-bold text-[#98702E]">
+                        {student.points.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-center text-[10px] text-[#98702E]">
+              ✦ Keep learning, keep growing, and reach the top! ✦
+            </p>
+          </>
+        ) : (
+          <div className="mt-6 rounded-2xl border border-dashed border-[#D8C49C] bg-white/60 p-8 text-center">
+            <p className="text-sm font-semibold text-[#786B58]">
+              No leaderboard data available yet.
+            </p>
+          </div>
+        )}
+
+        <p className="mt-5 text-center text-[9px] text-[#A08D70]">
+          DEMONSTRATION DATA · NOT LIVE STUDENT RANKINGS
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -1146,8 +1319,6 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
 
   return (
     <article className="group w-[290px] min-w-[290px] snap-start overflow-hidden rounded-[28px] border border-[#D8C49C]/75 bg-[#FFFDF8] shadow-[0_14px_35px_rgba(112,79,35,0.12)] transition-all duration-500 ease-out hover:-translate-y-2 hover:scale-[1.015] hover:border-[#B58A49] hover:shadow-[0_25px_55px_rgba(126,91,43,0.20)] sm:w-[320px] sm:min-w-[320px] animate-[courseSlideIn_650ms_ease-out_both]">
-      {/* COURSE IMAGE */}
-
       <div className="relative aspect-[16/9] overflow-hidden bg-[#E8D8C5]">
         <img
           src={courseImage}
@@ -1174,8 +1345,6 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
         </span>
       </div>
 
-      {/* COURSE CONTENT */}
-
       <div className="relative space-y-4 bg-gradient-to-br from-[#FFFDF8] via-[#FBF5E9] to-[#F2E5CF] p-5">
         <div>
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -1197,8 +1366,6 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
           </p>
         </div>
 
-        {/* LESSON PROGRESS */}
-
         <div>
           <div className="mb-2 flex justify-between text-[11px]">
             <span className="text-[#786B58]">Learning progress</span>
@@ -1215,8 +1382,6 @@ function CourseCard({ item }: { item: StudentDashboardCourseItem }) {
             />
           </div>
         </div>
-
-        {/* COURSE ACCESS */}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D3B8] pt-4">
           <div className="text-[10px] text-[#786B58]">
@@ -1288,8 +1453,6 @@ function RecordingCard({
 
   return (
     <article className="group relative flex items-center gap-4 overflow-hidden rounded-[26px] border border-[#D8C49C]/75 bg-gradient-to-r from-[#FFFDF8] via-[#FBF5E9] to-[#F1E3CC] p-4 shadow-[0_12px_30px_rgba(112,79,35,0.10)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B58A49] hover:shadow-[0_20px_40px_rgba(126,91,43,0.17)] sm:gap-5 sm:p-5">
-      {/* SESSION TILE */}
-
       <div
         className={`relative grid h-[68px] w-[68px] shrink-0 place-items-center overflow-hidden rounded-2xl border shadow-sm ${
           isBridal

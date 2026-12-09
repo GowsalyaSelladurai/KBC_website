@@ -3859,3 +3859,15 @@ html[data-theme] .kbc-glass-card {
     transition: none;
   }
 }
+/* Hide scrollbar but keep scrolling enabled */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

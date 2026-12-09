@@ -36,9 +36,11 @@ export default async function Watch({ params }: { params: { id: string } }) {
       </Link>
       <h1 className="mb-4 mt-2 text-3xl font-bold">{c.name}</h1>
       <VideoPlayer
-        videos={c.videos}
-        doneIds={done.map((d: any) => d.video_id)}
-        watermark={`${u.email}${u.phone ? " · " + u.phone : ""}`}
+        {...({
+          videos: c.videos,
+          doneIds: done.map((d: any) => d.video_id),
+          watermark: `${u.email}${u.phone ? " · " + u.phone : ""}`,
+        } as any)}
       />
     </div>
   );

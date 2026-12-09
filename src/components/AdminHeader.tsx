@@ -7,7 +7,6 @@ import {
   Search,
   UserCircle,
   ChevronDown,
-  Menu,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -18,49 +17,51 @@ export default function AdminHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#393d36] bg-[#171a18] text-[#f5f3e8]">
-      <div className="flex h-20 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="flex min-h-20 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
 
         {/* Left Section */}
-        <div className="flex items-center gap-3">
-          <div>
-            <h1 className="font-serif text-xl font-semibold tracking-wide text-[#EFE8A8]">
-              KBC SALOON ACADEMY
-            </h1>
-            <p className="mt-1 text-xs text-[#aaa995]">
-              Admin Control Panel
-            </p>
-          </div>
+        <div className="min-w-0 flex-1 pl-12 sm:pl-12 lg:pl-0">
+          <h1 className="truncate font-serif text-sm font-semibold tracking-wide text-[#EFE8A8] sm:text-lg lg:text-xl">
+            KBC SALOON ACADEMY
+          </h1>
+
+          <p className="mt-1 hidden text-xs text-[#aaa995] sm:block">
+            Admin Control Panel
+          </p>
         </div>
 
         {/* Right Section */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
 
           {/* Search */}
-          <div className="hidden items-center gap-2 rounded-lg border border-[#393d36] bg-[#222522] px-3 py-2 md:flex">
+          <div className="hidden items-center gap-2 rounded-lg border border-[#393d36] bg-[#222522] px-3 py-2 lg:flex">
             <Search size={17} className="text-[#aaa995]" />
             <input
               type="text"
               placeholder="Search..."
-              className="w-36 bg-transparent text-sm text-[#f5f3e8] outline-none placeholder:text-[#aaa995] lg:w-48"
+              aria-label="Search"
+              className="w-36 bg-transparent text-sm text-[#f5f3e8] outline-none placeholder:text-[#aaa995] xl:w-48"
             />
           </div>
 
           {/* Notifications */}
           <div className="relative">
             <button
+              type="button"
               onClick={() => {
                 setShowNotifications(!showNotifications);
                 setShowProfile(false);
               }}
               className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-[#393d36] bg-[#222522] text-[#EFE8A8] transition hover:bg-[#30352e]"
               aria-label="Notifications"
+              aria-expanded={showNotifications}
             >
               <Bell size={19} />
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#b9d69b]" />
             </button>
 
             {showNotifications && (
-              <div className="absolute right-0 top-12 w-72 rounded-xl border border-[#393d36] bg-[#1b1e1c] p-4 shadow-xl">
+              <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-1.5rem))] rounded-xl border border-[#393d36] bg-[#1b1e1c] p-4 shadow-xl">
                 <h3 className="mb-3 font-semibold text-[#EFE8A8]">
                   Notifications
                 </h3>
@@ -74,13 +75,16 @@ export default function AdminHeader() {
           {/* Profile */}
           <div className="relative">
             <button
+              type="button"
               onClick={() => {
                 setShowProfile(!showProfile);
                 setShowNotifications(false);
               }}
-              className="flex items-center gap-2 rounded-lg border border-[#393d36] bg-[#222522] px-3 py-2 transition hover:bg-[#30352e]"
+              className="flex items-center gap-1.5 rounded-lg border border-[#393d36] bg-[#222522] px-2 py-2 transition hover:bg-[#30352e] sm:gap-2 sm:px-3"
+              aria-label="Admin profile"
+              aria-expanded={showProfile}
             >
-              <UserCircle size={25} className="text-[#EFE8A8]" />
+              <UserCircle size={24} className="shrink-0 text-[#EFE8A8]" />
 
               <div className="hidden text-left sm:block">
                 <p className="text-sm font-medium text-[#f5f3e8]">
@@ -91,11 +95,11 @@ export default function AdminHeader() {
                 </p>
               </div>
 
-              <ChevronDown size={15} className="text-[#aaa995]" />
+              <ChevronDown size={15} className="hidden text-[#aaa995] sm:block" />
             </button>
 
             {showProfile && (
-              <div className="absolute right-0 top-14 w-52 overflow-hidden rounded-xl border border-[#393d36] bg-[#1b1e1c] shadow-xl">
+              <div className="absolute right-0 top-14 z-50 w-52 overflow-hidden rounded-xl border border-[#393d36] bg-[#1b1e1c] shadow-xl">
                 <div className="border-b border-[#393d36] p-3">
                   <p className="text-sm font-semibold text-[#EFE8A8]">
                     Admin Account
@@ -106,20 +110,24 @@ export default function AdminHeader() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => {
+                    setShowProfile(false);
                     window.location.href = "/admin/settings";
                   }}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#f5f3e8] hover:bg-[#30352e]"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#f5f3e8] transition hover:bg-[#30352e]"
                 >
                   <Settings size={16} className="text-[#EFE8A8]" />
                   Settings
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
+                    setShowProfile(false);
                     window.location.href = "/";
                   }}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#e6a39a] hover:bg-[#30352e]"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#e6a39a] transition hover:bg-[#30352e]"
                 >
                   <LogOut size={16} />
                   Back to Website
@@ -127,7 +135,6 @@ export default function AdminHeader() {
               </div>
             )}
           </div>
-
         </div>
       </div>
     </header>

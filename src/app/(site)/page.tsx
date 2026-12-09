@@ -10,7 +10,7 @@ import BeautyTransformation from "@/components/BeautyTransformation";
 import FloatingCommentsBanner from "@/components/FloatingCommentsBanner";
 import KBCChatbot from "@/components/KBCChatbot";
 import HomeBubbleCursor from "@/components/HomeBubbleCursor";
- 
+ import HomeFooter from "@/components/Footer/─ HomeFooter";
 import {
   Sparkles,
   GraduationCap,
@@ -893,6 +893,7 @@ export default async function Home() {
             </p>
           </div>
         </section>
+        <HomeFooter />
         {/* 11. KBC AI CHATBOT */}
         <KBCChatbot />
         <HomeBubbleCursor />

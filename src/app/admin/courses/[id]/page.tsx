@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import CurriculumManager from "@/components/admin/courses/CurriculumManager";
 import DeleteCourseModal from "@/components/admin/courses/DeleteCourseModal";
-import PublishCourseModal from "@/components/admin/courses/PublishCourseModal";
 import { formatVideoDuration } from "@/lib/videoDuration";
 
 type Lesson = {
@@ -39,6 +38,88 @@ type Course = {
   createdAt: string;
   updatedAt: string;
 };
+
+function PublishCourseModal({
+  course,
+  onClose,
+  onCourseSynced,
+  onPublished,
+}: {
+  course: Course;
+  onClose: () => void;
+  onCourseSynced: (updated: { modules?: Module[] }) => void;
+  onPublished: () => void;
+}) {
+  const [publishing, setPublishing] = useState(false);
+  const [publishError, setPublishError] = useState("");
+
+  async function publishCourse() {
+    setPublishing(true);
+    setPublishError("");
+
+    try {
+      const response = await fetch(`/api/admin/courses/${course.id}/publish`, {
+        method: "POST",
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Unable to publish course.");
+      }
+
+      if (Array.isArray(data.modules)) {
+        onCourseSynced({ modules: data.modules });
+      }
+      onPublished();
+    } catch (error) {
+      setPublishError(
+        error instanceof Error ? error.message : "Unable to publish course.",
+      );
+    } finally {
+      setPublishing(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#24221d]/60 p-4 backdrop-blur-md">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="publish-course-title"
+        className="w-full max-w-md rounded-2xl border border-white/50 bg-white p-6 shadow-2xl"
+      >
+        <h2 id="publish-course-title" className="font-serif text-xl font-medium text-[#292720]">
+          Publish course?
+        </h2>
+        <p className="mt-2 text-sm text-[#70685e]">
+          Publish “{course.title}” and make it available to learners?
+        </p>
+        {publishError && (
+          <p role="alert" className="mt-3 text-sm text-rose-600">
+            {publishError}
+          </p>
+        )}
+        <div className="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={publishing}
+            className="rounded-xl border border-[#d8c7a7] px-4 py-2 text-sm text-[#5c4730] disabled:opacity-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={publishCourse}
+            disabled={publishing}
+            className="rounded-xl bg-[#c9a45c] px-4 py-2 text-sm font-semibold text-[#29231a] disabled:opacity-50"
+          >
+            {publishing ? "Publishing..." : "Publish course"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function formatPrice(value: string | number) {
   return new Intl.NumberFormat("en-IN", {

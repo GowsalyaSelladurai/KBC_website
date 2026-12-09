@@ -1,5 +1,5 @@
+
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { getUser } from "@/lib/auth";
 
 export default async function SiteLayout({
@@ -11,16 +11,16 @@ export default async function SiteLayout({
   const isStudent = Boolean(user && user.role === "student");
 
   return (
-    <>
-      <div className="print:hidden">
+    <div className="relative min-h-screen">
+      {/* NAVIGATION */}
+      <div className="print:hidden relative z-[1000]">
         <Navbar isStudent={isStudent} />
       </div>
 
-      <main>{children}</main>
-
-      <div className="print:hidden">
-        <Footer />
-      </div>
-    </>
+      {/* PAGE CONTENT */}
+      <main className="relative z-0 min-h-screen pb-20 print:pb-0">
+        {children}
+      </main>
+    </div>
   );
 }

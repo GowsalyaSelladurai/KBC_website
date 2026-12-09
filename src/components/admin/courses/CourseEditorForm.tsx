@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -450,11 +449,10 @@ export default function CourseEditorForm({
 
       {/* MAIN WORKSPACE */}
 
-      <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
-        {/* LEFT COLUMN */}
+      <div className="space-y-8">
+        {/* COURSE DETAILS & CURRICULUM (FULL WIDTH) */}
 
-        <div className="space-y-8">
-          {/* COURSE DETAILS */}
+        {/* COURSE DETAILS */}
 
           <section className={`${card} overflow-hidden`}>
             <div className="border-b border-[#F0E5D5] px-6 py-5 sm:px-8">
@@ -770,11 +768,10 @@ export default function CourseEditorForm({
               />
             </div>
           </section>
-        </div>
 
-        {/* RIGHT SIDEBAR */}
+        {/* LEARNING OUTCOMES & PUBLISHING (SIDE BY SIDE ON DESKTOP) */}
 
-        <aside className="space-y-6 xl:sticky xl:top-5">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
           {/* LEARNING OUTCOMES */}
 
           <section className={`${card} p-6`}>
@@ -959,7 +956,7 @@ export default function CourseEditorForm({
               </div>
             )}
           </section>
-        </aside>
+        </div>
       </div>
 
       {/* ERROR */}

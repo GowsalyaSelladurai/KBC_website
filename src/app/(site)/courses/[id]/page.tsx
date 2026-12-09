@@ -561,16 +561,6 @@ export default async function CourseDetail({
                         days: course.durationDays,
                         price: Number(course.price),
                       }}
-                      student={
-                        user && user.role === "student"
-                          ? {
-                              id: Number(user.id),
-                              name: user.name,
-                              email: user.email,
-                              phone: user.phone ?? null,
-                            }
-                          : null
-                      }
                     />
                   </div>
                 </div>

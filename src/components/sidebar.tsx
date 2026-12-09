@@ -1,4 +1,6 @@
+
 "use client";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,10 +61,11 @@ export default function Sidebar({
   certificatesCount = null,
 }: SidebarProps) {
   const pathname = usePathname() || "";
+
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(true);
 
-  // CTRL + B KEYBOARD SHORTCUT
+  // CTRL + B SIDEBAR TOGGLE
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -87,6 +90,14 @@ export default function Sidebar({
     };
   }, []);
 
+  // SHARE SIDEBAR WIDTH WITH THE FOOTER
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--student-sidebar-width",
+      isOpen ? "260px" : "0px",
+    );
+  }, [isOpen]);
+
   const countById: Record<string, number | null | undefined> = {
     courses: coursesCount,
     live: liveClassesCount,
@@ -109,31 +120,31 @@ export default function Sidebar({
 
   return (
     <>
-      {/* FIXED SIDEBAR */}
-
+      {/* FIXED STUDENT SIDEBAR */}
       <aside
         aria-label="Student navigation"
         aria-hidden={!isOpen}
         className={`
-        font-jakarta
+          font-jakarta
           sidebar-gold-border
-          fixed left-0 top-[80px] z-50
+          fixed left-0 top-20 z-[60]
           flex h-[calc(100dvh-80px)]
           w-[260px] flex-col
           overflow-hidden
           rounded-r-[30px]
           border border-l-0 border-[#C9A45C]/40
-          bg-[#121414]/90
+          bg-[#121414]/95
           backdrop-blur-2xl
           shadow-[10px_0_45px_rgba(0,0,0,0.45)]
           transition-all duration-500 ease-in-out
           ${
-            isOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"
+            isOpen
+              ? "translate-x-0 opacity-100"
+              : "-translate-x-full opacity-0 pointer-events-none"
           }
         `}
       >
         {/* GLASS AMBIENT LIGHT */}
-
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -left-24 -top-20 h-64 w-64 rounded-full bg-[#C9A45C]/15 blur-[100px]" />
 
@@ -143,14 +154,12 @@ export default function Sidebar({
         </div>
 
         {/* TOP GOLD SHINE */}
-
         <div className="pointer-events-none absolute left-0 top-0 h-[2px] w-full overflow-hidden">
           <div className="gold-top-shine h-full w-1/2 bg-gradient-to-r from-transparent via-[#FFF1B8] to-transparent shadow-[0_0_15px_#E8CA82]" />
         </div>
 
-        {/* HEADER */}
-
-        <div className="flex h-[74px] shrink-0 items-center justify-between border-b border-[#C9A45C]/25 bg-white/[0.025] px-4">
+        {/* SIDEBAR HEADER */}
+        <div className="flex h-[74px] shrink-0 items-center border-b border-[#C9A45C]/25 bg-white/[0.025] px-4">
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#C9A45C]/70 bg-[#141515] p-1 shadow-[0_0_20px_rgba(201,164,92,0.25)]">
               <Image
@@ -164,9 +173,7 @@ export default function Sidebar({
             </div>
 
             <div className="min-w-0">
-              <h2
-                className={`font-cormorant whitespace-nowrap text-lg font-bold tracking-[0.1em] text-[#F7F1E5]`}
-              >
+              <h2 className="font-cormorant whitespace-nowrap text-lg font-bold tracking-[0.1em] text-[#F7F1E5]">
                 STUDENT PORTAL
               </h2>
 
@@ -175,22 +182,9 @@ export default function Sidebar({
               </p>
             </div>
           </div>
-
-          {/* CLOSE BUTTON */}
-
-          <button
-            type="button"
-            onClick={() => setIsOpen(false)}
-            aria-label="Close sidebar"
-            title="Close sidebar (Ctrl + B)"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#C9A45C]/30 bg-white/[0.03] text-[#E8CA82] transition-all duration-300 hover:border-[#E8CA82] hover:bg-[#C9A45C]/20 hover:shadow-[0_0_15px_rgba(201,164,92,0.25)]"
-          >
-            <PanelLeftClose size={17} />
-          </button>
         </div>
 
         {/* SEARCH BAR */}
-
         <div className="px-3.5 pb-4 pt-5">
           <div className="flex items-center gap-2.5 rounded-xl border border-[#C9A45C]/30 bg-white/[0.045] px-3 py-2.5 backdrop-blur-xl transition-all duration-300 focus-within:border-[#E8CA82] focus-within:bg-white/[0.08] focus-within:shadow-[0_0_20px_rgba(201,164,92,0.15)]">
             <Search size={15} className="shrink-0 text-[#C9A45C]" />
@@ -206,8 +200,7 @@ export default function Sidebar({
         </div>
 
         {/* NAVIGATION */}
-
-        <nav className="flex-1 space-y-6 overflow-y-auto px-3.5 pb-5 sidebar-scrollbar">
+        <nav className="sidebar-scrollbar flex-1 space-y-6 overflow-y-auto px-3.5 pb-5">
           {filteredGroups.map((group) => (
             <div key={group.title}>
               <div className="mb-3 flex items-center gap-2 px-2">
@@ -225,24 +218,26 @@ export default function Sidebar({
                   const onCertificatesRoute =
                     pathname === "/student/certificates" ||
                     pathname.startsWith("/student/certificates/");
+
                   const isActive = item.href
                     ? pathname === item.href ||
                       pathname.startsWith(`${item.href}/`)
                     : !onCertificatesRoute && activeItem === item.id;
+
                   const Icon = item.icon;
 
                   const itemClassName = `
-                        group relative flex w-full
-                        items-center justify-between
-                        overflow-hidden rounded-xl
-                        border px-3.5 py-3
-                        text-left transition-all duration-300
-                        ${
-                          isActive
-                            ? "border-[#C9A45C]/60 bg-gradient-to-r from-[#C9A45C]/25 via-[#C9A45C]/10 to-white/[0.02] text-[#F7F1E5] shadow-[0_0_20px_rgba(201,164,92,0.12),inset_0_0_15px_rgba(201,164,92,0.06)]"
-                            : "border-transparent text-[#B5AEA2] hover:border-[#C9A45C]/35 hover:bg-white/[0.05] hover:text-[#F7F1E5] hover:shadow-[0_0_18px_rgba(201,164,92,0.12)]"
-                        }
-                      `;
+                    group relative flex w-full
+                    items-center justify-between
+                    overflow-hidden rounded-xl
+                    border px-3.5 py-3
+                    text-left transition-all duration-300
+                    ${
+                      isActive
+                        ? "border-[#C9A45C]/60 bg-gradient-to-r from-[#C9A45C]/25 via-[#C9A45C]/10 to-white/[0.02] text-[#F7F1E5] shadow-[0_0_20px_rgba(201,164,92,0.12),inset_0_0_15px_rgba(201,164,92,0.06)]"
+                        : "border-transparent text-[#B5AEA2] hover:border-[#C9A45C]/35 hover:bg-white/[0.05] hover:text-[#F7F1E5] hover:shadow-[0_0_18px_rgba(201,164,92,0.12)]"
+                    }
+                  `;
 
                   const itemInner = (
                     <>
@@ -264,27 +259,30 @@ export default function Sidebar({
                         />
 
                         <span
-                          className={`truncate text-sm ${isActive ? "font-semibold" : "font-medium"}`}
+                          className={`truncate text-sm ${
+                            isActive ? "font-semibold" : "font-medium"
+                          }`}
                         >
                           {item.name}
                         </span>
                       </div>
 
-                      {typeof item.count === "number" && item.count > 0 && (
-                        <span
-                          className={`
-                            ml-2 shrink-0 rounded-full px-2 py-0.5
-                            text-[10px] font-bold
-                            ${
-                              isActive
-                                ? "bg-gradient-to-r from-[#E8CA82] to-[#C69C4B] text-[#121414]"
-                                : "border border-[#C9A45C]/30 bg-[#C9A45C]/10 text-[#E8CA82]"
-                            }
-                          `}
-                        >
-                          {item.count}
-                        </span>
-                      )}
+                      {typeof item.count === "number" &&
+                        item.count > 0 && (
+                          <span
+                            className={`
+                              ml-2 shrink-0 rounded-full px-2 py-0.5
+                              text-[10px] font-bold
+                              ${
+                                isActive
+                                  ? "bg-gradient-to-r from-[#E8CA82] to-[#C69C4B] text-[#121414]"
+                                  : "border border-[#C9A45C]/30 bg-[#C9A45C]/10 text-[#E8CA82]"
+                              }
+                            `}
+                          >
+                            {item.count}
+                          </span>
+                        )}
                     </>
                   );
 
@@ -319,7 +317,6 @@ export default function Sidebar({
         </nav>
 
         {/* SUPPORT CARD */}
-
         <div className="shrink-0 border-t border-[#C9A45C]/25 bg-white/[0.025] p-3.5">
           <div className="rounded-2xl border border-[#C9A45C]/35 bg-gradient-to-br from-white/[0.07] via-[#C9A45C]/[0.06] to-[#121414]/80 p-3.5 shadow-[0_0_20px_rgba(201,164,92,0.08)] backdrop-blur-xl">
             <div className="flex items-center gap-2.5">
@@ -356,10 +353,37 @@ export default function Sidebar({
         </div>
       </aside>
 
-      {/* LAYOUT SPACER
-          Keeps dashboard content beside the fixed sidebar.
-      */}
+      {/* SIDEBAR TOGGLE BUTTON */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? "Close sidebar" : "Open sidebar"}
+        aria-expanded={isOpen}
+        title={isOpen ? "Close sidebar (Ctrl + B)" : "Open sidebar (Ctrl + B)"}
+        className={`
+          font-jakarta
+          fixed top-[94px] z-[70]
+          grid h-10 w-10 place-items-center
+          rounded-xl border border-[#C9A45C]/60
+          bg-[#121414]/95 text-[#E8CA82]
+          shadow-[0_0_20px_rgba(201,164,92,0.25)]
+          backdrop-blur-xl
+          transition-[left,background-color,transform] duration-500 ease-in-out
+          hover:scale-105
+          hover:border-[#E8CA82]
+          hover:bg-[#C9A45C]/20
+          hover:shadow-[0_0_25px_rgba(201,164,92,0.4)]
+          ${isOpen ? "left-[268px]" : "left-3"}
+        `}
+      >
+        {isOpen ? (
+          <PanelLeftClose size={19} />
+        ) : (
+          <PanelLeftOpen size={20} />
+        )}
+      </button>
 
+      {/* DESKTOP LAYOUT SPACER */}
       <div
         aria-hidden="true"
         className="hidden shrink-0 transition-[width] duration-500 ease-in-out md:block"
@@ -367,33 +391,6 @@ export default function Sidebar({
           width: isOpen ? "260px" : "0px",
         }}
       />
-
-      {/* FLOATING OPEN BUTTON */}
-
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label="Open sidebar"
-          title="Open sidebar (Ctrl + B)"
-          className={`
-          font-jakarta
-            fixed left-3 top-[94px] z-[60]
-            grid h-11 w-11 place-items-center
-            rounded-2xl border border-[#C9A45C]/60
-            bg-[#121414]/90 text-[#E8CA82]
-            shadow-[0_0_25px_rgba(201,164,92,0.25)]
-            backdrop-blur-2xl
-            transition-all duration-300
-            hover:scale-105
-            hover:border-[#E8CA82]
-            hover:bg-[#C9A45C]/20
-            hover:shadow-[0_0_25px_rgba(201,164,92,0.4)]
-          `}
-        >
-          <PanelLeftOpen size={20} />
-        </button>
-      )}
     </>
   );
 }
