@@ -115,6 +115,16 @@ export const LiveSessionStatus = {
 export type LiveSessionStatus = (typeof LiveSessionStatus)[keyof typeof LiveSessionStatus]
 
 
+export const LiveCaptureStatus = {
+  WARNING: 'WARNING',
+  PAUSED: 'PAUSED',
+  RESUMED: 'RESUMED',
+  REMOVED: 'REMOVED'
+} as const
+
+export type LiveCaptureStatus = (typeof LiveCaptureStatus)[keyof typeof LiveCaptureStatus]
+
+
 export const LiveRecordingStatus = {
   PENDING: 'PENDING',
   RECORDING: 'RECORDING',

@@ -294,6 +294,7 @@ export type UserWhereInput = {
   otpCodes?: Prisma.OtpCodeListRelationFilter
   removedCredentials?: Prisma.RemovedCredentialListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -317,6 +318,7 @@ export type UserOrderByWithRelationInput = {
   otpCodes?: Prisma.OtpCodeOrderByRelationAggregateInput
   removedCredentials?: Prisma.RemovedCredentialOrderByRelationAggregateInput
   certificates?: Prisma.CertificateOrderByRelationAggregateInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -343,6 +345,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   otpCodes?: Prisma.OtpCodeListRelationFilter
   removedCredentials?: Prisma.RemovedCredentialListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -407,6 +410,7 @@ export type UserCreateInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -430,6 +434,7 @@ export type UserUncheckedCreateInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserUpdateInput = {
@@ -452,6 +457,7 @@ export type UserUpdateInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -475,6 +481,7 @@ export type UserUncheckedUpdateInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -720,6 +727,20 @@ export type UserUpdateOneRequiredWithoutCertificatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCertificatesInput, Prisma.UserUpdateWithoutCertificatesInput>, Prisma.UserUncheckedUpdateWithoutCertificatesInput>
 }
 
+export type UserCreateNestedOneWithoutLiveCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLiveCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLiveCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLiveCaptureAttemptsInput
+  upsert?: Prisma.UserUpsertWithoutLiveCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLiveCaptureAttemptsInput, Prisma.UserUpdateWithoutLiveCaptureAttemptsInput>, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
+}
+
 export type UserCreateWithoutEnrollmentsInput = {
   name: string
   email: string
@@ -739,6 +760,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -761,6 +783,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -798,6 +821,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -820,6 +844,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutVideoProgressInput = {
@@ -841,6 +866,7 @@ export type UserCreateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutVideoProgressInput = {
@@ -863,6 +889,7 @@ export type UserUncheckedCreateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutVideoProgressInput = {
@@ -900,6 +927,7 @@ export type UserUpdateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVideoProgressInput = {
@@ -922,6 +950,7 @@ export type UserUncheckedUpdateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -943,6 +972,7 @@ export type UserCreateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -965,6 +995,7 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -1002,6 +1033,7 @@ export type UserUpdateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -1024,6 +1056,7 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutOtpCodesInput = {
@@ -1045,6 +1078,7 @@ export type UserCreateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutOtpCodesInput = {
@@ -1067,6 +1101,7 @@ export type UserUncheckedCreateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutOtpCodesInput = {
@@ -1104,6 +1139,7 @@ export type UserUpdateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtpCodesInput = {
@@ -1126,6 +1162,7 @@ export type UserUncheckedUpdateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutRemovedCredentialsInput = {
@@ -1147,6 +1184,7 @@ export type UserCreateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
@@ -1169,6 +1207,7 @@ export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutRemovedCredentialsInput = {
@@ -1206,6 +1245,7 @@ export type UserUpdateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
@@ -1228,6 +1268,7 @@ export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutCertificatesInput = {
@@ -1249,6 +1290,7 @@ export type UserCreateWithoutCertificatesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -1271,6 +1313,7 @@ export type UserUncheckedCreateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -1308,6 +1351,7 @@ export type UserUpdateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -1330,6 +1374,113 @@ export type UserUncheckedUpdateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutLiveCaptureAttemptsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLiveCaptureAttemptsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLiveCaptureAttemptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+}
+
+export type UserUpsertWithoutLiveCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLiveCaptureAttemptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
+}
+
+export type UserUpdateWithoutLiveCaptureAttemptsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLiveCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1344,6 +1495,7 @@ export type UserCountOutputType = {
   otpCodes: number
   removedCredentials: number
   certificates: number
+  liveCaptureAttempts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1353,6 +1505,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   otpCodes?: boolean | UserCountOutputTypeCountOtpCodesArgs
   removedCredentials?: boolean | UserCountOutputTypeCountRemovedCredentialsArgs
   certificates?: boolean | UserCountOutputTypeCountCertificatesArgs
+  liveCaptureAttempts?: boolean | UserCountOutputTypeCountLiveCaptureAttemptsArgs
 }
 
 /**
@@ -1407,6 +1560,13 @@ export type UserCountOutputTypeCountCertificatesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.CertificateWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLiveCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveCaptureAttemptWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1429,6 +1589,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
   removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
+  liveCaptureAttempts?: boolean | Prisma.User$liveCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1491,6 +1652,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
   removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
+  liveCaptureAttempts?: boolean | Prisma.User$liveCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1505,6 +1667,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     otpCodes: Prisma.$OtpCodePayload<ExtArgs>[]
     removedCredentials: Prisma.$RemovedCredentialPayload<ExtArgs>[]
     certificates: Prisma.$CertificatePayload<ExtArgs>[]
+    liveCaptureAttempts: Prisma.$LiveCaptureAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1921,6 +2084,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   otpCodes<T extends Prisma.User$otpCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$otpCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OtpCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   removedCredentials<T extends Prisma.User$removedCredentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$removedCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RemovedCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   certificates<T extends Prisma.User$certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  liveCaptureAttempts<T extends Prisma.User$liveCaptureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$liveCaptureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2493,6 +2657,30 @@ export type User$certificatesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
+}
+
+/**
+ * User.liveCaptureAttempts
+ */
+export type User$liveCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveCaptureAttempt
+   */
+  select?: Prisma.LiveCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveCaptureAttempt
+   */
+  omit?: Prisma.LiveCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.LiveCaptureAttemptWhereInput
+  orderBy?: Prisma.LiveCaptureAttemptOrderByWithRelationInput | Prisma.LiveCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.LiveCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveCaptureAttemptScalarFieldEnum | Prisma.LiveCaptureAttemptScalarFieldEnum[]
 }
 
 /**

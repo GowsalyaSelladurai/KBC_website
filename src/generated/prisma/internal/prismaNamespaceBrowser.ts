@@ -65,7 +65,20 @@ export const ModelName = {
   Payment: 'Payment',
   OtpCode: 'OtpCode',
   RemovedCredential: 'RemovedCredential',
-  Certificate: 'Certificate'
+  Certificate: 'Certificate',
+  InventorySupplier: 'InventorySupplier',
+  InventoryProduct: 'InventoryProduct',
+  InventoryStockMovement: 'InventoryStockMovement',
+  Enquiry: 'Enquiry',
+  LiveCaptureAttempt: 'LiveCaptureAttempt',
+  SalonCustomer: 'SalonCustomer',
+  SalonStaff: 'SalonStaff',
+  SalonService: 'SalonService',
+  Appointment: 'Appointment',
+  AppointmentHistory: 'AppointmentHistory',
+  AppointmentPayment: 'AppointmentPayment',
+  SalonStaffWorkingHour: 'SalonStaffWorkingHour',
+  SalonStaffLeave: 'SalonStaffLeave'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -369,12 +382,247 @@ export const CertificateScalarFieldEnum = {
 export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
 
 
+export const InventorySupplierScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  contact: 'contact',
+  email: 'email',
+  address: 'address',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventorySupplierScalarFieldEnum = (typeof InventorySupplierScalarFieldEnum)[keyof typeof InventorySupplierScalarFieldEnum]
+
+
+export const InventoryProductScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  sku: 'sku',
+  barcode: 'barcode',
+  category: 'category',
+  brand: 'brand',
+  description: 'description',
+  supplierId: 'supplierId',
+  quantity: 'quantity',
+  minimumStock: 'minimumStock',
+  purchasePrice: 'purchasePrice',
+  sellingPrice: 'sellingPrice',
+  manufacturingDate: 'manufacturingDate',
+  expiryDate: 'expiryDate',
+  unit: 'unit',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InventoryProductScalarFieldEnum = (typeof InventoryProductScalarFieldEnum)[keyof typeof InventoryProductScalarFieldEnum]
+
+
+export const InventoryStockMovementScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  type: 'type',
+  quantity: 'quantity',
+  date: 'date',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type InventoryStockMovementScalarFieldEnum = (typeof InventoryStockMovementScalarFieldEnum)[keyof typeof InventoryStockMovementScalarFieldEnum]
+
+
+export const EnquiryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  course: 'course',
+  source: 'source',
+  assigned: 'assigned',
+  status: 'status',
+  date: 'date',
+  followUp: 'followUp',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
+
+
+export const LiveCaptureAttemptScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  studentId: 'studentId',
+  attemptCount: 'attemptCount',
+  mutedTrackSids: 'mutedTrackSids',
+  status: 'status',
+  isPaused: 'isPaused',
+  lastReason: 'lastReason',
+  lastAttemptAt: 'lastAttemptAt',
+  pausedAt: 'pausedAt',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LiveCaptureAttemptScalarFieldEnum = (typeof LiveCaptureAttemptScalarFieldEnum)[keyof typeof LiveCaptureAttemptScalarFieldEnum]
+
+
+export const SalonCustomerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  address: 'address',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalonCustomerScalarFieldEnum = (typeof SalonCustomerScalarFieldEnum)[keyof typeof SalonCustomerScalarFieldEnum]
+
+
+export const SalonStaffScalarFieldEnum = {
+  id: 'id',
+  sourceStaffId: 'sourceStaffId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  designation: 'designation',
+  staffType: 'staffType',
+  department: 'department',
+  status: 'status',
+  salary: 'salary',
+  joiningDate: 'joiningDate',
+  dateOfBirth: 'dateOfBirth',
+  attendance: 'attendance',
+  avatar: 'avatar',
+  experience: 'experience',
+  skills: 'skills',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalonStaffScalarFieldEnum = (typeof SalonStaffScalarFieldEnum)[keyof typeof SalonStaffScalarFieldEnum]
+
+
+export const SalonServiceScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  description: 'description',
+  price: 'price',
+  duration: 'duration',
+  image: 'image',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalonServiceScalarFieldEnum = (typeof SalonServiceScalarFieldEnum)[keyof typeof SalonServiceScalarFieldEnum]
+
+
+export const AppointmentScalarFieldEnum = {
+  id: 'id',
+  appointmentNumber: 'appointmentNumber',
+  customerId: 'customerId',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  staffId: 'staffId',
+  serviceId: 'serviceId',
+  serviceName: 'serviceName',
+  durationMinutes: 'durationMinutes',
+  amount: 'amount',
+  appointmentDate: 'appointmentDate',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  status: 'status',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const AppointmentHistoryScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  action: 'action',
+  oldValues: 'oldValues',
+  newValues: 'newValues',
+  changedBy: 'changedBy',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type AppointmentHistoryScalarFieldEnum = (typeof AppointmentHistoryScalarFieldEnum)[keyof typeof AppointmentHistoryScalarFieldEnum]
+
+
+export const AppointmentPaymentScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  transactionType: 'transactionType',
+  amount: 'amount',
+  paymentMethod: 'paymentMethod',
+  status: 'status',
+  transactionReference: 'transactionReference',
+  notes: 'notes',
+  receivedBy: 'receivedBy',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentPaymentScalarFieldEnum = (typeof AppointmentPaymentScalarFieldEnum)[keyof typeof AppointmentPaymentScalarFieldEnum]
+
+
+export const SalonStaffWorkingHourScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  isWorking: 'isWorking',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalonStaffWorkingHourScalarFieldEnum = (typeof SalonStaffWorkingHourScalarFieldEnum)[keyof typeof SalonStaffWorkingHourScalarFieldEnum]
+
+
+export const SalonStaffLeaveScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  reason: 'reason',
+  status: 'status',
+  approvedBy: 'approvedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalonStaffLeaveScalarFieldEnum = (typeof SalonStaffLeaveScalarFieldEnum)[keyof typeof SalonStaffLeaveScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -391,4 +639,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

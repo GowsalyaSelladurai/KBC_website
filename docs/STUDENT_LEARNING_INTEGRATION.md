@@ -11,19 +11,19 @@
 The student-side module is isolated from authentication, payment, and enrollment tables so it can integrate cleanly once the colleague's module is ready:
 
 - **Public Course Pages**
-  - `src/app/(site)/courses/page.tsx` — Server Component listing `PUBLISHED` courses via Prisma.
-  - `src/app/(site)/courses/[id]/page.tsx` — Server Component displaying course details, `CourseLearningPoint` outcomes, grouped curriculum, `<EnrollButton />`, and `<PublicCurriculumPreview />`.
-  - `src/components/PublicCurriculumPreview.tsx` — Client modal calling the free-preview API.
+  - `src/portals/visitor/pages/courses/page.tsx` — Server Component listing `PUBLISHED` courses via Prisma.
+  - `src/portals/visitor/pages/courses/[id]/page.tsx` — Server Component displaying course details, `CourseLearningPoint` outcomes, grouped curriculum, `<EnrollButton />`, and `<PublicCurriculumPreview />`.
+  - `src/portals/visitor/components/PublicCurriculumPreview.tsx` — Client modal calling the free-preview API.
 - **Student Learning UI**
-  - `src/app/(site)/learn/[courseId]/page.tsx` — Server Component validating `status === "PUBLISHED"` and rendering `<CourseLearningWorkspace />`.
-  - `src/components/learning/CourseLearningWorkspace.tsx` — Client workspace managing progression, lesson selection, playback requests, completion, and navigation.
-  - `src/components/learning/StudentVideoPlayer.tsx` — Renders the server-authorized Bunny embed `<iframe>` with no download links or autoplay.
-  - `src/components/learning/CurriculumSidebar.tsx` — Module/lesson sidebar reflecting backend lock/completion/readiness state.
-  - `src/lib/learning/devStudentSession.ts` — Isolated temporary `studentKey` helper (`localStorage` key `kbc_dev_student_key`, default `"dev-student-kbc"`).
+  - `src/portals/student/pages/learn/[courseId]/page.tsx` — Server Component validating `status === "PUBLISHED"` and rendering `<CourseLearningWorkspace />`.
+  - `src/portals/student/components/learning/CourseLearningWorkspace.tsx` — Client workspace managing progression, lesson selection, playback requests, completion, and navigation.
+  - `src/portals/student/components/learning/StudentVideoPlayer.tsx` — Renders the server-authorized Bunny embed `<iframe>` with no download links or autoplay.
+  - `src/portals/student/components/learning/CurriculumSidebar.tsx` — Module/lesson sidebar reflecting backend lock/completion/readiness state.
+  - `src/shared/services/learning/devStudentSession.ts` — Isolated temporary `studentKey` helper (`localStorage` key `kbc_dev_student_key`, default `"dev-student-kbc"`).
 - **Learning Backend**
-  - `src/lib/learning/accessBoundary.ts` — Centralized `verifyCourseLearningAccess()` boundary and `validateIdentifier()`.
-  - `src/lib/learning/progression.ts` — `getCourseProgression()`, `completeLessonForStudent()` (with `pg_advisory_xact_lock`), and `getLessonPlaybackForStudent()`.
-  - `src/lib/bunny.ts` — Server-side `getBunnyConfig()`, `getBunnyEmbedUrl()`, and `getAuthorizedBunnyPlayback()`.
+  - `src/shared/services/learning/accessBoundary.ts` — Centralized `verifyCourseLearningAccess()` boundary and `validateIdentifier()`.
+  - `src/shared/services/learning/progression.ts` — `getCourseProgression()`, `completeLessonForStudent()` (with `pg_advisory_xact_lock`), and `getLessonPlaybackForStudent()`.
+  - `src/shared/services/bunny.ts` — Server-side `getBunnyConfig()`, `getBunnyEmbedUrl()`, and `getAuthorizedBunnyPlayback()`.
 
 ---
 
@@ -49,7 +49,7 @@ Not implemented (colleague's scope):
 ## 3. Existing API Contracts
 
 ### 3.1 `GET /api/courses/[id]/lessons/[lessonId]/preview`
-- **File:** `src/app/api/courses/[id]/lessons/[lessonId]/preview/route.ts`
+- **File:** `src/portals/visitor/api/courses/[id]/lessons/[lessonId]/preview/route.ts`
 - **Auth:** Public (no `studentKey` required).
 - **Checks:** Course `status === "PUBLISHED"`, lesson belongs to course, `lesson.isPreview === true`, `lesson.videoStatus === "READY"`, non-empty `lesson.bunnyVideoId`.
 - **Responses:**
@@ -59,7 +59,7 @@ Not implemented (colleague's scope):
   - `409`: `{ error: "Preview video is not ready" }`
 
 ### 3.2 `GET /api/learning/courses/[id]/progress`
-- **File:** `src/app/api/learning/courses/[id]/progress/route.ts`
+- **File:** `src/portals/student/api/learning/courses/[id]/progress/route.ts`
 - **Query Params:** `studentKey` *(temporary development field; will be removed during integration)*.
 - **Responses:**
   - `200`: `{ courseId, courseTitle, studentKey, modules, currentUnlockableLesson, summary, accessMode }`
@@ -67,14 +67,14 @@ Not implemented (colleague's scope):
   - `404`: `{ error, reason: "COURSE_UNAVAILABLE" }`
 
 ### 3.3 `GET /api/learning/courses/[id]/next-lesson`
-- **File:** `src/app/api/learning/courses/[id]/next-lesson/route.ts`
+- **File:** `src/portals/student/api/learning/courses/[id]/next-lesson/route.ts`
 - **Query Params:** `studentKey` *(temporary development field)*.
 - **Responses:**
   - `200`: `{ courseId, courseTitle, studentKey, nextLesson, summary, accessMode }`
   - `400` / `404`: Same boundary errors as `progress`.
 
 ### 3.4 `POST /api/learning/courses/[id]/lessons/[lessonId]/complete`
-- **File:** `src/app/api/learning/courses/[id]/lessons/[lessonId]/complete/route.ts`
+- **File:** `src/portals/student/api/learning/courses/[id]/lessons/[lessonId]/complete/route.ts`
 - **Body:** `{ studentKey: string }` *(temporary development field; client video IDs or embed URLs are ignored)*.
 - **Responses:**
   - `200`: `{ alreadyCompleted: boolean, completedLesson, nextUnlockableLesson, summary, accessMode }`
@@ -84,7 +84,7 @@ Not implemented (colleague's scope):
   - `409`: Lesson video not `READY` or missing `bunnyVideoId`.
 
 ### 3.5 `GET /api/learning/courses/[id]/lessons/[lessonId]/playback`
-- **File:** `src/app/api/learning/courses/[id]/lessons/[lessonId]/playback/route.ts`
+- **File:** `src/portals/student/api/learning/courses/[id]/lessons/[lessonId]/playback/route.ts`
 - **Query Params:** `studentKey` *(temporary development field)*.
 - **Responses:**
   - `200`: `{ courseId, courseTitle, studentKey, lesson, playback: { embedUrl, tokenProtected, expiresAt, securityNote }, accessMode }`
@@ -99,7 +99,7 @@ Not implemented (colleague's scope):
 
 ## 4. Current Development Identity Mechanism
 
-- `src/lib/learning/devStudentSession.ts` exports `getDevStudentKey()`, which reads/persists `"dev-student-kbc"` in `window.localStorage` under `kbc_dev_student_key`.
+- `src/shared/services/learning/devStudentSession.ts` exports `getDevStudentKey()`, which reads/persists `"dev-student-kbc"` in `window.localStorage` under `kbc_dev_student_key`.
 - All four learning APIs currently accept `studentKey` from the request (`searchParams` or JSON body) and validate only its string format (`^[A-Za-z0-9._:@-]+$`, length `1..128`).
 - **Warning:** `studentKey` is **not authenticated**. Any caller can pass an arbitrary `studentKey` in development mode.
 
@@ -112,14 +112,14 @@ When integrating the colleague's authentication module:
 1. **Derive identity server-side:** Read the authenticated student/user ID from the server session/JWT inside `verifyCourseLearningAccess()` (or pass `NextRequest` / server session context into it).
 2. **Stop trusting client `studentKey`:**
    - Remove `studentKey` query parameters and body fields from `CourseLearningWorkspace.tsx` and the 4 learning API routes.
-   - Delete or replace `src/lib/learning/devStudentSession.ts`.
+   - Delete or replace `src/shared/services/learning/devStudentSession.ts`.
 3. **Unauthenticated requests:** Return `401` with `{ error: "Authentication required.", reason: "UNAUTHENTICATED" }`.
 
 ---
 
 ## 6. Enrollment & Payment Verification Contract
 
-`src/lib/learning/accessBoundary.ts` already defines `AccessDenialReason`:
+`src/shared/services/learning/accessBoundary.ts` already defines `AccessDenialReason`:
 - `"UNAUTHENTICATED"` → HTTP `401`
 - `"NOT_ENROLLED"` → HTTP `403`
 - `"PAYMENT_REQUIRED"` → HTTP `403`
@@ -134,7 +134,7 @@ Inside `verifyCourseLearningAccess()`:
    - Must exist (`NOT_ENROLLED`), be active (`ENROLLMENT_CANCELLED` / `ENROLLMENT_EXPIRED`), and have confirmed payment where `Course.price > 0` (`PAYMENT_REQUIRED`).
 4. Return `{ allowed: true, mode: "authenticated-enrolled", studentKey: authenticatedStudentId, courseId, warning: "" }`.
 
-Also add the same server-side enrollment check to `src/app/(site)/learn/[courseId]/page.tsx` so unauthenticated or unenrolled users are redirected or shown an enrollment-required view before rendering `<CourseLearningWorkspace />`.
+Also add the same server-side enrollment check to `src/portals/student/pages/learn/[courseId]/page.tsx` so unauthenticated or unenrolled users are redirected or shown an enrollment-required view before rendering `<CourseLearningWorkspace />`.
 
 ---
 
@@ -182,12 +182,12 @@ From the colleague's module, we need:
 
 ## 11. Recommended Integration Sequence
 
-1. Plug colleague's auth + enrollment check into `verifyCourseLearningAccess()` in `src/lib/learning/accessBoundary.ts`.
+1. Plug colleague's auth + enrollment check into `verifyCourseLearningAccess()` in `src/shared/services/learning/accessBoundary.ts`.
 2. Update `progress`, `next-lesson`, `complete`, and `playback` routes to read student identity from the verified access result instead of `studentKey` request params/body.
-3. Add server-side auth/enrollment guard to `src/app/(site)/learn/[courseId]/page.tsx` and remove `devStudentSession.ts` / `studentKey` params from `CourseLearningWorkspace.tsx`.
+3. Add server-side auth/enrollment guard to `src/portals/student/pages/learn/[courseId]/page.tsx` and remove `devStudentSession.ts` / `studentKey` params from `CourseLearningWorkspace.tsx`.
 4. Link colleague's `/student` dashboard "Continue Learning" action to `/learn/[courseId]` (and retire/redirect the `/watch/[id]` placeholder).
 5. Wire `<EnrollButton />` to colleague's payment/enrollment flow.
-6. Enable Bunny Stream Token Authentication in `src/lib/bunny.ts`.
+6. Enable Bunny Stream Token Authentication in `src/shared/services/bunny.ts`.
 
 ---
 
@@ -198,7 +198,7 @@ From the colleague's module, we need:
 | **High** | **Unauthenticated `studentKey` if not removed** | Leaving `studentKey` query/body params active after launch would allow spoofing. Remove client `studentKey` inputs in all 4 learning routes during integration. |
 | **High** | **Missing Bunny Token Authentication** | Without `BUNNY_STREAM_TOKEN_SECURITY_KEY`, embed URLs are unsigned (`tokenProtected: false`). Enable Bunny Token Auth before production. |
 | **Medium** | **API error format differences** | Learning APIs return `{ error, reason? }`, while older admin routes return `{ message, errors? }`. Align client error handling if colleague's auth wrapper uses a different error shape. |
-| **Medium** | **Route conflict (`/watch/[id]` vs `/learn/[courseId]`)** | `src/app/(site)/watch/[id]/page.tsx` is a placeholder ("No active enrollment found"). Decide whether `/student` links to `/learn/[courseId]` or `/watch/[id]` redirects. |
+| **Medium** | **Route conflict (`/watch/[id]` vs `/learn/[courseId]`)** | `src/portals/student/pages/watch/[id]/page.tsx` is a placeholder ("No active enrollment found"). Decide whether `/student` links to `/learn/[courseId]` or `/watch/[id]` redirects. |
 | **Medium** | **Unpublished / modified courses after enrollment** | If an admin unpublishes a course or changes a lesson to `PROCESSING`, `loadOrderedPublishedCourse()` returns `404` or `VIDEO_NOT_READY`. Existing `LessonProgress` rows remain preserved. |
 | **Low** | **Cross-course constraint in code only** | `LessonProgress` enforces `courseId` matching `Lesson.module.courseId` in application code rather than a composite DB FK. |
 | **Low** | **Broken initial migration on shadow DB** | `20261124100044_init_courses/migration.sql` has a pre-existing syntax error on line 1; use `prisma migrate diff` + `prisma migrate deploy` or `prisma/bootstrap_clean_db.sql` for fresh DBs. |

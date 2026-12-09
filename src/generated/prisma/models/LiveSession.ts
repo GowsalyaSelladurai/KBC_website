@@ -283,6 +283,7 @@ export type LiveSessionWhereInput = {
   series?: Prisma.XOR<Prisma.LiveClassSeriesNullableScalarRelationFilter, Prisma.LiveClassSeriesWhereInput> | null
   recordings?: Prisma.LiveRecordingListRelationFilter
   attendance?: Prisma.LiveAttendanceListRelationFilter
+  captureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }
 
 export type LiveSessionOrderByWithRelationInput = {
@@ -301,6 +302,7 @@ export type LiveSessionOrderByWithRelationInput = {
   series?: Prisma.LiveClassSeriesOrderByWithRelationInput
   recordings?: Prisma.LiveRecordingOrderByRelationAggregateInput
   attendance?: Prisma.LiveAttendanceOrderByRelationAggregateInput
+  captureAttempts?: Prisma.LiveCaptureAttemptOrderByRelationAggregateInput
 }
 
 export type LiveSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -322,6 +324,7 @@ export type LiveSessionWhereUniqueInput = Prisma.AtLeast<{
   series?: Prisma.XOR<Prisma.LiveClassSeriesNullableScalarRelationFilter, Prisma.LiveClassSeriesWhereInput> | null
   recordings?: Prisma.LiveRecordingListRelationFilter
   attendance?: Prisma.LiveAttendanceListRelationFilter
+  captureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }, "id" | "publicId" | "roomName">
 
 export type LiveSessionOrderByWithAggregationInput = {
@@ -376,6 +379,7 @@ export type LiveSessionCreateInput = {
   series?: Prisma.LiveClassSeriesCreateNestedOneWithoutSessionsInput
   recordings?: Prisma.LiveRecordingCreateNestedManyWithoutSessionInput
   attendance?: Prisma.LiveAttendanceCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionUncheckedCreateInput = {
@@ -393,6 +397,7 @@ export type LiveSessionUncheckedCreateInput = {
   updatedAt?: Date | string
   recordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutSessionInput
   attendance?: Prisma.LiveAttendanceUncheckedCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionUpdateInput = {
@@ -409,6 +414,7 @@ export type LiveSessionUpdateInput = {
   series?: Prisma.LiveClassSeriesUpdateOneWithoutSessionsNestedInput
   recordings?: Prisma.LiveRecordingUpdateManyWithoutSessionNestedInput
   attendance?: Prisma.LiveAttendanceUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionUncheckedUpdateInput = {
@@ -426,6 +432,7 @@ export type LiveSessionUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutSessionNestedInput
   attendance?: Prisma.LiveAttendanceUncheckedUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionCreateManyInput = {
@@ -543,6 +550,11 @@ export type LiveSessionNullableScalarRelationFilter = {
   isNot?: Prisma.LiveSessionWhereInput | null
 }
 
+export type LiveSessionScalarRelationFilter = {
+  is?: Prisma.LiveSessionWhereInput
+  isNot?: Prisma.LiveSessionWhereInput
+}
+
 export type LiveSessionCreateNestedManyWithoutSeriesInput = {
   create?: Prisma.XOR<Prisma.LiveSessionCreateWithoutSeriesInput, Prisma.LiveSessionUncheckedCreateWithoutSeriesInput> | Prisma.LiveSessionCreateWithoutSeriesInput[] | Prisma.LiveSessionUncheckedCreateWithoutSeriesInput[]
   connectOrCreate?: Prisma.LiveSessionCreateOrConnectWithoutSeriesInput | Prisma.LiveSessionCreateOrConnectWithoutSeriesInput[]
@@ -621,6 +633,20 @@ export type LiveSessionUpdateOneWithoutAttendanceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LiveSessionUpdateToOneWithWhereWithoutAttendanceInput, Prisma.LiveSessionUpdateWithoutAttendanceInput>, Prisma.LiveSessionUncheckedUpdateWithoutAttendanceInput>
 }
 
+export type LiveSessionCreateNestedOneWithoutCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.LiveSessionCreateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedCreateWithoutCaptureAttemptsInput>
+  connectOrCreate?: Prisma.LiveSessionCreateOrConnectWithoutCaptureAttemptsInput
+  connect?: Prisma.LiveSessionWhereUniqueInput
+}
+
+export type LiveSessionUpdateOneRequiredWithoutCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.LiveSessionCreateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedCreateWithoutCaptureAttemptsInput>
+  connectOrCreate?: Prisma.LiveSessionCreateOrConnectWithoutCaptureAttemptsInput
+  upsert?: Prisma.LiveSessionUpsertWithoutCaptureAttemptsInput
+  connect?: Prisma.LiveSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LiveSessionUpdateToOneWithWhereWithoutCaptureAttemptsInput, Prisma.LiveSessionUpdateWithoutCaptureAttemptsInput>, Prisma.LiveSessionUncheckedUpdateWithoutCaptureAttemptsInput>
+}
+
 export type LiveSessionCreateWithoutSeriesInput = {
   publicId?: string
   title: string
@@ -634,6 +660,7 @@ export type LiveSessionCreateWithoutSeriesInput = {
   updatedAt?: Date | string
   recordings?: Prisma.LiveRecordingCreateNestedManyWithoutSessionInput
   attendance?: Prisma.LiveAttendanceCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionUncheckedCreateWithoutSeriesInput = {
@@ -650,6 +677,7 @@ export type LiveSessionUncheckedCreateWithoutSeriesInput = {
   updatedAt?: Date | string
   recordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutSessionInput
   attendance?: Prisma.LiveAttendanceUncheckedCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionCreateOrConnectWithoutSeriesInput = {
@@ -709,6 +737,7 @@ export type LiveSessionCreateWithoutRecordingsInput = {
   updatedAt?: Date | string
   series?: Prisma.LiveClassSeriesCreateNestedOneWithoutSessionsInput
   attendance?: Prisma.LiveAttendanceCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionUncheckedCreateWithoutRecordingsInput = {
@@ -725,6 +754,7 @@ export type LiveSessionUncheckedCreateWithoutRecordingsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   attendance?: Prisma.LiveAttendanceUncheckedCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionCreateOrConnectWithoutRecordingsInput = {
@@ -756,6 +786,7 @@ export type LiveSessionUpdateWithoutRecordingsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   series?: Prisma.LiveClassSeriesUpdateOneWithoutSessionsNestedInput
   attendance?: Prisma.LiveAttendanceUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionUncheckedUpdateWithoutRecordingsInput = {
@@ -772,6 +803,7 @@ export type LiveSessionUncheckedUpdateWithoutRecordingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attendance?: Prisma.LiveAttendanceUncheckedUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionCreateWithoutAttendanceInput = {
@@ -787,6 +819,7 @@ export type LiveSessionCreateWithoutAttendanceInput = {
   updatedAt?: Date | string
   series?: Prisma.LiveClassSeriesCreateNestedOneWithoutSessionsInput
   recordings?: Prisma.LiveRecordingCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionUncheckedCreateWithoutAttendanceInput = {
@@ -803,6 +836,7 @@ export type LiveSessionUncheckedCreateWithoutAttendanceInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   recordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutSessionInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type LiveSessionCreateOrConnectWithoutAttendanceInput = {
@@ -834,6 +868,7 @@ export type LiveSessionUpdateWithoutAttendanceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   series?: Prisma.LiveClassSeriesUpdateOneWithoutSessionsNestedInput
   recordings?: Prisma.LiveRecordingUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionUncheckedUpdateWithoutAttendanceInput = {
@@ -850,6 +885,89 @@ export type LiveSessionUncheckedUpdateWithoutAttendanceInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type LiveSessionCreateWithoutCaptureAttemptsInput = {
+  publicId?: string
+  title: string
+  scheduledAt: Date | string
+  durationMinutes: number
+  roomName: string
+  status?: $Enums.LiveSessionStatus
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  series?: Prisma.LiveClassSeriesCreateNestedOneWithoutSessionsInput
+  recordings?: Prisma.LiveRecordingCreateNestedManyWithoutSessionInput
+  attendance?: Prisma.LiveAttendanceCreateNestedManyWithoutSessionInput
+}
+
+export type LiveSessionUncheckedCreateWithoutCaptureAttemptsInput = {
+  id?: number
+  publicId?: string
+  seriesId?: number | null
+  title: string
+  scheduledAt: Date | string
+  durationMinutes: number
+  roomName: string
+  status?: $Enums.LiveSessionStatus
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutSessionInput
+  attendance?: Prisma.LiveAttendanceUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type LiveSessionCreateOrConnectWithoutCaptureAttemptsInput = {
+  where: Prisma.LiveSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.LiveSessionCreateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedCreateWithoutCaptureAttemptsInput>
+}
+
+export type LiveSessionUpsertWithoutCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.LiveSessionUpdateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedUpdateWithoutCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.LiveSessionCreateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedCreateWithoutCaptureAttemptsInput>
+  where?: Prisma.LiveSessionWhereInput
+}
+
+export type LiveSessionUpdateToOneWithWhereWithoutCaptureAttemptsInput = {
+  where?: Prisma.LiveSessionWhereInput
+  data: Prisma.XOR<Prisma.LiveSessionUpdateWithoutCaptureAttemptsInput, Prisma.LiveSessionUncheckedUpdateWithoutCaptureAttemptsInput>
+}
+
+export type LiveSessionUpdateWithoutCaptureAttemptsInput = {
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  roomName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLiveSessionStatusFieldUpdateOperationsInput | $Enums.LiveSessionStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  series?: Prisma.LiveClassSeriesUpdateOneWithoutSessionsNestedInput
+  recordings?: Prisma.LiveRecordingUpdateManyWithoutSessionNestedInput
+  attendance?: Prisma.LiveAttendanceUpdateManyWithoutSessionNestedInput
+}
+
+export type LiveSessionUncheckedUpdateWithoutCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  seriesId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  roomName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumLiveSessionStatusFieldUpdateOperationsInput | $Enums.LiveSessionStatus
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutSessionNestedInput
+  attendance?: Prisma.LiveAttendanceUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionCreateManySeriesInput = {
@@ -879,6 +997,7 @@ export type LiveSessionUpdateWithoutSeriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordings?: Prisma.LiveRecordingUpdateManyWithoutSessionNestedInput
   attendance?: Prisma.LiveAttendanceUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionUncheckedUpdateWithoutSeriesInput = {
@@ -895,6 +1014,7 @@ export type LiveSessionUncheckedUpdateWithoutSeriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutSessionNestedInput
   attendance?: Prisma.LiveAttendanceUncheckedUpdateManyWithoutSessionNestedInput
+  captureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type LiveSessionUncheckedUpdateManyWithoutSeriesInput = {
@@ -919,11 +1039,13 @@ export type LiveSessionUncheckedUpdateManyWithoutSeriesInput = {
 export type LiveSessionCountOutputType = {
   recordings: number
   attendance: number
+  captureAttempts: number
 }
 
 export type LiveSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   recordings?: boolean | LiveSessionCountOutputTypeCountRecordingsArgs
   attendance?: boolean | LiveSessionCountOutputTypeCountAttendanceArgs
+  captureAttempts?: boolean | LiveSessionCountOutputTypeCountCaptureAttemptsArgs
 }
 
 /**
@@ -950,6 +1072,13 @@ export type LiveSessionCountOutputTypeCountAttendanceArgs<ExtArgs extends runtim
   where?: Prisma.LiveAttendanceWhereInput
 }
 
+/**
+ * LiveSessionCountOutputType without action
+ */
+export type LiveSessionCountOutputTypeCountCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveCaptureAttemptWhereInput
+}
+
 
 export type LiveSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -967,6 +1096,7 @@ export type LiveSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   series?: boolean | Prisma.LiveSession$seriesArgs<ExtArgs>
   recordings?: boolean | Prisma.LiveSession$recordingsArgs<ExtArgs>
   attendance?: boolean | Prisma.LiveSession$attendanceArgs<ExtArgs>
+  captureAttempts?: boolean | Prisma.LiveSession$captureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.LiveSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["liveSession"]>
 
@@ -1022,6 +1152,7 @@ export type LiveSessionInclude<ExtArgs extends runtime.Types.Extensions.Internal
   series?: boolean | Prisma.LiveSession$seriesArgs<ExtArgs>
   recordings?: boolean | Prisma.LiveSession$recordingsArgs<ExtArgs>
   attendance?: boolean | Prisma.LiveSession$attendanceArgs<ExtArgs>
+  captureAttempts?: boolean | Prisma.LiveSession$captureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.LiveSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LiveSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1037,6 +1168,7 @@ export type $LiveSessionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     series: Prisma.$LiveClassSeriesPayload<ExtArgs> | null
     recordings: Prisma.$LiveRecordingPayload<ExtArgs>[]
     attendance: Prisma.$LiveAttendancePayload<ExtArgs>[]
+    captureAttempts: Prisma.$LiveCaptureAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1448,6 +1580,7 @@ export interface Prisma__LiveSessionClient<T, Null = never, ExtArgs extends runt
   series<T extends Prisma.LiveSession$seriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveSession$seriesArgs<ExtArgs>>): Prisma.Prisma__LiveClassSeriesClient<runtime.Types.Result.GetResult<Prisma.$LiveClassSeriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recordings<T extends Prisma.LiveSession$recordingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveSession$recordingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveRecordingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendance<T extends Prisma.LiveSession$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveSession$attendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  captureAttempts<T extends Prisma.LiveSession$captureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveSession$captureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1949,6 +2082,30 @@ export type LiveSession$attendanceArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.LiveAttendanceScalarFieldEnum | Prisma.LiveAttendanceScalarFieldEnum[]
+}
+
+/**
+ * LiveSession.captureAttempts
+ */
+export type LiveSession$captureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveCaptureAttempt
+   */
+  select?: Prisma.LiveCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveCaptureAttempt
+   */
+  omit?: Prisma.LiveCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.LiveCaptureAttemptWhereInput
+  orderBy?: Prisma.LiveCaptureAttemptOrderByWithRelationInput | Prisma.LiveCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.LiveCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveCaptureAttemptScalarFieldEnum | Prisma.LiveCaptureAttemptScalarFieldEnum[]
 }
 
 /**

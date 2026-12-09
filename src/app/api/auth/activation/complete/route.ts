@@ -1,3 +1,2 @@
-import { route, ok } from "@/lib/api";
-import { completeSchema, completeActivation } from "@/modules/auth";
-export const POST = route(async (req) => { const b = completeSchema.parse(await req.json()); await completeActivation(b.setupToken, b.password); return ok({ ok: true }); });
+// Route entry only — the implementation lives in shared/api/auth/activation/complete/route.ts
+export { POST } from "@/shared/api/auth/activation/complete/route";

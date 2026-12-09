@@ -1,3 +1,2 @@
-import { route, ok } from "@/lib/api";
-import { failSchema, markPaymentFailed } from "@/modules/enrollment";
-export const POST = route(async (req) => { const b = failSchema.parse(await req.json()); await markPaymentFailed(b.paymentId, b.reason); return ok({ ok: true }); });
+// Route entry only — the implementation lives in portals/visitor/api/enroll/fail/route.ts
+export { POST } from "@/portals/visitor/api/enroll/fail/route";

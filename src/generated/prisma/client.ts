@@ -129,3 +129,68 @@ export type RemovedCredential = Prisma.RemovedCredentialModel
  * 
  */
 export type Certificate = Prisma.CertificateModel
+/**
+ * Model InventorySupplier
+ * 
+ */
+export type InventorySupplier = Prisma.InventorySupplierModel
+/**
+ * Model InventoryProduct
+ * 
+ */
+export type InventoryProduct = Prisma.InventoryProductModel
+/**
+ * Model InventoryStockMovement
+ * 
+ */
+export type InventoryStockMovement = Prisma.InventoryStockMovementModel
+/**
+ * Model Enquiry
+ * 
+ */
+export type Enquiry = Prisma.EnquiryModel
+/**
+ * Model LiveCaptureAttempt
+ * 
+ */
+export type LiveCaptureAttempt = Prisma.LiveCaptureAttemptModel
+/**
+ * Model SalonCustomer
+ * 
+ */
+export type SalonCustomer = Prisma.SalonCustomerModel
+/**
+ * Model SalonStaff
+ * 
+ */
+export type SalonStaff = Prisma.SalonStaffModel
+/**
+ * Model SalonService
+ * 
+ */
+export type SalonService = Prisma.SalonServiceModel
+/**
+ * Model Appointment
+ * 
+ */
+export type Appointment = Prisma.AppointmentModel
+/**
+ * Model AppointmentHistory
+ * 
+ */
+export type AppointmentHistory = Prisma.AppointmentHistoryModel
+/**
+ * Model AppointmentPayment
+ * 
+ */
+export type AppointmentPayment = Prisma.AppointmentPaymentModel
+/**
+ * Model SalonStaffWorkingHour
+ * 
+ */
+export type SalonStaffWorkingHour = Prisma.SalonStaffWorkingHourModel
+/**
+ * Model SalonStaffLeave
+ * 
+ */
+export type SalonStaffLeave = Prisma.SalonStaffLeaveModel
