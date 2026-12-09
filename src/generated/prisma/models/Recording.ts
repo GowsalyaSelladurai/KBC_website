@@ -240,8 +240,8 @@ export type RecordingWhereInput = {
   courseId?: Prisma.IntNullableFilter<"Recording"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Recording"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Recording"> | Date | string
-  liveClass?: Prisma.XOR<Prisma.LiveClassNullableScalarRelationFilter, Prisma.LiveClassWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  liveClass?: Prisma.XOR<Prisma.LiveClassNullableScalarRelationFilter, Prisma.LiveClassWhereInput> | null
 }
 
 export type RecordingOrderByWithRelationInput = {
@@ -252,8 +252,8 @@ export type RecordingOrderByWithRelationInput = {
   courseId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  liveClass?: Prisma.LiveClassOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
+  liveClass?: Prisma.LiveClassOrderByWithRelationInput
 }
 
 export type RecordingWhereUniqueInput = Prisma.AtLeast<{
@@ -267,8 +267,8 @@ export type RecordingWhereUniqueInput = Prisma.AtLeast<{
   courseId?: Prisma.IntNullableFilter<"Recording"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Recording"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Recording"> | Date | string
-  liveClass?: Prisma.XOR<Prisma.LiveClassNullableScalarRelationFilter, Prisma.LiveClassWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  liveClass?: Prisma.XOR<Prisma.LiveClassNullableScalarRelationFilter, Prisma.LiveClassWhereInput> | null
 }, "id">
 
 export type RecordingOrderByWithAggregationInput = {
@@ -304,8 +304,8 @@ export type RecordingCreateInput = {
   videoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  liveClass?: Prisma.LiveClassCreateNestedOneWithoutRecordingsInput
   course?: Prisma.CourseCreateNestedOneWithoutRecordingsInput
+  liveClass?: Prisma.LiveClassCreateNestedOneWithoutRecordingsInput
 }
 
 export type RecordingUncheckedCreateInput = {
@@ -323,8 +323,8 @@ export type RecordingUpdateInput = {
   videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  liveClass?: Prisma.LiveClassUpdateOneWithoutRecordingsNestedInput
   course?: Prisma.CourseUpdateOneWithoutRecordingsNestedInput
+  liveClass?: Prisma.LiveClassUpdateOneWithoutRecordingsNestedInput
 }
 
 export type RecordingUncheckedUpdateInput = {
@@ -679,8 +679,8 @@ export type RecordingSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   courseId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }, ExtArgs["result"]["recording"]>
 
 export type RecordingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -691,8 +691,8 @@ export type RecordingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   courseId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }, ExtArgs["result"]["recording"]>
 
 export type RecordingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -703,8 +703,8 @@ export type RecordingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   courseId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }, ExtArgs["result"]["recording"]>
 
 export type RecordingSelectScalar = {
@@ -719,23 +719,23 @@ export type RecordingSelectScalar = {
 
 export type RecordingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "liveClassId" | "title" | "videoUrl" | "courseId" | "createdAt" | "updatedAt", ExtArgs["result"]["recording"]>
 export type RecordingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }
 export type RecordingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }
 export type RecordingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
   course?: boolean | Prisma.Recording$courseArgs<ExtArgs>
+  liveClass?: boolean | Prisma.Recording$liveClassArgs<ExtArgs>
 }
 
 export type $RecordingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Recording"
   objects: {
-    liveClass: Prisma.$LiveClassPayload<ExtArgs> | null
     course: Prisma.$CoursePayload<ExtArgs> | null
+    liveClass: Prisma.$LiveClassPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1139,8 +1139,8 @@ readonly fields: RecordingFieldRefs;
  */
 export interface Prisma__RecordingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  liveClass<T extends Prisma.Recording$liveClassArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Recording$liveClassArgs<ExtArgs>>): Prisma.Prisma__LiveClassClient<runtime.Types.Result.GetResult<Prisma.$LiveClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   course<T extends Prisma.Recording$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Recording$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  liveClass<T extends Prisma.Recording$liveClassArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Recording$liveClassArgs<ExtArgs>>): Prisma.Prisma__LiveClassClient<runtime.Types.Result.GetResult<Prisma.$LiveClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1573,25 +1573,6 @@ export type RecordingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Recording.liveClass
- */
-export type Recording$liveClassArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the LiveClass
-   */
-  select?: Prisma.LiveClassSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the LiveClass
-   */
-  omit?: Prisma.LiveClassOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LiveClassInclude<ExtArgs> | null
-  where?: Prisma.LiveClassWhereInput
-}
-
-/**
  * Recording.course
  */
 export type Recording$courseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1608,6 +1589,25 @@ export type Recording$courseArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.CourseInclude<ExtArgs> | null
   where?: Prisma.CourseWhereInput
+}
+
+/**
+ * Recording.liveClass
+ */
+export type Recording$liveClassArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveClass
+   */
+  select?: Prisma.LiveClassSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveClass
+   */
+  omit?: Prisma.LiveClassOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveClassInclude<ExtArgs> | null
+  where?: Prisma.LiveClassWhereInput
 }
 
 /**

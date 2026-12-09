@@ -136,8 +136,8 @@ export type LiveRecordingVisibility = (typeof LiveRecordingVisibility)[keyof typ
 
 export const LiveRecordingProvider = {
   LIVEKIT_EGRESS: 'LIVEKIT_EGRESS',
-  BUNNY_STREAM: 'BUNNY_STREAM',
-  OTHER: 'OTHER'
+  OTHER: 'OTHER',
+  BUNNY_STREAM: 'BUNNY_STREAM'
 } as const
 
 export type LiveRecordingProvider = (typeof LiveRecordingProvider)[keyof typeof LiveRecordingProvider]

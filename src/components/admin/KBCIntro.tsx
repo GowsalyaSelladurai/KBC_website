@@ -50,7 +50,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
     ];
  
     const logo = new Image();
-    logo.src = "/kavyas-logo.png";
+    logo.src = "/api/public/academy-logo";
  
     const resizeCanvas = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -349,7 +349,7 @@ export default function KBCIntro({ onComplete }: KBCIntroProps) {
         <div className="kbc-logo-aura" />
  
         <img
-          src="/kavyas-logo.png"
+          src="/api/public/academy-logo"
           alt="Kavyas Beauty Centre"
           className="kbc-assembled-logo"
           fetchPriority="high"

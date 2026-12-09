@@ -23,9 +23,8 @@ function detectImageType(buffer: Buffer): string | null {
   // PNG
   if (
     buffer.length >= 8 &&
-    buffer.subarray(0, 8).equals(
-      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
-    )
+buffer.readUInt32BE(0) === 0x89504e47 &&
+buffer.readUInt32BE(4) === 0x0d0a1a0a
   ) {
     return "png";
   }
@@ -93,7 +92,7 @@ export async function POST(request: NextRequest) {
     const fileName = `${randomUUID()}.${detectedType}`;
     const filePath = path.join(uploadDirectory, fileName);
 
-    await writeFile(filePath, buffer);
+   await writeFile(filePath, new Uint8Array(buffer));
 
     const imageUrl = `/uploads/courses/${fileName}`;
 

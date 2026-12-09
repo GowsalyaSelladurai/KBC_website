@@ -56,7 +56,7 @@ export default function AdminSidebar({
         <div className="flex h-24 shrink-0 items-center justify-between border-b border-white/10 px-4">
           <div className="flex items-center gap-3">
             <img
-              src="/kavyas-logo.png"
+              src="/api/public/academy-logo"
               alt="Kavyas Beauty Centre Logo"
               className="h-14 w-14 shrink-0 rounded-full border border-[#EFE8A8]/60 object-cover shadow-[0_0_15px_rgba(239,232,168,0.2)]"
             />

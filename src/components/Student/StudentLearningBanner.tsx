@@ -109,7 +109,7 @@ export default function StudentLearningBanner({
           <div className="relative h-[60px] w-[60px] shrink-0 overflow-hidden rounded-full border-2 border-[#C9A45C] bg-black shadow-[0_0_20px_rgba(201,164,92,0.3)]">
 
             <Image
-              src="/kavyas-logo.png"
+              src="/api/public/academy-logo"
               alt="Kavyas Beauty Centre"
               fill
               sizes="60px"

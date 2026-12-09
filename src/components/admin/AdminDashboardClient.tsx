@@ -81,7 +81,7 @@ export default function AdminDashboardClient({
     "checking",
   );
 
-    const introInitialized = useRef(false);
+  const introInitialized = useRef(false);
 
   // EXISTING DASHBOARD STATES
   const [modal, setModal] = useState<ModalType>(null);
@@ -297,7 +297,7 @@ export default function AdminDashboardClient({
           <div className="kbc-emblem-orbit kbc-orbit-three" />
 
           <div className="kbc-emblem-inner">
-            <img src="/kavyas-logo.png" alt="" className="kbc-owner-logo" />
+           <img src="/api/public/academy-logo" alt="" className="kbc-owner-logo" />
           </div>
 
           <span className="kbc-emblem-particle particle-one" />
@@ -343,7 +343,7 @@ export default function AdminDashboardClient({
           intensity="medium"
         >
           <div className={styles.statHead}>
-            Today's Income <span>Γé╣</span>
+            Today&apos;s Income <span>Γé╣</span>
           </div>
           <div className={styles.statValue}>Γé╣12,500</div>
           <div className={styles.sub}>Across academy & salon</div>
@@ -372,7 +372,7 @@ export default function AdminDashboardClient({
             Appointments <span>Γûª</span>
           </div>
           <div className={styles.statValue}>18</div>
-          <div className={styles.sub}>Today's bookings</div>
+          <div className={styles.sub}>Today&apos;s bookings</div>
         </GoldenFireCard>
       </section>
 
@@ -455,7 +455,7 @@ export default function AdminDashboardClient({
           intensity="medium"
         >
           <div className={styles.cardTitle}>
-            <h2>Today's appointments</h2>
+            <h2>Today&apos;s appointments</h2>
 
             <button
               className={styles.secondaryButton}
@@ -620,7 +620,7 @@ export default function AdminDashboardClient({
         >
           <strong>Notifications</strong>
           <p>You have 7 pending enrollments.</p>
-          <p>Today's appointments: 18 bookings.</p>
+          <p>Today&apos;s appointments: 18 bookings.</p>
 
           <button onClick={() => setNotificationsOpen(false)}>Close</button>
         </GoldenFireCard>

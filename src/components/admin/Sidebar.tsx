@@ -84,7 +84,7 @@ export default function Sidebar({
         >
           <div className="mb-2 flex h-12 w-24 items-center justify-center">
             <img
-              src="/KBC logo.png"
+              src="/api/public/academy-logo"
               alt="KBC Salon Academy"
               className="h-full w-full object-contain"
             />

@@ -30,7 +30,7 @@ export default function CertificateTemplate({
 
           <div className={styles.logoBox}>
             <Image
-              src="/KBC%20logo.png"
+              src="/api/public/academy-logo"
               alt="KBC Salon Academy logo"
               width={200}
               height={130}

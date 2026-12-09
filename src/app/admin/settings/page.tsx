@@ -369,10 +369,31 @@ export default function SettingsPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [logoPreview, setLogoPreview] = useState("");
+  const [logoChanged, setLogoChanged] = useState(false);
 
   useEffect(() => {
     setSettings(loadSettings());
     setLoaded(true);
+
+    async function loadAcademyLogo() {
+      try {
+        const response = await fetch("/api/admin/settings", {
+          method: "GET",
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const result = await response.json();
+        if (typeof result.logoUrl === "string") {
+          setLogoPreview(result.logoUrl);
+        }
+      } catch {
+        // Keep the existing fallback if the saved logo cannot be loaded.
+      }
+    }
+
+    void loadAcademyLogo();
   }, []);
 
   useEffect(() => {
@@ -395,8 +416,30 @@ export default function SettingsPage() {
     setSaved(false);
   }
 
-  function saveSettings() {
+  async function saveSettings() {
     try {
+      if (logoChanged) {
+        const response = await fetch("/api/admin/settings", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ logoUrl: logoPreview }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Unable to save academy logo.");
+        }
+
+        if (typeof result.logoUrl === "string") {
+          setLogoPreview(result.logoUrl);
+        }
+
+        setLogoChanged(false);
+      }
+
       localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(settings)
@@ -404,8 +447,13 @@ export default function SettingsPage() {
 
       setSaved(true);
       setToast("Settings saved successfully.");
-    } catch {
-      setToast("Unable to save settings in this browser.");
+    } catch (error) {
+      setSaved(false);
+      setToast(
+        error instanceof Error
+          ? error.message
+          : "Unable to save settings. Please try again."
+      );
     }
   }
 
@@ -425,7 +473,6 @@ export default function SettingsPage() {
     );
 
     setSaved(true);
-    setLogoPreview("");
     setToast("Settings restored to defaults.");
   }
 
@@ -437,26 +484,49 @@ export default function SettingsPage() {
     update("workingDays", next);
   }
 
-  function handleLogo(event: ChangeEvent<HTMLInputElement>) {
+  async function handleLogo(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
       setToast("Please choose an image file.");
+      event.target.value = "";
       return;
     }
 
-    const reader = new FileReader();
+    const formData = new FormData();
+    formData.append("file", file);
 
-    reader.onload = () => {
-      setLogoPreview(String(reader.result));
+    try {
+      setToast("Uploading logo...");
+
+      const response = await fetch("/api/admin/settings/logo", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Logo upload failed.");
+      }
+
+      if (typeof result.logoUrl !== "string") {
+        throw new Error("The server did not return a valid logo URL.");
+      }
+
+      setLogoPreview(result.logoUrl);
+      setLogoChanged(true);
+      setSaved(false);
+      setToast("Logo uploaded. Click Save Changes to apply it.");
+    } catch (error) {
       setToast(
-        "Logo preview updated. Remember to save your settings."
+        error instanceof Error ? error.message : "Logo upload failed."
       );
-    };
-
-    reader.readAsDataURL(file);
+    } finally {
+      event.target.value = "";
+    }
   }
 
   function changePassword() {

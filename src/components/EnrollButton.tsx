@@ -18,14 +18,25 @@ const loadRazorpay = () =>
 // steps: 1 details → 2 payment → 3 success → 4 payment failed
 export default function EnrollButton({
   course,
+  student,
 }: {
   course: { id: number; name: string; days: number; price: number };
+  student?: {
+    id: number;
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+  } | null;
 }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState(1);
   const [busy, setBusy] = useState(false);
-  const [f, setF] = useState({ name: "", email: "", phone: "" });
+  const [f, setF] = useState({
+  name: student?.name ?? "",
+  email: student?.email ?? "",
+  phone: student?.phone ?? "",
+});;
   const [err, setErr] = useState<string | null>(null);
   const [order, setOrder] = useState<any>(null);
   const [res, setRes] = useState<any>(null);

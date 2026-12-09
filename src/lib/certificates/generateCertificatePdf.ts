@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import QRCode from "qrcode";
+import { prisma } from "@/lib/prisma";
 import {
   PDFDocument,
   StandardFonts,
@@ -259,11 +260,35 @@ export async function generateCertificatePdf(
   });
 
   // Embed KBC Logo on left panel
-  const logoPath = path.join(process.cwd(), "public", "KBC logo.png");
+  const logoSetting = await prisma.siteSetting.findUnique({
+  where: { key: "academy_logo" },
+});
+
+const logoUrl =
+  logoSetting?.value?.startsWith("/uploads/academy/")
+    ? logoSetting.value
+    : "/KBC logo.png";
+
+const logoPath = path.join(
+  process.cwd(),
+  "public",
+  decodeURIComponent(logoUrl.replace(/^\//, ""))
+);
   try {
     const logoBuffer = await fs.readFile(logoPath);
 const logoBytes = Uint8Array.from(logoBuffer);
-const logoImage = await pdfDoc.embedPng(logoBytes);
+const extension = path.extname(logoPath).toLowerCase();
+
+const logoImage =
+  extension === ".jpg" || extension === ".jpeg"
+    ? await pdfDoc.embedJpg(logoBytes)
+    : extension === ".png"
+      ? await pdfDoc.embedPng(logoBytes)
+      : null;
+
+if (!logoImage) {
+  throw new Error("Unsupported certificate logo format");
+}
     const scaled = logoImage.scaleToFit(148, 102);
     page.drawImage(logoImage, {
       x: sideCenterX - scaled.width / 2,

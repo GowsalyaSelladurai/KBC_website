@@ -155,7 +155,7 @@ export default function BeautyTransformation() {
 
               <p className="mt-6 text-sm leading-8 text-[#777064] sm:text-base">
                 Beauty is more than makeup. It is confidence,
-                creativity and the art of bringing out someone's
+                creativity and the art of bringing out someone&apos;s
                 unique beauty through professional techniques.
               </p>
             </div>

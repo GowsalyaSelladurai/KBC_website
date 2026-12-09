@@ -298,7 +298,7 @@ export default function AdminDashboard() {
 
           <div className="kbc-emblem-inner">
             <img
-              src="/kavyas-logo.png"
+             src="/api/public/academy-logo"
               alt=""
               className="kbc-owner-logo"
             />
@@ -347,8 +347,8 @@ export default function AdminDashboard() {
           intensity="medium"
         >
           <div className={styles.statHead}>
-            Today's Income <span>₹</span>
-          </div>
+  Today&apos;s Income <span>₹</span>
+</div>
           <div className={styles.statValue}>₹12,500</div>
           <div className={styles.sub}>
             Across academy & salon
@@ -379,8 +379,8 @@ export default function AdminDashboard() {
           </div>
           <div className={styles.statValue}>18</div>
           <div className={styles.sub}>
-            Today's bookings
-          </div>
+  Today&apos;s bookings
+</div>
         </GoldenFireCard>
       </section>
 
@@ -487,7 +487,7 @@ export default function AdminDashboard() {
           intensity="medium"
         >
           <div className={styles.cardTitle}>
-            <h2>Today's appointments</h2>
+           <h2>Today&apos;s appointments</h2>
 
             <button
               className={styles.secondaryButton}
@@ -655,7 +655,7 @@ export default function AdminDashboard() {
         >
           <strong>Notifications</strong>
           <p>You have 7 pending enrollments.</p>
-          <p>Today's appointments: 18 bookings.</p>
+          <p>Today&apos;s appointments: 18 bookings.</p>
 
           <button
             onClick={() => setNotificationsOpen(false)}

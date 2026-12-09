@@ -393,7 +393,7 @@ export default function KBCChatbot() {
           <span className="kbc-ai-launcher-glow" />
 
           <img
-            src="/kavyas-logo.png"
+            src="/api/public/academy-logo"
             alt="KBC Salon Academy Logo"
             className="kbc-ai-launcher-logo"
           />
@@ -497,7 +497,7 @@ export default function KBCChatbot() {
                 {message.role === "assistant" && (
                   <div className="kbc-ai-small-avatar">
                     <img
-                      src="/kavyas-logo.png"
+                     src="/api/public/academy-logo"
                       alt=""
                       className="kbc-ai-small-logo"
                     />
@@ -532,7 +532,7 @@ export default function KBCChatbot() {
               <div className="kbc-ai-message-row kbc-ai-bot-row">
                 <div className="kbc-ai-small-avatar">
                   <img
-                    src="/kavyas-logo.png"
+                   src="/api/public/academy-logo"
                     alt=""
                     className="kbc-ai-small-logo"
                   />

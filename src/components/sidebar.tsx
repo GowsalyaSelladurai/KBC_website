@@ -154,7 +154,7 @@ export default function Sidebar({
           <div className="flex min-w-0 items-center gap-3">
             <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#C9A45C]/70 bg-[#141515] p-1 shadow-[0_0_20px_rgba(201,164,92,0.25)]">
               <Image
-                src="/kavyas-logo.png"
+                src="/api/public/academy-logo"
                 alt="Kavyas Beauty Academy"
                 width={40}
                 height={40}

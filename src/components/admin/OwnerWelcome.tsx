@@ -82,7 +82,7 @@ export default function OwnerWelcome() {
 
         <p className="kbc-welcome-subtitle mt-4 max-w-xl text-sm leading-7 text-[#c5c1ae] sm:text-base">
           Welcome back! Your academy is ready for another beautiful day.
-          Let's make today exceptional.
+         Let&apos;s make today exceptional.
         </p>
 
         <div className="kbc-welcome-date mt-7 flex items-center gap-2 text-sm text-[#c9c5ae]">

@@ -65,7 +65,11 @@ export const ModelName = {
   Payment: 'Payment',
   OtpCode: 'OtpCode',
   RemovedCredential: 'RemovedCredential',
-  Certificate: 'Certificate'
+  enquiries: 'enquiries',
+  inventory_products: 'inventory_products',
+  inventory_stock_movements: 'inventory_stock_movements',
+  inventory_suppliers: 'inventory_suppliers',
+  SiteSetting: 'SiteSetting'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -91,14 +95,14 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   passwordHash: 'passwordHash',
   role: 'role',
-  adminRole: 'adminRole',
   sessionId: 'sessionId',
   status: 'status',
   phoneVerifiedAt: 'phoneVerifiedAt',
   emailVerifiedAt: 'emailVerifiedAt',
   activatedAt: 'activatedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  adminRole: 'adminRole'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -224,7 +228,6 @@ export type RecordingScalarFieldEnum = (typeof RecordingScalarFieldEnum)[keyof t
 
 export const LiveClassSeriesScalarFieldEnum = {
   id: 'id',
-  publicId: 'publicId',
   title: 'title',
   description: 'description',
   frequency: 'frequency',
@@ -351,22 +354,82 @@ export const RemovedCredentialScalarFieldEnum = {
 export type RemovedCredentialScalarFieldEnum = (typeof RemovedCredentialScalarFieldEnum)[keyof typeof RemovedCredentialScalarFieldEnum]
 
 
-export const CertificateScalarFieldEnum = {
+export const EnquiriesScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
-  courseId: 'courseId',
-  certificateNumber: 'certificateNumber',
-  verificationToken: 'verificationToken',
-  studentName: 'studentName',
-  courseTitle: 'courseTitle',
-  issuedAt: 'issuedAt',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  course: 'course',
+  source: 'source',
+  assigned: 'assigned',
   status: 'status',
-  revokedAt: 'revokedAt',
-  revokeReason: 'revokeReason',
-  createdAt: 'createdAt'
+  date: 'date',
+  follow_up: 'follow_up',
+  notes: 'notes',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
-export type CertificateScalarFieldEnum = (typeof CertificateScalarFieldEnum)[keyof typeof CertificateScalarFieldEnum]
+export type EnquiriesScalarFieldEnum = (typeof EnquiriesScalarFieldEnum)[keyof typeof EnquiriesScalarFieldEnum]
+
+
+export const Inventory_productsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  sku: 'sku',
+  barcode: 'barcode',
+  category: 'category',
+  brand: 'brand',
+  description: 'description',
+  supplier_id: 'supplier_id',
+  quantity: 'quantity',
+  minimum_stock: 'minimum_stock',
+  purchase_price: 'purchase_price',
+  selling_price: 'selling_price',
+  manufacturing_date: 'manufacturing_date',
+  expiry_date: 'expiry_date',
+  unit: 'unit',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Inventory_productsScalarFieldEnum = (typeof Inventory_productsScalarFieldEnum)[keyof typeof Inventory_productsScalarFieldEnum]
+
+
+export const Inventory_stock_movementsScalarFieldEnum = {
+  id: 'id',
+  product_id: 'product_id',
+  type: 'type',
+  quantity: 'quantity',
+  date: 'date',
+  note: 'note',
+  created_at: 'created_at'
+} as const
+
+export type Inventory_stock_movementsScalarFieldEnum = (typeof Inventory_stock_movementsScalarFieldEnum)[keyof typeof Inventory_stock_movementsScalarFieldEnum]
+
+
+export const Inventory_suppliersScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  contact: 'contact',
+  email: 'email',
+  address: 'address',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Inventory_suppliersScalarFieldEnum = (typeof Inventory_suppliersScalarFieldEnum)[keyof typeof Inventory_suppliersScalarFieldEnum]
+
+
+export const SiteSettingScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteSettingScalarFieldEnum = (typeof SiteSettingScalarFieldEnum)[keyof typeof SiteSettingScalarFieldEnum]
 
 
 export const SortOrder = {

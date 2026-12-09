@@ -320,8 +320,8 @@ export type LiveRecordingWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"LiveRecording"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LiveRecording"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LiveRecording"> | Date | string
-  session?: Prisma.XOR<Prisma.LiveSessionNullableScalarRelationFilter, Prisma.LiveSessionWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  session?: Prisma.XOR<Prisma.LiveSessionNullableScalarRelationFilter, Prisma.LiveSessionWhereInput> | null
 }
 
 export type LiveRecordingOrderByWithRelationInput = {
@@ -341,8 +341,8 @@ export type LiveRecordingOrderByWithRelationInput = {
   publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  session?: Prisma.LiveSessionOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
+  session?: Prisma.LiveSessionOrderByWithRelationInput
 }
 
 export type LiveRecordingWhereUniqueInput = Prisma.AtLeast<{
@@ -365,8 +365,8 @@ export type LiveRecordingWhereUniqueInput = Prisma.AtLeast<{
   publishedAt?: Prisma.DateTimeNullableFilter<"LiveRecording"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"LiveRecording"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LiveRecording"> | Date | string
-  session?: Prisma.XOR<Prisma.LiveSessionNullableScalarRelationFilter, Prisma.LiveSessionWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  session?: Prisma.XOR<Prisma.LiveSessionNullableScalarRelationFilter, Prisma.LiveSessionWhereInput> | null
 }, "id" | "bunnyVideoId" | "egressId" | "storageKey">
 
 export type LiveRecordingOrderByWithAggregationInput = {
@@ -429,8 +429,8 @@ export type LiveRecordingCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  session?: Prisma.LiveSessionCreateNestedOneWithoutRecordingsInput
   course?: Prisma.CourseCreateNestedOneWithoutLiveRecordingsInput
+  session?: Prisma.LiveSessionCreateNestedOneWithoutRecordingsInput
 }
 
 export type LiveRecordingUncheckedCreateInput = {
@@ -466,8 +466,8 @@ export type LiveRecordingUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  session?: Prisma.LiveSessionUpdateOneWithoutRecordingsNestedInput
   course?: Prisma.CourseUpdateOneWithoutLiveRecordingsNestedInput
+  session?: Prisma.LiveSessionUpdateOneWithoutRecordingsNestedInput
 }
 
 export type LiveRecordingUncheckedUpdateInput = {
@@ -1035,8 +1035,8 @@ export type LiveRecordingSelect<ExtArgs extends runtime.Types.Extensions.Interna
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["liveRecording"]>
 
 export type LiveRecordingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1056,8 +1056,8 @@ export type LiveRecordingSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["liveRecording"]>
 
 export type LiveRecordingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1077,8 +1077,8 @@ export type LiveRecordingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }, ExtArgs["result"]["liveRecording"]>
 
 export type LiveRecordingSelectScalar = {
@@ -1102,23 +1102,23 @@ export type LiveRecordingSelectScalar = {
 
 export type LiveRecordingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sessionId" | "title" | "status" | "visibility" | "provider" | "bunnyVideoId" | "egressId" | "storageKey" | "fileSizeBytes" | "durationSeconds" | "mimeType" | "courseId" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["liveRecording"]>
 export type LiveRecordingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }
 export type LiveRecordingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }
 export type LiveRecordingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
   course?: boolean | Prisma.LiveRecording$courseArgs<ExtArgs>
+  session?: boolean | Prisma.LiveRecording$sessionArgs<ExtArgs>
 }
 
 export type $LiveRecordingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "LiveRecording"
   objects: {
-    session: Prisma.$LiveSessionPayload<ExtArgs> | null
     course: Prisma.$CoursePayload<ExtArgs> | null
+    session: Prisma.$LiveSessionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1531,8 +1531,8 @@ readonly fields: LiveRecordingFieldRefs;
  */
 export interface Prisma__LiveRecordingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  session<T extends Prisma.LiveRecording$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveRecording$sessionArgs<ExtArgs>>): Prisma.Prisma__LiveSessionClient<runtime.Types.Result.GetResult<Prisma.$LiveSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   course<T extends Prisma.LiveRecording$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveRecording$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  session<T extends Prisma.LiveRecording$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LiveRecording$sessionArgs<ExtArgs>>): Prisma.Prisma__LiveSessionClient<runtime.Types.Result.GetResult<Prisma.$LiveSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1974,25 +1974,6 @@ export type LiveRecordingDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * LiveRecording.session
- */
-export type LiveRecording$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the LiveSession
-   */
-  select?: Prisma.LiveSessionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the LiveSession
-   */
-  omit?: Prisma.LiveSessionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.LiveSessionInclude<ExtArgs> | null
-  where?: Prisma.LiveSessionWhereInput
-}
-
-/**
  * LiveRecording.course
  */
 export type LiveRecording$courseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2009,6 +1990,25 @@ export type LiveRecording$courseArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.CourseInclude<ExtArgs> | null
   where?: Prisma.CourseWhereInput
+}
+
+/**
+ * LiveRecording.session
+ */
+export type LiveRecording$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveSession
+   */
+  select?: Prisma.LiveSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveSession
+   */
+  omit?: Prisma.LiveSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveSessionInclude<ExtArgs> | null
+  where?: Prisma.LiveSessionWhereInput
 }
 
 /**

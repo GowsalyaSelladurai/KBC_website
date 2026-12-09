@@ -490,7 +490,7 @@ export default function CourseLearningWorkspace({
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="relative hidden h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[#C9A45C]/50 bg-[#FAF5ED] sm:block">
                 <Image
-                  src="/logo.jpeg"
+                 src="/api/public/academy-logo"
                   alt="Kavyas Beauty Centre"
                   fill
                   sizes="36px"

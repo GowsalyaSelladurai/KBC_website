@@ -50,7 +50,6 @@ export type LiveClassSeriesSumAggregateOutputType = {
 
 export type LiveClassSeriesMinAggregateOutputType = {
   id: number | null
-  publicId: string | null
   title: string | null
   description: string | null
   frequency: $Enums.LiveClassFrequency | null
@@ -70,7 +69,6 @@ export type LiveClassSeriesMinAggregateOutputType = {
 
 export type LiveClassSeriesMaxAggregateOutputType = {
   id: number | null
-  publicId: string | null
   title: string | null
   description: string | null
   frequency: $Enums.LiveClassFrequency | null
@@ -90,7 +88,6 @@ export type LiveClassSeriesMaxAggregateOutputType = {
 
 export type LiveClassSeriesCountAggregateOutputType = {
   id: number
-  publicId: number
   title: number
   description: number
   frequency: number
@@ -135,7 +132,6 @@ export type LiveClassSeriesSumAggregateInputType = {
 
 export type LiveClassSeriesMinAggregateInputType = {
   id?: true
-  publicId?: true
   title?: true
   description?: true
   frequency?: true
@@ -155,7 +151,6 @@ export type LiveClassSeriesMinAggregateInputType = {
 
 export type LiveClassSeriesMaxAggregateInputType = {
   id?: true
-  publicId?: true
   title?: true
   description?: true
   frequency?: true
@@ -175,7 +170,6 @@ export type LiveClassSeriesMaxAggregateInputType = {
 
 export type LiveClassSeriesCountAggregateInputType = {
   id?: true
-  publicId?: true
   title?: true
   description?: true
   frequency?: true
@@ -283,7 +277,6 @@ export type LiveClassSeriesGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 
 export type LiveClassSeriesGroupByOutputType = {
   id: number
-  publicId: string
   title: string
   description: string | null
   frequency: $Enums.LiveClassFrequency
@@ -327,7 +320,6 @@ export type LiveClassSeriesWhereInput = {
   OR?: Prisma.LiveClassSeriesWhereInput[]
   NOT?: Prisma.LiveClassSeriesWhereInput | Prisma.LiveClassSeriesWhereInput[]
   id?: Prisma.IntFilter<"LiveClassSeries"> | number
-  publicId?: Prisma.StringFilter<"LiveClassSeries"> | string
   title?: Prisma.StringFilter<"LiveClassSeries"> | string
   description?: Prisma.StringNullableFilter<"LiveClassSeries"> | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFilter<"LiveClassSeries"> | $Enums.LiveClassFrequency
@@ -350,7 +342,6 @@ export type LiveClassSeriesWhereInput = {
 
 export type LiveClassSeriesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  publicId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   frequency?: Prisma.SortOrder
@@ -373,7 +364,6 @@ export type LiveClassSeriesOrderByWithRelationInput = {
 
 export type LiveClassSeriesWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  publicId?: string
   AND?: Prisma.LiveClassSeriesWhereInput | Prisma.LiveClassSeriesWhereInput[]
   OR?: Prisma.LiveClassSeriesWhereInput[]
   NOT?: Prisma.LiveClassSeriesWhereInput | Prisma.LiveClassSeriesWhereInput[]
@@ -395,11 +385,10 @@ export type LiveClassSeriesWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"LiveClassSeries"> | Date | string
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   sessions?: Prisma.LiveSessionListRelationFilter
-}, "id" | "publicId">
+}, "id">
 
 export type LiveClassSeriesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  publicId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   frequency?: Prisma.SortOrder
@@ -428,7 +417,6 @@ export type LiveClassSeriesScalarWhereWithAggregatesInput = {
   OR?: Prisma.LiveClassSeriesScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LiveClassSeriesScalarWhereWithAggregatesInput | Prisma.LiveClassSeriesScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"LiveClassSeries"> | number
-  publicId?: Prisma.StringWithAggregatesFilter<"LiveClassSeries"> | string
   title?: Prisma.StringWithAggregatesFilter<"LiveClassSeries"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"LiveClassSeries"> | string | null
   frequency?: Prisma.EnumLiveClassFrequencyWithAggregatesFilter<"LiveClassSeries"> | $Enums.LiveClassFrequency
@@ -448,7 +436,6 @@ export type LiveClassSeriesScalarWhereWithAggregatesInput = {
 }
 
 export type LiveClassSeriesCreateInput = {
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -470,7 +457,6 @@ export type LiveClassSeriesCreateInput = {
 
 export type LiveClassSeriesUncheckedCreateInput = {
   id?: number
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -491,7 +477,6 @@ export type LiveClassSeriesUncheckedCreateInput = {
 }
 
 export type LiveClassSeriesUpdateInput = {
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -513,7 +498,6 @@ export type LiveClassSeriesUpdateInput = {
 
 export type LiveClassSeriesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -535,7 +519,6 @@ export type LiveClassSeriesUncheckedUpdateInput = {
 
 export type LiveClassSeriesCreateManyInput = {
   id?: number
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -555,7 +538,6 @@ export type LiveClassSeriesCreateManyInput = {
 }
 
 export type LiveClassSeriesUpdateManyMutationInput = {
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -575,7 +557,6 @@ export type LiveClassSeriesUpdateManyMutationInput = {
 
 export type LiveClassSeriesUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -614,7 +595,6 @@ export type IntNullableListFilter<$PrismaModel = never> = {
 
 export type LiveClassSeriesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  publicId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   frequency?: Prisma.SortOrder
@@ -646,7 +626,6 @@ export type LiveClassSeriesAvgOrderByAggregateInput = {
 
 export type LiveClassSeriesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  publicId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   frequency?: Prisma.SortOrder
@@ -666,7 +645,6 @@ export type LiveClassSeriesMaxOrderByAggregateInput = {
 
 export type LiveClassSeriesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  publicId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   frequency?: Prisma.SortOrder
@@ -772,7 +750,6 @@ export type LiveClassSeriesUpdateOneWithoutSessionsNestedInput = {
 }
 
 export type LiveClassSeriesCreateWithoutCourseInput = {
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -793,7 +770,6 @@ export type LiveClassSeriesCreateWithoutCourseInput = {
 
 export type LiveClassSeriesUncheckedCreateWithoutCourseInput = {
   id?: number
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -843,7 +819,6 @@ export type LiveClassSeriesScalarWhereInput = {
   OR?: Prisma.LiveClassSeriesScalarWhereInput[]
   NOT?: Prisma.LiveClassSeriesScalarWhereInput | Prisma.LiveClassSeriesScalarWhereInput[]
   id?: Prisma.IntFilter<"LiveClassSeries"> | number
-  publicId?: Prisma.StringFilter<"LiveClassSeries"> | string
   title?: Prisma.StringFilter<"LiveClassSeries"> | string
   description?: Prisma.StringNullableFilter<"LiveClassSeries"> | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFilter<"LiveClassSeries"> | $Enums.LiveClassFrequency
@@ -863,7 +838,6 @@ export type LiveClassSeriesScalarWhereInput = {
 }
 
 export type LiveClassSeriesCreateWithoutSessionsInput = {
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -884,7 +858,6 @@ export type LiveClassSeriesCreateWithoutSessionsInput = {
 
 export type LiveClassSeriesUncheckedCreateWithoutSessionsInput = {
   id?: number
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -920,7 +893,6 @@ export type LiveClassSeriesUpdateToOneWithWhereWithoutSessionsInput = {
 }
 
 export type LiveClassSeriesUpdateWithoutSessionsInput = {
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -941,7 +913,6 @@ export type LiveClassSeriesUpdateWithoutSessionsInput = {
 
 export type LiveClassSeriesUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -962,7 +933,6 @@ export type LiveClassSeriesUncheckedUpdateWithoutSessionsInput = {
 
 export type LiveClassSeriesCreateManyCourseInput = {
   id?: number
-  publicId?: string
   title: string
   description?: string | null
   frequency?: $Enums.LiveClassFrequency
@@ -981,7 +951,6 @@ export type LiveClassSeriesCreateManyCourseInput = {
 }
 
 export type LiveClassSeriesUpdateWithoutCourseInput = {
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -1002,7 +971,6 @@ export type LiveClassSeriesUpdateWithoutCourseInput = {
 
 export type LiveClassSeriesUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -1023,7 +991,6 @@ export type LiveClassSeriesUncheckedUpdateWithoutCourseInput = {
 
 export type LiveClassSeriesUncheckedUpdateManyWithoutCourseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  publicId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   frequency?: Prisma.EnumLiveClassFrequencyFieldUpdateOperationsInput | $Enums.LiveClassFrequency
@@ -1074,7 +1041,6 @@ export type LiveClassSeriesCountOutputTypeCountSessionsArgs<ExtArgs extends runt
 
 export type LiveClassSeriesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  publicId?: boolean
   title?: boolean
   description?: boolean
   frequency?: boolean
@@ -1098,7 +1064,6 @@ export type LiveClassSeriesSelect<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type LiveClassSeriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  publicId?: boolean
   title?: boolean
   description?: boolean
   frequency?: boolean
@@ -1120,7 +1085,6 @@ export type LiveClassSeriesSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 
 export type LiveClassSeriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  publicId?: boolean
   title?: boolean
   description?: boolean
   frequency?: boolean
@@ -1142,7 +1106,6 @@ export type LiveClassSeriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 
 export type LiveClassSeriesSelectScalar = {
   id?: boolean
-  publicId?: boolean
   title?: boolean
   description?: boolean
   frequency?: boolean
@@ -1161,7 +1124,7 @@ export type LiveClassSeriesSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LiveClassSeriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicId" | "title" | "description" | "frequency" | "startsOn" | "endsOn" | "startTimeMinutes" | "durationMinutes" | "weeklyDayOfWeek" | "monthlyFirstDay" | "monthlySecondDay" | "customWeekdays" | "timezone" | "courseId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["liveClassSeries"]>
+export type LiveClassSeriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "frequency" | "startsOn" | "endsOn" | "startTimeMinutes" | "durationMinutes" | "weeklyDayOfWeek" | "monthlyFirstDay" | "monthlySecondDay" | "customWeekdays" | "timezone" | "courseId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["liveClassSeries"]>
 export type LiveClassSeriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   course?: boolean | Prisma.LiveClassSeries$courseArgs<ExtArgs>
   sessions?: boolean | Prisma.LiveClassSeries$sessionsArgs<ExtArgs>
@@ -1182,7 +1145,6 @@ export type $LiveClassSeriesPayload<ExtArgs extends runtime.Types.Extensions.Int
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    publicId: string
     title: string
     description: string | null
     frequency: $Enums.LiveClassFrequency
@@ -1625,7 +1587,6 @@ export interface Prisma__LiveClassSeriesClient<T, Null = never, ExtArgs extends 
  */
 export interface LiveClassSeriesFieldRefs {
   readonly id: Prisma.FieldRef<"LiveClassSeries", 'Int'>
-  readonly publicId: Prisma.FieldRef<"LiveClassSeries", 'String'>
   readonly title: Prisma.FieldRef<"LiveClassSeries", 'String'>
   readonly description: Prisma.FieldRef<"LiveClassSeries", 'String'>
   readonly frequency: Prisma.FieldRef<"LiveClassSeries", 'LiveClassFrequency'>

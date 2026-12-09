@@ -215,7 +215,7 @@ export default function Navbar({ isStudent = false }: { isStudent?: boolean }) {
               className="relative h-12 w-12 overflow-hidden rounded-xl border border-[#C9A45C]/70 bg-[#141515] p-1 shadow-[0_0_18px_rgba(201,164,92,0.15)]"
             >
               <Image
-                src="/logo.jpeg"
+                src="/api/public/academy-logo"
                 alt="Kavyas Beauty Centre"
                 fill
                 sizes="48px"
@@ -443,7 +443,7 @@ export default function Navbar({ isStudent = false }: { isStudent?: boolean }) {
             "
           >
             <img
-              src="/kavyas-logo.png"
+             src="/api/public/academy-logo"
               alt="Kavyas Beauty Center Logo"
               className="
                 h-full w-full

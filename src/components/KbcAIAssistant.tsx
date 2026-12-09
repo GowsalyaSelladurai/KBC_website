@@ -65,7 +65,7 @@ export default function KbcAIAssistant() {
             </h3>
 
             <p className="mt-2 text-center text-sm leading-6 text-[#F5F1E6]/75">
-              I'm your virtual assistant. I'm here to help you manage your
+              I&apos;m your virtual assistant. I&apos;m here to help you manage your
               Salon Academy activities.
             </p>
 

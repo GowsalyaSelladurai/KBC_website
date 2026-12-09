@@ -125,7 +125,27 @@ export type OtpCode = Prisma.OtpCodeModel
  */
 export type RemovedCredential = Prisma.RemovedCredentialModel
 /**
- * Model Certificate
+ * Model enquiries
  * 
  */
-export type Certificate = Prisma.CertificateModel
+export type enquiries = Prisma.enquiriesModel
+/**
+ * Model inventory_products
+ * 
+ */
+export type inventory_products = Prisma.inventory_productsModel
+/**
+ * Model inventory_stock_movements
+ * 
+ */
+export type inventory_stock_movements = Prisma.inventory_stock_movementsModel
+/**
+ * Model inventory_suppliers
+ * 
+ */
+export type inventory_suppliers = Prisma.inventory_suppliersModel
+/**
+ * Model SiteSetting
+ * 
+ */
+export type SiteSetting = Prisma.SiteSettingModel

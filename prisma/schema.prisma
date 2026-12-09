@@ -1,8 +1,6 @@
-
 generator client {
-   provider = "prisma-client"
+  provider = "prisma-client"
   output   = "../src/generated/prisma"
-
 }
 
 datasource db {
@@ -10,9 +8,398 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// =====================================================
-// ENUMS
-// =====================================================
+model User {
+  id                 Int                 @id @default(autoincrement())
+  name               String
+  email              String
+  phone              String?
+  passwordHash       String?             @map("password_hash")
+  role               UserRole            @default(STUDENT)
+  sessionId          String?             @map("session_id")
+  status             UserStatus          @default(ACTIVE)
+  phoneVerifiedAt    DateTime?           @map("phone_verified_at") @db.Timestamptz(6)
+  emailVerifiedAt    DateTime?           @map("email_verified_at") @db.Timestamptz(6)
+  activatedAt        DateTime?           @map("activated_at") @db.Timestamptz(6)
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  adminRole          AdminRole?          @map("admin_role")
+  enrollments        Enrollment[]
+  otpCodes           OtpCode[]
+  payments           Payment[]
+  removedCredentials RemovedCredential[]
+  videoProgress      VideoProgress[]
+
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+model Course {
+  id              Int                   @id @default(autoincrement())
+  courseCode      String?               @unique @map("course_code")
+  title           String                @map("name")
+  description     String?
+  imageUrl        String?               @map("image_url")
+  icon            String                @default("✨")
+  durationDays    Int                   @map("duration_days")
+  price           Decimal               @default(0) @db.Decimal(10, 2)
+  status          CourseStatus          @default(DRAFT)
+  active          Boolean               @default(true)
+  createdAt       DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  liveClassSeries LiveClassSeries[]
+  liveRecordings  LiveRecording[]
+  learningPoints  CourseLearningPoint[]
+  enrollments     Enrollment[]
+  liveClasses     LiveClass[]
+  modules         Module[]
+  payments        Payment[]
+  recordings      Recording[]
+
+  @@index([status])
+  @@index([title])
+  @@index([active])
+  @@map("courses")
+}
+
+model CourseLearningPoint {
+  id        Int      @id @default(autoincrement())
+  content   String
+  sortOrder Int      @default(0) @map("sort_order")
+  courseId  Int      @map("course_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+  @@map("course_learning_points")
+}
+
+model Module {
+  id        Int      @id @default(autoincrement())
+  title     String
+  sortOrder Int      @default(0) @map("sort_order")
+  courseId  Int      @map("course_id")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons   Lesson[]
+
+  @@index([courseId])
+  @@map("modules")
+}
+
+model Lesson {
+  id              Int             @id @default(autoincrement())
+  title           String
+  description     String?
+  sortOrder       Int             @default(1) @map("position")
+  durationSeconds Int?            @map("duration_seconds")
+  durationMinutes Int?            @map("duration_min")
+  isPreview       Boolean         @default(false) @map("is_preview")
+  bunnyVideoId    String?         @map("bunny_video_id")
+  videoStatus     VideoStatus     @default(NOT_UPLOADED) @map("video_status")
+  pendingVideoId  String?         @map("pending_video_id")
+  courseId        Int?            @map("course_id")
+  moduleId        Int?            @map("module_id")
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  videoProgress   VideoProgress[]
+  module          Module?         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([moduleId])
+  @@index([courseId, sortOrder])
+  @@map("videos")
+}
+
+model Enrollment {
+  id            Int              @id @default(autoincrement())
+  userId        Int              @map("user_id")
+  courseId      Int              @map("course_id")
+  source        EnrollmentSource @default(ONLINE)
+  paymentStatus PaymentStatus    @default(PAID) @map("payment_status")
+  paymentRef    String?          @map("payment_ref")
+  paymentId     Int?             @map("payment_id")
+  enrolledAt    DateTime         @default(now()) @map("enrolled_at") @db.Timestamptz(6)
+  expiresAt     DateTime         @map("expires_at") @db.Timestamptz(6)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course        Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  payment       Payment?         @relation(fields: [paymentId], references: [id])
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
+  @@index([paymentStatus])
+  @@index([expiresAt])
+  @@map("enrollments")
+}
+
+model VideoProgress {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  lessonId    Int       @map("video_id")
+  completed   Boolean   @default(false)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@index([lessonId])
+  @@map("video_progress")
+}
+
+model LiveClass {
+  id         Int         @id @default(autoincrement())
+  title      String
+  startsAt   DateTime    @map("starts_at") @db.Timestamptz(6)
+  frequency  String      @default("Weekly")
+  meetingUrl String?     @map("meeting_url")
+  courseId   Int?        @map("course_id")
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course     Course?     @relation(fields: [courseId], references: [id])
+  recordings Recording[]
+
+  @@index([startsAt])
+  @@index([courseId])
+  @@map("live_classes")
+}
+
+model Recording {
+  id          Int        @id @default(autoincrement())
+  liveClassId Int?       @map("live_class_id")
+  title       String
+  videoUrl    String?    @map("video_url")
+  courseId    Int?       @map("course_id")
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  course      Course?    @relation(fields: [courseId], references: [id])
+  liveClass   LiveClass? @relation(fields: [liveClassId], references: [id])
+
+  @@index([liveClassId])
+  @@index([courseId])
+  @@map("recordings")
+}
+
+model LiveClassSeries {
+  id               Int                @id @default(autoincrement())
+  title            String
+  description      String?
+  frequency        LiveClassFrequency @default(ONE_TIME)
+  startsOn         DateTime           @db.Timestamptz(6)
+  endsOn           DateTime?          @db.Timestamptz(6)
+  startTimeMinutes Int
+  durationMinutes  Int                @default(60)
+  weeklyDayOfWeek  Int?
+  monthlyFirstDay  Int?
+  monthlySecondDay Int?
+  customWeekdays   Int[]              @default([])
+  timezone         String             @default("Asia/Kolkata")
+  courseId         Int?
+  isActive         Boolean            @default(true)
+  createdAt        DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime           @updatedAt @db.Timestamptz(6)
+  course           Course?            @relation(fields: [courseId], references: [id])
+  sessions         LiveSession[]
+
+  @@index([frequency, isActive])
+  @@index([courseId])
+  @@map("LiveClassSeries")
+}
+
+model LiveSession {
+  id              Int               @id @default(autoincrement())
+  publicId        String            @unique @default(cuid())
+  seriesId        Int?
+  title           String
+  scheduledAt     DateTime          @db.Timestamptz(6)
+  durationMinutes Int
+  roomName        String            @unique
+  status          LiveSessionStatus @default(SCHEDULED)
+  startedAt       DateTime?         @db.Timestamptz(6)
+  endedAt         DateTime?         @db.Timestamptz(6)
+  createdAt       DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime          @updatedAt @db.Timestamptz(6)
+  attendance      LiveAttendance[]
+  recordings      LiveRecording[]
+  series          LiveClassSeries?  @relation(fields: [seriesId], references: [id])
+
+  @@index([scheduledAt, status])
+  @@index([seriesId])
+  @@map("LiveSession")
+}
+
+model LiveRecording {
+  id              Int                     @id @default(autoincrement())
+  sessionId       Int?
+  title           String
+  status          LiveRecordingStatus     @default(PENDING)
+  visibility      LiveRecordingVisibility @default(PRIVATE)
+  provider        LiveRecordingProvider   @default(LIVEKIT_EGRESS)
+  bunnyVideoId    String?                 @unique @map("bunny_video_id")
+  egressId        String?                 @unique
+  storageKey      String?                 @unique
+  fileSizeBytes   BigInt?
+  durationSeconds Int?
+  mimeType        String?
+  courseId        Int?
+  publishedAt     DateTime?               @db.Timestamptz(6)
+  createdAt       DateTime                @default(now()) @db.Timestamptz(6)
+  updatedAt       DateTime                @updatedAt @db.Timestamptz(6)
+  course          Course?                 @relation(fields: [courseId], references: [id])
+  session         LiveSession?            @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([courseId, visibility])
+  @@index([status])
+  @@map("LiveRecording")
+}
+
+model LiveAttendance {
+  id           Int          @id @default(autoincrement())
+  sessionId    Int?
+  studentId    Int?
+  studentName  String?
+  studentEmail String?
+  joinedAt     DateTime     @default(now()) @db.Timestamptz(6)
+  leftAt       DateTime?    @db.Timestamptz(6)
+  session      LiveSession? @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([studentId])
+  @@map("LiveAttendance")
+}
+
+model Payment {
+  id                Int              @id @default(autoincrement())
+  userId            Int?             @map("user_id")
+  courseId          Int?             @map("course_id")
+  payerName         String           @map("payer_name")
+  payerEmail        String           @map("payer_email")
+  payerPhone        String           @map("payer_phone")
+  amount            Decimal          @db.Decimal(10, 2)
+  currency          String           @default("INR")
+  provider          PaymentProvider
+  providerOrderId   String?          @map("provider_order_id")
+  providerPaymentId String?          @map("provider_payment_id")
+  status            String           @default("created")
+  source            EnrollmentSource @default(ONLINE)
+  reference         String?
+  failureReason     String?          @map("failure_reason")
+  accountCreated    Boolean          @default(false) @map("account_created")
+  createdAt         DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  paidAt            DateTime?        @map("paid_at") @db.Timestamptz(6)
+  fulfilledAt       DateTime?        @map("fulfilled_at") @db.Timestamptz(6)
+  enrollments       Enrollment[]
+  course            Course?          @relation(fields: [courseId], references: [id])
+  user              User?            @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@map("payments")
+}
+
+model OtpCode {
+  id          Int        @id @default(autoincrement())
+  userId      Int        @map("user_id")
+  purpose     OtpPurpose @default(ACTIVATION)
+  channel     OtpChannel
+  destination String
+  codeHash    String     @map("code_hash")
+  expiresAt   DateTime   @map("expires_at") @db.Timestamptz(6)
+  attempts    Int        @default(0)
+  verifiedAt  DateTime?  @map("verified_at") @db.Timestamptz(6)
+  usedAt      DateTime?  @map("used_at") @db.Timestamptz(6)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@map("otp_codes")
+}
+
+model RemovedCredential {
+  id             Int      @id @default(autoincrement())
+  identifierHash String   @unique @map("identifier_hash")
+  removedAt      DateTime @default(now()) @map("removed_at") @db.Timestamptz(6)
+  removedById    Int?     @map("removed_by")
+  removedBy      User?    @relation(fields: [removedById], references: [id])
+
+  @@map("removed_credentials")
+}
+
+model enquiries {
+  id         Int       @id @default(autoincrement())
+  name       String
+  phone      String
+  email      String    @default("")
+  course     String
+  source     String    @default("Instagram")
+  assigned   String    @default("")
+  status     String    @default("New")
+  date       DateTime  @db.Date
+  follow_up  DateTime? @db.Date
+  notes      String    @default("")
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @db.Timestamptz(6)
+
+  @@index([follow_up])
+  @@index([phone])
+  @@index([status])
+}
+
+model inventory_products {
+  id                        String                      @id
+  name                      String
+  sku                       String                      @unique
+  barcode                   String                      @default("")
+  category                  String                      @default("Salon Supplies")
+  brand                     String                      @default("")
+  description               String                      @default("")
+  supplier_id               String?
+  quantity                  Int                         @default(0)
+  minimum_stock             Int                         @default(0)
+  purchase_price            Decimal                     @default(0) @db.Decimal(10, 2)
+  selling_price             Decimal                     @default(0) @db.Decimal(10, 2)
+  manufacturing_date        DateTime?                   @db.Date
+  expiry_date               DateTime?                   @db.Date
+  unit                      String                      @default("pcs")
+  created_at                DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                DateTime                    @db.Timestamptz(6)
+  inventory_suppliers       inventory_suppliers?        @relation(fields: [supplier_id], references: [id])
+  inventory_stock_movements inventory_stock_movements[]
+
+  @@index([category])
+  @@index([supplier_id])
+}
+
+model inventory_stock_movements {
+  id                 String             @id
+  product_id         String
+  type               String
+  quantity           Int
+  date               DateTime           @default(now()) @db.Timestamptz(6)
+  note               String             @default("")
+  created_at         DateTime           @default(now()) @db.Timestamptz(6)
+  inventory_products inventory_products @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@index([date])
+  @@index([product_id])
+}
+
+model inventory_suppliers {
+  id                 String               @id
+  name               String
+  contact            String               @default("")
+  email              String               @default("")
+  address            String               @default("")
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime             @db.Timestamptz(6)
+  inventory_products inventory_products[]
+}
 
 enum UserRole {
   STUDENT @map("student")
@@ -27,7 +414,6 @@ enum AdminRole {
 
   @@map("admin_role")
 }
-
 
 enum UserStatus {
   PENDING  @map("pending")
@@ -91,10 +477,6 @@ enum OtpChannel {
   @@map("otp_channel")
 }
 
-// =====================================================
-// LIVE CLASS ENUMS
-// =====================================================
-
 enum LiveClassFrequency {
   ONE_TIME
   WEEKLY
@@ -124,501 +506,14 @@ enum LiveRecordingVisibility {
 
 enum LiveRecordingProvider {
   LIVEKIT_EGRESS
-  BUNNY_STREAM
   OTHER
+  BUNNY_STREAM
 }
-
-// =====================================================
-// USER
-// =====================================================
-
-model User {
-  id           Int      @id @default(autoincrement())
-  name         String
-  email        String
-  phone        String?
-  passwordHash String?  @map("password_hash")
-  role         UserRole @default(STUDENT)
-  adminRole    AdminRole? @map("admin_role")
-  sessionId    String?  @map("session_id")
-  status       UserStatus @default(ACTIVE)
-
-  phoneVerifiedAt DateTime? @map("phone_verified_at") @db.Timestamptz
-  emailVerifiedAt DateTime? @map("email_verified_at") @db.Timestamptz
-  activatedAt     DateTime? @map("activated_at") @db.Timestamptz
-
-  enrollments   Enrollment[]
-  videoProgress VideoProgress[]
-  payments      Payment[]
-  otpCodes      OtpCode[]
-  removedCredentials RemovedCredential[]
-  certificates  Certificate[]
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([role])
-  @@index([status])
-  @@map("users")
-}
-
-// =====================================================
-// COURSE
-// =====================================================
-
-model Course {
-  id          Int      @id @default(autoincrement())
-  courseCode  String?  @unique @map("course_code")
-  title       String   @map("name")
-  description String?
-  imageUrl    String?  @map("image_url")
-  icon        String   @default("✨")
-  durationDays Int     @map("duration_days")
-  price       Decimal  @default(0) @db.Decimal(10, 2)
-  status      CourseStatus @default(DRAFT)
-  active      Boolean  @default(true)
-
-  learningPoints CourseLearningPoint[]
-  modules        Module[]
-  enrollments    Enrollment[]
-  liveClasses    LiveClass[]
-  recordings     Recording[]
-  liveClassSeries LiveClassSeries[]
-  liveRecordings  LiveRecording[]
-  payments       Payment[]
-  certificates   Certificate[]
-
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([status])
-  @@index([title])
-  @@index([active])
-  @@map("courses")
-}
-
-// =====================================================
-// COURSE LEARNING POINTS
-// =====================================================
-
-model CourseLearningPoint {
-  id        Int    @id @default(autoincrement())
-  content   String
-  sortOrder Int    @default(0) @map("sort_order")
-  courseId  Int    @map("course_id")
-
-  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-
-  @@index([courseId])
-  @@map("course_learning_points")
-}
-
-// =====================================================
-// MODULES
-// =====================================================
-
-model Module {
-  id        Int    @id @default(autoincrement())
-  title     String
-  sortOrder Int    @default(0) @map("sort_order")
-  courseId  Int    @map("course_id")
-
-  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  lessons Lesson[]
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([courseId])
-  @@map("modules")
-}
-
-// =====================================================
-// LESSON / VIDEO
-// =====================================================
-
-model Lesson {
-  id          Int     @id @default(autoincrement())
-  title       String
-  description String?
-  sortOrder   Int     @default(1) @map("position")
-
-  durationSeconds Int? @map("duration_seconds")
-  durationMinutes Int? @map("duration_min")
-
-  isPreview     Boolean     @default(false) @map("is_preview")
-  bunnyVideoId  String?     @map("bunny_video_id")
-  videoStatus   VideoStatus @default(NOT_UPLOADED) @map("video_status")
-  pendingVideoId String?    @map("pending_video_id")
-
-  courseId Int? @map("course_id")
-  moduleId Int? @map("module_id")
-
-  module Module? @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-
-  videoProgress VideoProgress[]
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([moduleId])
-  @@index([courseId, sortOrder])
-  @@map("videos")
-}
-
-// =====================================================
-// ENROLLMENTS
-// =====================================================
-
-model Enrollment {
-  id Int @id @default(autoincrement())
-
-  userId Int @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  courseId Int    @map("course_id")
-  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
-
-  source        EnrollmentSource @default(ONLINE)
-  paymentStatus PaymentStatus   @default(PAID) @map("payment_status")
-  paymentRef    String?         @map("payment_ref")
-
-  paymentId Int?     @map("payment_id")
-  payment   Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
-
-  enrolledAt DateTime @default(now()) @map("enrolled_at") @db.Timestamptz
-  expiresAt  DateTime @map("expires_at") @db.Timestamptz
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@unique([userId, courseId])
-  @@index([userId])
-  @@index([courseId])
-  @@index([paymentStatus])
-  @@index([expiresAt])
-  @@map("enrollments")
-}
-
-// =====================================================
-// VIDEO PROGRESS
-// =====================================================
-
-model VideoProgress {
-  id Int @id @default(autoincrement())
-
-  userId Int  @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  lessonId Int    @map("video_id")
-  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-
-  completed   Boolean   @default(false)
-  completedAt DateTime? @map("completed_at") @db.Timestamptz
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@unique([userId, lessonId])
-  @@index([userId])
-  @@index([lessonId])
-  @@map("video_progress")
-}
-
-// =====================================================
-// LIVE CLASSES
-// =====================================================
-
-model LiveClass {
+model SiteSetting {
   id        Int      @id @default(autoincrement())
-  title     String
-  startsAt  DateTime @map("starts_at") @db.Timestamptz
-  frequency String   @default("Weekly")
-  meetingUrl String? @map("meeting_url")
-
-  courseId Int?    @map("course_id")
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
-
-  recordings Recording[]
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([startsAt])
-  @@index([courseId])
-  @@map("live_classes")
-}
-
-// =====================================================
-// RECORDINGS
-// =====================================================
-
-model Recording {
-  id Int @id @default(autoincrement())
-
-  liveClassId Int?       @map("live_class_id")
-  liveClass   LiveClass? @relation(fields: [liveClassId], references: [id], onDelete: SetNull)
-
-  title    String
-  videoUrl String? @map("video_url")
-
-  courseId Int?    @map("course_id")
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
-
-  @@index([liveClassId])
-  @@index([courseId])
-  @@map("recordings")
-}
-
-// =====================================================
-// LIVE CLASS SERIES - RECURRING CLASS SCHEDULE
-// =====================================================
-
-model LiveClassSeries {
-  id          Int     @id @default(autoincrement())
-  publicId String @unique @default(cuid())
-  title       String
-  description String?
-
-  frequency LiveClassFrequency @default(ONE_TIME)
-
-  startsOn DateTime  @db.Timestamptz
-  endsOn   DateTime? @db.Timestamptz
-
-  startTimeMinutes Int
-  durationMinutes  Int @default(60)
-
-  weeklyDayOfWeek Int?
-  monthlyFirstDay  Int?
-  monthlySecondDay Int?
-  customWeekdays   Int[]  @default([])
-  timezone         String @default("Asia/Kolkata")
-
-  courseId Int?
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
-
-  isActive Boolean @default(true)
-
-  sessions LiveSession[]
-
-  createdAt DateTime @default(now()) @db.Timestamptz
-  updatedAt DateTime @updatedAt @db.Timestamptz
-
-  @@index([frequency, isActive])
-  @@index([courseId])
-  @@map("LiveClassSeries")
-}
-
-
-// =====================================================
-// INDIVIDUAL LIVE SESSIONS - LIVEKIT ROOM PER SESSION
-// =====================================================
-
-model LiveSession {
-  id       Int    @id @default(autoincrement())
-  publicId String @unique @default(cuid())
-
-  seriesId Int?
-  series   LiveClassSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
-
-  title           String
-  scheduledAt     DateTime @db.Timestamptz
-  durationMinutes Int
-
-  roomName String @unique
-
-  status LiveSessionStatus @default(SCHEDULED)
-
-  startedAt DateTime? @db.Timestamptz
-  endedAt   DateTime? @db.Timestamptz
-
-  recordings LiveRecording[]
-  attendance LiveAttendance[]
-
-  createdAt DateTime @default(now()) @db.Timestamptz
-  updatedAt DateTime @updatedAt @db.Timestamptz
-
-  @@index([scheduledAt, status])
-  @@index([seriesId])
-  @@map("LiveSession")
-}
-
-
-// =====================================================
-// LIVE RECORDINGS - LIVEKIT EGRESS
-// =====================================================
-
-model LiveRecording {
-  id        Int  @id @default(autoincrement())
-  sessionId Int?
-
-  session LiveSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-
-  title      String
-  status     LiveRecordingStatus     @default(PENDING)
-  visibility LiveRecordingVisibility @default(PRIVATE)
-  provider   LiveRecordingProvider   @default(LIVEKIT_EGRESS)
-  bunnyVideoId String? @unique @map("bunny_video_id")
-
-  egressId        String? @unique
-  storageKey      String? @unique
-  fileSizeBytes   BigInt?
-  durationSeconds Int?
-  mimeType        String?
-
-  courseId Int?
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
-
-  publishedAt DateTime? @db.Timestamptz
-  createdAt   DateTime  @default(now()) @db.Timestamptz
-  updatedAt   DateTime  @updatedAt @db.Timestamptz
-
-  @@index([sessionId])
-  @@index([courseId, visibility])
-  @@index([status])
-  @@map("LiveRecording")
-}
-
-
-
-// =====================================================
-// LIVE ATTENDANCE
-// =====================================================
-
-
-model LiveAttendance {
-  id        Int  @id @default(autoincrement())
-  sessionId Int?
-
-  session LiveSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
-
-  studentId    Int?
-  studentName  String?
-  studentEmail String?
-
-  joinedAt DateTime  @default(now()) @db.Timestamptz
-  leftAt   DateTime? @db.Timestamptz
-
-  @@index([sessionId])
-  @@index([studentId])
-  @@map("LiveAttendance")
-}
-
-
-// =====================================================
-// PAYMENTS
-// =====================================================
-
-model Payment {
-  id Int @id @default(autoincrement())
-
-  userId Int?  @map("user_id")
-  user   User? @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  courseId Int?    @map("course_id")
-  course   Course? @relation(fields: [courseId], references: [id], onDelete: SetNull)
-
-  payerName  String @map("payer_name")
-  payerEmail String @map("payer_email")
-  payerPhone String @map("payer_phone")
-
-  amount   Decimal @db.Decimal(10, 2)
-  currency String  @default("INR")
-
-  provider          PaymentProvider
-  providerOrderId   String? @map("provider_order_id")
-  providerPaymentId String? @map("provider_payment_id")
-
-  status String @default("created")
-
-  source        EnrollmentSource @default(ONLINE)
-  reference      String?
-  failureReason  String?  @map("failure_reason")
-  accountCreated Boolean  @default(false) @map("account_created")
-
-  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  paidAt      DateTime? @map("paid_at") @db.Timestamptz
-  fulfilledAt DateTime? @map("fulfilled_at") @db.Timestamptz
-
-  enrollments Enrollment[]
-
-  @@index([userId])
-  @@index([status])
-  @@map("payments")
-}
-
-// =====================================================
-// OTP CODES
-// =====================================================
-
-model OtpCode {
-  id Int @id @default(autoincrement())
-
-  userId Int  @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  purpose     OtpPurpose @default(ACTIVATION)
-  channel     OtpChannel
-  destination String
-  codeHash    String     @map("code_hash")
-  expiresAt   DateTime   @map("expires_at") @db.Timestamptz
-
-  attempts   Int        @default(0)
-  verifiedAt DateTime?  @map("verified_at") @db.Timestamptz
-  usedAt     DateTime?  @map("used_at") @db.Timestamptz
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-
-  @@index([userId, purpose, createdAt])
-  @@map("otp_codes")
-}
-
-model RemovedCredential {
-  id             Int      @id @default(autoincrement())
-  identifierHash String   @unique @map("identifier_hash")
-  removedAt      DateTime @default(now()) @map("removed_at") @db.Timestamptz
-
-  removedById Int?  @map("removed_by")
-  removedBy   User? @relation(fields: [removedById], references: [id], onDelete: SetNull)
-
-  @@map("removed_credentials")
-}
-
-// =====================================================
-// CERTIFICATES
-// =====================================================
-
-model Certificate {
-  id Int @id @default(autoincrement())
-
-  userId Int  @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Restrict)
-
-  courseId Int    @map("course_id")
-  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
-
-  certificateNumber String @unique @map("certificate_number")
-  verificationToken String @unique @map("verification_token")
-
-  studentName String @map("student_name")
-  courseTitle String @map("course_title")
-
-  issuedAt DateTime @default(now()) @map("issued_at") @db.Timestamptz
-
-  status      String   @default("ACTIVE") @map("status")
-  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz
-  revokeReason String?  @map("revoke_reason")
-  
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
-
-  @@unique([userId, courseId])
-  @@index([userId])
-  @@index([courseId])
-  @@map("certificates")
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_settings")
 }

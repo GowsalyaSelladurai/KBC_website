@@ -308,8 +308,8 @@ export type LessonWhereInput = {
   moduleId?: Prisma.IntNullableFilter<"Lesson"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
-  module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   videoProgress?: Prisma.VideoProgressListRelationFilter
+  module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
 }
 
 export type LessonOrderByWithRelationInput = {
@@ -327,8 +327,8 @@ export type LessonOrderByWithRelationInput = {
   moduleId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  module?: Prisma.ModuleOrderByWithRelationInput
   videoProgress?: Prisma.VideoProgressOrderByRelationAggregateInput
+  module?: Prisma.ModuleOrderByWithRelationInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -349,8 +349,8 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   moduleId?: Prisma.IntNullableFilter<"Lesson"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
-  module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   videoProgress?: Prisma.VideoProgressListRelationFilter
+  module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
 }, "id">
 
 export type LessonOrderByWithAggregationInput = {
@@ -408,8 +408,8 @@ export type LessonCreateInput = {
   courseId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  module?: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutLessonInput
+  module?: Prisma.ModuleCreateNestedOneWithoutLessonsInput
 }
 
 export type LessonUncheckedCreateInput = {
@@ -443,8 +443,8 @@ export type LessonUpdateInput = {
   courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  module?: Prisma.ModuleUpdateOneWithoutLessonsNestedInput
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutLessonNestedInput
+  module?: Prisma.ModuleUpdateOneWithoutLessonsNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
@@ -938,8 +938,8 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   moduleId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   videoProgress?: boolean | Prisma.Lesson$videoProgressArgs<ExtArgs>
+  module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
@@ -998,8 +998,8 @@ export type LessonSelectScalar = {
 
 export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "sortOrder" | "durationSeconds" | "durationMinutes" | "isPreview" | "bunnyVideoId" | "videoStatus" | "pendingVideoId" | "courseId" | "moduleId" | "createdAt" | "updatedAt", ExtArgs["result"]["lesson"]>
 export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   videoProgress?: boolean | Prisma.Lesson$videoProgressArgs<ExtArgs>
+  module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1012,8 +1012,8 @@ export type LessonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Lesson"
   objects: {
-    module: Prisma.$ModulePayload<ExtArgs> | null
     videoProgress: Prisma.$VideoProgressPayload<ExtArgs>[]
+    module: Prisma.$ModulePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1424,8 +1424,8 @@ readonly fields: LessonFieldRefs;
  */
 export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  module<T extends Prisma.Lesson$moduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$moduleArgs<ExtArgs>>): Prisma.Prisma__ModuleClient<runtime.Types.Result.GetResult<Prisma.$ModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   videoProgress<T extends Prisma.Lesson$videoProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$videoProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  module<T extends Prisma.Lesson$moduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$moduleArgs<ExtArgs>>): Prisma.Prisma__ModuleClient<runtime.Types.Result.GetResult<Prisma.$ModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1865,25 +1865,6 @@ export type LessonDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Lesson.module
- */
-export type Lesson$moduleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Module
-   */
-  select?: Prisma.ModuleSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Module
-   */
-  omit?: Prisma.ModuleOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ModuleInclude<ExtArgs> | null
-  where?: Prisma.ModuleWhereInput
-}
-
-/**
  * Lesson.videoProgress
  */
 export type Lesson$videoProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1905,6 +1886,25 @@ export type Lesson$videoProgressArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.VideoProgressScalarFieldEnum | Prisma.VideoProgressScalarFieldEnum[]
+}
+
+/**
+ * Lesson.module
+ */
+export type Lesson$moduleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Module
+   */
+  select?: Prisma.ModuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Module
+   */
+  omit?: Prisma.ModuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModuleInclude<ExtArgs> | null
+  where?: Prisma.ModuleWhereInput
 }
 
 /**
