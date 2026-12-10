@@ -91,6 +91,22 @@ enum OtpChannel {
   @@map("otp_channel")
 }
 
+enum EnrollmentRequestStatus {
+  PENDING  @map("pending")
+  APPROVED @map("approved")
+  REJECTED @map("rejected")
+
+  @@map("enrollment_request_status")
+}
+
+enum PaymentVerificationStatus {
+  PENDING  @map("pending")
+  VERIFIED @map("verified")
+  REJECTED @map("rejected")
+
+  @@map("payment_verification_status")
+}
+
 // =====================================================
 // LIVE CLASS ENUMS
 // =====================================================
@@ -107,6 +123,13 @@ enum LiveSessionStatus {
   LIVE
   COMPLETED
   CANCELLED
+}
+
+enum LiveCaptureStatus {
+  WARNING
+  PAUSED
+  RESUMED
+  REMOVED
 }
 
 enum LiveRecordingStatus {
@@ -146,13 +169,26 @@ model User {
   phoneVerifiedAt DateTime? @map("phone_verified_at") @db.Timestamptz
   emailVerifiedAt DateTime? @map("email_verified_at") @db.Timestamptz
   activatedAt     DateTime? @map("activated_at") @db.Timestamptz
+  blockedAt       DateTime? @map("blocked_at") @db.Timestamptz
+  blockedById     Int?      @map("blocked_by_id")
+  blockReason     String?   @map("block_reason")
 
   enrollments   Enrollment[]
   videoProgress VideoProgress[]
   payments      Payment[]
   otpCodes      OtpCode[]
   removedCredentials RemovedCredential[]
-  certificates  Certificate[]
+  certificates       Certificate[] @relation("CertificateRecipient")
+  issuedCertificates Certificate[] @relation("CertificateIssuer")
+  matchedEnrollmentRequests  EnrollmentRequest[]   @relation("MatchedEnrollmentRequests")
+  approvedEnrollmentRequests EnrollmentRequest[]   @relation("ApprovedEnrollmentRequests")
+  rejectedEnrollmentRequests EnrollmentRequest[]   @relation("RejectedEnrollmentRequests")
+  verifiedPayments           PaymentVerification[] @relation("VerifiedPayments")
+  activationTokens           ActivationToken[]     @relation("UserActivationTokens")
+  issuedActivationTokens     ActivationToken[]     @relation("IssuedActivationTokens")
+  courseCaptureAttempts      CourseVideoCaptureAttempt[] @relation("CourseCaptureStudent")
+  courseCaptureRestrictions  CourseCaptureRestriction[]
+  liveCaptureAttempts LiveCaptureAttempt[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
@@ -187,6 +223,9 @@ model Course {
   liveRecordings  LiveRecording[]
   payments       Payment[]
   certificates   Certificate[]
+  enrollmentRequestItems EnrollmentRequestItem[]
+  courseCaptureAttempts  CourseVideoCaptureAttempt[]
+  courseCaptureRestrictions CourseCaptureRestriction[]
 
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
@@ -260,6 +299,7 @@ model Lesson {
   module Module? @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 
   videoProgress VideoProgress[]
+  courseCaptureAttempts CourseVideoCaptureAttempt[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
@@ -318,6 +358,16 @@ model VideoProgress {
 
   completed   Boolean   @default(false)
   completedAt DateTime? @map("completed_at") @db.Timestamptz
+
+  watchedSeconds               Int       @default(0) @map("watched_seconds")
+  lastHeartbeatAt              DateTime? @map("last_heartbeat_at") @db.Timestamptz
+  watchSessionId               String?   @map("watch_session_id")
+  watchSeq                     Int       @default(0) @map("watch_seq")
+  lastHeartbeatSeq             Int?      @map("last_heartbeat_seq")
+  lastHeartbeatCreditedSeconds Int?      @map("last_heartbeat_credited_seconds")
+  lastHeartbeatIsPlaying       Boolean?  @map("last_heartbeat_is_playing")
+  lastHeartbeatIsSeeking       Boolean?  @map("last_heartbeat_is_seeking")
+  lastHeartbeatTickMs          BigInt?   @map("last_heartbeat_tick_ms")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
@@ -440,6 +490,7 @@ model LiveSession {
 
   recordings LiveRecording[]
   attendance LiveAttendance[]
+  captureAttempts LiveCaptureAttempt[]
 
   createdAt DateTime @default(now()) @db.Timestamptz
   updatedAt DateTime @updatedAt @db.Timestamptz
@@ -547,6 +598,8 @@ model Payment {
   fulfilledAt DateTime? @map("fulfilled_at") @db.Timestamptz
 
   enrollments Enrollment[]
+  enrollmentRequests   EnrollmentRequest[]
+  paymentVerifications PaymentVerification[]
 
   @@index([userId])
   @@index([status])
@@ -598,18 +651,30 @@ model Certificate {
   id Int @id @default(autoincrement())
 
   userId Int  @map("user_id")
-  user   User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user   User @relation("CertificateRecipient", fields: [userId], references: [id], onDelete: Restrict)
 
-  courseId Int    @map("course_id")
-  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  courseId Int?    @map("course_id")
+  course   Course? @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  autoCompletionKey String? @unique @map("auto_completion_key")
+  issuanceSource    String  @default("AUTO_COMPLETION") @map("issuance_source")
 
   certificateNumber String @unique @map("certificate_number")
   verificationToken String @unique @map("verification_token")
 
-  studentName String @map("student_name")
-  courseTitle String @map("course_title")
+  studentName String  @map("student_name")
+  courseTitle String  @map("course_title")
+  subtitle    String? @map("subtitle")
+  notes       String? @map("notes")
 
-  issuedAt DateTime @default(now()) @map("issued_at") @db.Timestamptz
+  issuedAt  DateTime  @default(now()) @map("issued_at") @db.Timestamptz
+  expiresAt DateTime? @map("expires_at") @db.Timestamptz
+
+  fileKey          String? @map("file_key")
+  fileMimeType     String? @map("file_mime_type")
+  originalFileName String? @map("original_file_name")
+  issuedById       Int?    @map("issued_by_id")
+  issuedBy         User?   @relation("CertificateIssuer", fields: [issuedById], references: [id], onDelete: SetNull)
 
   status      String   @default("ACTIVE") @map("status")
   revokedAt   DateTime? @map("revoked_at") @db.Timestamptz
@@ -617,8 +682,526 @@ model Certificate {
   
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
 
-  @@unique([userId, courseId])
   @@index([userId])
   @@index([courseId])
+  @@index([issuedById])
   @@map("certificates")
+}
+
+// =====================================================
+// MULTI-COURSE WHATSAPP ENROLLMENT REQUESTS
+// =====================================================
+
+model EnrollmentRequest {
+  id            Int                     @id @default(autoincrement())
+  referenceCode String                  @unique @map("reference_code")
+  studentName   String                  @map("student_name")
+  studentEmail  String                  @map("student_email")
+  studentPhone  String                  @map("student_phone")
+
+  matchedUserId Int?                    @map("matched_user_id")
+  matchedUser   User?                   @relation("MatchedEnrollmentRequests", fields: [matchedUserId], references: [id], onDelete: SetNull)
+
+  status        EnrollmentRequestStatus @default(PENDING)
+  totalAmount   Decimal                 @default(0) @db.Decimal(10, 2) @map("total_amount")
+  whatsappSentAt DateTime?              @map("whatsapp_sent_at") @db.Timestamptz
+
+  approvedById  Int?                    @map("approved_by_id")
+  approvedBy    User?                   @relation("ApprovedEnrollmentRequests", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedAt    DateTime?               @map("approved_at") @db.Timestamptz
+
+  rejectedById    Int?                  @map("rejected_by_id")
+  rejectedBy      User?                 @relation("RejectedEnrollmentRequests", fields: [rejectedById], references: [id], onDelete: SetNull)
+  rejectedAt      DateTime?             @map("rejected_at") @db.Timestamptz
+  rejectionReason String?               @map("rejection_reason")
+
+  paymentId     Int?                    @map("payment_id")
+  payment       Payment?                @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  items                EnrollmentRequestItem[]
+  paymentVerifications PaymentVerification[]
+
+  createdAt     DateTime                @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime                @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([status])
+  @@index([studentEmail])
+  @@index([studentPhone])
+  @@index([createdAt])
+  @@map("enrollment_requests")
+}
+
+model EnrollmentRequestItem {
+  id           Int               @id @default(autoincrement())
+  requestId    Int               @map("request_id")
+  request      EnrollmentRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  courseId     Int               @map("course_id")
+  course       Course            @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  courseTitle  String            @map("course_title")
+  courseCode   String?           @map("course_code")
+  durationDays Int               @map("duration_days")
+  price        Decimal           @db.Decimal(10, 2)
+
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  @@unique([requestId, courseId])
+  @@index([requestId])
+  @@index([courseId])
+  @@map("enrollment_request_items")
+}
+
+model PaymentVerification {
+  id             Int                       @id @default(autoincrement())
+  requestId      Int                       @map("request_id")
+  request        EnrollmentRequest         @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  paymentId      Int?                      @map("payment_id")
+  payment        Payment?                  @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  provider       PaymentProvider           @default(OFFLINE)
+  transactionRef String?                   @map("transaction_ref")
+  verifiedAmount Decimal                   @db.Decimal(10, 2) @map("verified_amount")
+  status         PaymentVerificationStatus @default(VERIFIED)
+  notes          String?
+
+  verifiedById   Int?                      @map("verified_by_id")
+  verifiedBy     User?                     @relation("VerifiedPayments", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt     DateTime                  @default(now()) @map("verified_at") @db.Timestamptz
+
+  createdAt      DateTime                  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime                  @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([requestId])
+  @@index([status])
+  @@index([transactionRef])
+  @@map("payment_verifications")
+}
+
+model ActivationToken {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  user        User      @relation("UserActivationTokens", fields: [userId], references: [id], onDelete: Cascade)
+
+  tokenHash   String    @unique @map("token_hash")
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz
+  usedAt      DateTime? @map("used_at") @db.Timestamptz
+
+  createdById Int?      @map("created_by_id")
+  createdBy   User?     @relation("IssuedActivationTokens", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("activation_tokens")
+}
+
+model AcademySetting {
+  id                  Int      @id @default(autoincrement())
+  key                 String   @unique
+  whatsappNumber      String?  @map("whatsapp_number")
+  paymentQrUrl        String?  @map("payment_qr_url")
+  paymentInstructions String?  @map("payment_instructions")
+  updatedById         Int?     @map("updated_by_id")
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("academy_settings")
+}
+
+// =====================================================
+// COURSE VIDEO CAPTURE MODERATION
+// =====================================================
+
+model CourseVideoCaptureAttempt {
+  id       Int    @id @default(autoincrement())
+  userId   Int    @map("user_id")
+  user     User   @relation("CourseCaptureStudent", fields: [userId], references: [id], onDelete: Cascade)
+  courseId Int    @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessonId Int    @map("lesson_id")
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  attemptCount  Int       @default(1) @map("attempt_count")
+  status        String    @default("WARNING") @map("status")
+  isPaused      Boolean   @default(false) @map("is_paused")
+  lastReason    String    @map("last_reason")
+  lastAttemptAt DateTime  @default(now()) @map("last_attempt_at") @db.Timestamptz
+  pausedAt      DateTime? @map("paused_at") @db.Timestamptz
+  resolvedAt    DateTime? @map("resolved_at") @db.Timestamptz
+  resolvedById  Int?      @map("resolved_by_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([userId, lessonId])
+  @@index([courseId, status])
+  @@index([isPaused, lastAttemptAt])
+  @@map("course_video_capture_attempts")
+}
+
+// Course-level state for recorded-video capture moderation (one row per student+course).
+// CourseVideoCaptureAttempt above stays as the per-lesson incident history / admin alert rows.
+model CourseCaptureRestriction {
+  id       Int    @id @default(autoincrement())
+  userId   Int    @map("user_id")
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId Int    @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  status         String    @default("OK") @map("status") // OK | WARNING | RESTRICTED
+  attemptCount   Int       @default(0) @map("attempt_count") // current moderation period
+  lifetimeCount  Int       @default(0) @map("lifetime_count")
+  lastLessonId   Int?      @map("last_lesson_id")
+  lastReason     String?   @map("last_reason")
+  lastSignalAt   DateTime? @map("last_signal_at") @db.Timestamptz
+  lastAttemptAt  DateTime? @map("last_attempt_at") @db.Timestamptz
+  warningAckAt   DateTime? @map("warning_ack_at") @db.Timestamptz
+  restrictedAt   DateTime? @map("restricted_at") @db.Timestamptz
+  resolvedAt     DateTime? @map("resolved_at") @db.Timestamptz
+  resolvedById   Int?      @map("resolved_by_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([userId, courseId])
+  @@index([status])
+  @@map("course_capture_restrictions")
+}
+
+model InventorySupplier {
+  id        String   @id @default(uuid())
+  name      String
+  contact   String   @default("")
+  email     String   @default("")
+  address   String   @default("")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  products InventoryProduct[]
+
+  @@map("inventory_suppliers")
+}
+
+model InventoryProduct {
+  id                String    @id @default(uuid())
+  name              String
+  sku               String    @unique
+  barcode           String    @default("")
+  category          String    @default("Salon Supplies")
+  brand             String    @default("")
+  description       String    @default("")
+  supplierId        String?   @map("supplier_id")
+  quantity          Int       @default(0)
+  minimumStock      Int       @default(0) @map("minimum_stock")
+  purchasePrice     Decimal   @default(0) @map("purchase_price") @db.Decimal(10, 2)
+  sellingPrice      Decimal   @default(0) @map("selling_price") @db.Decimal(10, 2)
+  manufacturingDate DateTime? @map("manufacturing_date") @db.Date
+  expiryDate        DateTime? @map("expiry_date") @db.Date
+  unit              String    @default("pcs")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  supplier  InventorySupplier?       @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  movements InventoryStockMovement[]
+
+  @@index([supplierId])
+  @@index([category])
+  @@map("inventory_products")
+}
+
+model InventoryStockMovement {
+  id        String   @id @default(uuid())
+  productId String   @map("product_id")
+  type      String
+  quantity  Int
+  date      DateTime @default(now()) @db.Timestamptz
+  note      String   @default("")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  product InventoryProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([date])
+  @@map("inventory_stock_movements")
+}
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String   @default("")
+  course    String
+  source    String   @default("Instagram")
+  assigned  String   @default("")
+  status    String   @default("New")
+  date      DateTime @db.Date
+  followUp  DateTime? @map("follow_up") @db.Date
+  notes     String   @default("")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([phone])
+  @@index([status])
+  @@index([followUp])
+  @@map("enquiries")
+}
+
+model LiveCaptureAttempt {
+  id        Int @id @default(autoincrement())
+  sessionId Int @map("session_id")
+  studentId Int @map("student_id")
+
+  session LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  attemptCount   Int               @default(0) @map("attempt_count")
+  mutedTrackSids String[]          @default([]) @map("muted_track_sids")
+  status         LiveCaptureStatus @default(WARNING)
+  isPaused       Boolean           @default(false) @map("is_paused")
+  lastReason     String?           @map("last_reason")
+
+  lastAttemptAt DateTime? @map("last_attempt_at") @db.Timestamptz
+  pausedAt      DateTime? @map("paused_at") @db.Timestamptz
+  resolvedAt    DateTime? @map("resolved_at") @db.Timestamptz
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([sessionId, studentId])
+  @@index([studentId])
+  @@index([sessionId, status])
+  @@map("live_capture_attempts")
+}
+
+
+ 
+// -----------------------------------------------------
+// 1. SALON CUSTOMERS
+// -----------------------------------------------------
+ 
+model SalonCustomer {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  phone     String
+  email     String?
+  address   String?
+  notes     String?
+ 
+  appointments Appointment[]
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([phone])
+  @@index([name])
+  @@map("salon_customers")
+}
+ 
+// -----------------------------------------------------
+// 2. SALON STAFF
+// -----------------------------------------------------
+ 
+model SalonStaff {
+  id           String  @id @default(uuid()) @db.Uuid
+  sourceStaffId String? @unique @map("source_staff_id")
+  name         String
+  email        String?
+  phone        String
+  designation  String
+  staffType    String  @map("staff_type")
+  department   String?
+  status       String  @default("ACTIVE")
+ 
+  // Existing HR information
+  salary       Decimal  @default(0) @db.Decimal(10, 2)
+  joiningDate  DateTime @default(now()) @map("joining_date") @db.Date
+  dateOfBirth  DateTime? @map("date_of_birth") @db.Date
+  attendance   String   @default("Absent")
+  avatar       String?
+  experience   Int      @default(0)
+  skills       String[] @default([])
+ 
+  appointments Appointment[]
+  workingHours SalonStaffWorkingHour[]
+  leaves       SalonStaffLeave[]
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([status, staffType])
+  @@index([name])
+  @@map("salon_staff")
+}
+ 
+// -----------------------------------------------------
+// 3. SALON SERVICES
+// -----------------------------------------------------
+ 
+model SalonService {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String
+  category    String
+  description String?
+  price       Decimal @db.Decimal(10, 2)
+  duration    Int
+  image       String?
+  status      String  @default("ACTIVE")
+ 
+  appointments Appointment[]
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([status])
+  @@index([category])
+  @@map("salon_services")
+}
+ 
+// -----------------------------------------------------
+// 4. APPOINTMENTS
+// -----------------------------------------------------
+ 
+model Appointment {
+  id                String   @id @default(uuid()) @db.Uuid
+  appointmentNumber String   @unique @map("appointment_number")
+ 
+  customerId String        @map("customer_id") @db.Uuid
+  customer   SalonCustomer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+ 
+  // Customer details snapshot
+  customerName  String @map("customer_name")
+  customerPhone String @map("customer_phone")
+ 
+  staffId String?    @map("staff_id") @db.Uuid
+  staff   SalonStaff? @relation(fields: [staffId], references: [id], onDelete: Restrict)
+  serviceId String       @map("service_id") @db.Uuid
+  service   SalonService @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+ 
+  // Service details snapshot
+  serviceName     String  @map("service_name")
+  durationMinutes Int     @map("duration_minutes")
+  amount          Decimal @db.Decimal(10, 2)
+ 
+  appointmentDate DateTime @map("appointment_date") @db.Date
+  startTime       DateTime @map("start_time") @db.Time(6)
+  endTime         DateTime @map("end_time") @db.Time(6)
+ 
+  status String @default("PENDING")
+  notes  String?
+ 
+  // Existing admin user IDs; no changes to Academy User model
+  createdBy Int  @map("created_by")
+  updatedBy Int? @map("updated_by")
+ 
+  history  AppointmentHistory[]
+  payments AppointmentPayment[]
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([customerId])
+  @@index([staffId, appointmentDate])
+  @@index([serviceId])
+  @@index([appointmentDate, status])
+  @@map("appointments")
+}
+ 
+// -----------------------------------------------------
+// 5. APPOINTMENT HISTORY
+// -----------------------------------------------------
+ 
+model AppointmentHistory {
+  id            String      @id @default(uuid()) @db.Uuid
+  appointmentId String      @map("appointment_id") @db.Uuid
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+ 
+  action     String
+  oldValues  Json?  @map("old_values") @db.JsonB
+  newValues  Json?  @map("new_values") @db.JsonB
+  changedBy  Int    @map("changed_by")
+  reason     String?
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+ 
+  @@index([appointmentId, createdAt])
+  @@index([changedBy])
+  @@map("appointment_history")
+}
+ 
+// -----------------------------------------------------
+// 6. APPOINTMENT PAYMENTS
+// -----------------------------------------------------
+ 
+model AppointmentPayment {
+  id            String      @id @default(uuid()) @db.Uuid
+  appointmentId String      @map("appointment_id") @db.Uuid
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+ 
+  // PAYMENT or REFUND
+  transactionType String @default("PAYMENT") @map("transaction_type")
+ 
+  amount        Decimal @db.Decimal(10, 2)
+  paymentMethod String  @map("payment_method")
+ 
+  // PENDING, PAID, FAILED
+  status String @default("PENDING")
+ 
+  transactionReference String? @map("transaction_reference")
+  notes                String?
+ 
+  receivedBy Int? @map("received_by")
+  paidAt     DateTime? @map("paid_at") @db.Timestamptz
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([appointmentId, status])
+  @@index([transactionReference])
+  @@map("appointment_payments")
+}
+ 
+// -----------------------------------------------------
+// 7. STAFF WORKING HOURS
+// -----------------------------------------------------
+ 
+model SalonStaffWorkingHour {
+  id      String    @id @default(uuid()) @db.Uuid
+  staffId String    @map("staff_id") @db.Uuid
+  staff   SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+ 
+  // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  dayOfWeek Int      @map("day_of_week")
+  startTime DateTime @map("start_time") @db.Time(6)
+  endTime   DateTime @map("end_time") @db.Time(6)
+  isWorking Boolean  @default(true) @map("is_working")
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([staffId, dayOfWeek])
+  @@map("salon_staff_working_hours")
+}
+ 
+// -----------------------------------------------------
+// 8. STAFF LEAVES
+// -----------------------------------------------------
+ 
+model SalonStaffLeave {
+  id      String    @id @default(uuid()) @db.Uuid
+  staffId String    @map("staff_id") @db.Uuid
+  staff   SalonStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+ 
+  startDate DateTime @map("start_date") @db.Date
+  endDate   DateTime @map("end_date") @db.Date
+ 
+  reason     String?
+  status     String  @default("PENDING")
+  approvedBy Int?    @map("approved_by")
+ 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+ 
+  @@index([staffId, startDate, endDate])
+  @@index([status])
+  @@map("salon_staff_leaves")
 }

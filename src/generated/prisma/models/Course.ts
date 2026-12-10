@@ -289,6 +289,9 @@ export type CourseWhereInput = {
   liveRecordings?: Prisma.LiveRecordingListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionListRelationFilter
 }
 
 export type CourseOrderByWithRelationInput = {
@@ -313,6 +316,9 @@ export type CourseOrderByWithRelationInput = {
   liveRecordings?: Prisma.LiveRecordingOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   certificates?: Prisma.CertificateOrderByRelationAggregateInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemOrderByRelationAggregateInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptOrderByRelationAggregateInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionOrderByRelationAggregateInput
 }
 
 export type CourseWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +346,9 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   liveRecordings?: Prisma.LiveRecordingListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionListRelationFilter
 }, "id" | "courseCode">
 
 export type CourseOrderByWithAggregationInput = {
@@ -401,6 +410,9 @@ export type CourseCreateInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateInput = {
@@ -425,6 +437,9 @@ export type CourseUncheckedCreateInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUpdateInput = {
@@ -448,6 +463,9 @@ export type CourseUpdateInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateInput = {
@@ -472,6 +490,9 @@ export type CourseUncheckedUpdateInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyInput = {
@@ -729,12 +750,56 @@ export type CourseCreateNestedOneWithoutCertificatesInput = {
   connect?: Prisma.CourseWhereUniqueInput
 }
 
-export type CourseUpdateOneRequiredWithoutCertificatesNestedInput = {
+export type CourseUpdateOneWithoutCertificatesNestedInput = {
   create?: Prisma.XOR<Prisma.CourseCreateWithoutCertificatesInput, Prisma.CourseUncheckedCreateWithoutCertificatesInput>
   connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCertificatesInput
   upsert?: Prisma.CourseUpsertWithoutCertificatesInput
+  disconnect?: Prisma.CourseWhereInput | boolean
+  delete?: Prisma.CourseWhereInput | boolean
   connect?: Prisma.CourseWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutCertificatesInput, Prisma.CourseUpdateWithoutCertificatesInput>, Prisma.CourseUncheckedUpdateWithoutCertificatesInput>
+}
+
+export type CourseCreateNestedOneWithoutEnrollmentRequestItemsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedCreateWithoutEnrollmentRequestItemsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutEnrollmentRequestItemsInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutEnrollmentRequestItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedCreateWithoutEnrollmentRequestItemsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutEnrollmentRequestItemsInput
+  upsert?: Prisma.CourseUpsertWithoutEnrollmentRequestItemsInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutEnrollmentRequestItemsInput, Prisma.CourseUpdateWithoutEnrollmentRequestItemsInput>, Prisma.CourseUncheckedUpdateWithoutEnrollmentRequestItemsInput>
+}
+
+export type CourseCreateNestedOneWithoutCourseCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutCourseCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseCaptureAttemptsInput
+  upsert?: Prisma.CourseUpsertWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput, Prisma.CourseUpdateWithoutCourseCaptureAttemptsInput>, Prisma.CourseUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
+export type CourseCreateNestedOneWithoutCourseCaptureRestrictionsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseCaptureRestrictionsInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutCourseCaptureRestrictionsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseCaptureRestrictionsInput
+  upsert?: Prisma.CourseUpsertWithoutCourseCaptureRestrictionsInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutCourseCaptureRestrictionsInput, Prisma.CourseUpdateWithoutCourseCaptureRestrictionsInput>, Prisma.CourseUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
 }
 
 export type CourseCreateWithoutLearningPointsInput = {
@@ -757,6 +822,9 @@ export type CourseCreateWithoutLearningPointsInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutLearningPointsInput = {
@@ -780,6 +848,9 @@ export type CourseUncheckedCreateWithoutLearningPointsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutLearningPointsInput = {
@@ -818,6 +889,9 @@ export type CourseUpdateWithoutLearningPointsInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutLearningPointsInput = {
@@ -841,6 +915,9 @@ export type CourseUncheckedUpdateWithoutLearningPointsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutModulesInput = {
@@ -863,6 +940,9 @@ export type CourseCreateWithoutModulesInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutModulesInput = {
@@ -886,6 +966,9 @@ export type CourseUncheckedCreateWithoutModulesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutModulesInput = {
@@ -924,6 +1007,9 @@ export type CourseUpdateWithoutModulesInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutModulesInput = {
@@ -947,6 +1033,9 @@ export type CourseUncheckedUpdateWithoutModulesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutEnrollmentsInput = {
@@ -969,6 +1058,9 @@ export type CourseCreateWithoutEnrollmentsInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutEnrollmentsInput = {
@@ -992,6 +1084,9 @@ export type CourseUncheckedCreateWithoutEnrollmentsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutEnrollmentsInput = {
@@ -1030,6 +1125,9 @@ export type CourseUpdateWithoutEnrollmentsInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1053,6 +1151,9 @@ export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutLiveClassesInput = {
@@ -1075,6 +1176,9 @@ export type CourseCreateWithoutLiveClassesInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutLiveClassesInput = {
@@ -1098,6 +1202,9 @@ export type CourseUncheckedCreateWithoutLiveClassesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutLiveClassesInput = {
@@ -1136,6 +1243,9 @@ export type CourseUpdateWithoutLiveClassesInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutLiveClassesInput = {
@@ -1159,6 +1269,9 @@ export type CourseUncheckedUpdateWithoutLiveClassesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutRecordingsInput = {
@@ -1181,6 +1294,9 @@ export type CourseCreateWithoutRecordingsInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutRecordingsInput = {
@@ -1204,6 +1320,9 @@ export type CourseUncheckedCreateWithoutRecordingsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutRecordingsInput = {
@@ -1242,6 +1361,9 @@ export type CourseUpdateWithoutRecordingsInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutRecordingsInput = {
@@ -1265,6 +1387,9 @@ export type CourseUncheckedUpdateWithoutRecordingsInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutLiveClassSeriesInput = {
@@ -1287,6 +1412,9 @@ export type CourseCreateWithoutLiveClassSeriesInput = {
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutLiveClassSeriesInput = {
@@ -1310,6 +1438,9 @@ export type CourseUncheckedCreateWithoutLiveClassSeriesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutLiveClassSeriesInput = {
@@ -1348,6 +1479,9 @@ export type CourseUpdateWithoutLiveClassSeriesInput = {
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutLiveClassSeriesInput = {
@@ -1371,6 +1505,9 @@ export type CourseUncheckedUpdateWithoutLiveClassSeriesInput = {
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutLiveRecordingsInput = {
@@ -1393,6 +1530,9 @@ export type CourseCreateWithoutLiveRecordingsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutLiveRecordingsInput = {
@@ -1416,6 +1556,9 @@ export type CourseUncheckedCreateWithoutLiveRecordingsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutLiveRecordingsInput = {
@@ -1454,6 +1597,9 @@ export type CourseUpdateWithoutLiveRecordingsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutLiveRecordingsInput = {
@@ -1477,6 +1623,9 @@ export type CourseUncheckedUpdateWithoutLiveRecordingsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutPaymentsInput = {
@@ -1499,6 +1648,9 @@ export type CourseCreateWithoutPaymentsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutPaymentsInput = {
@@ -1522,6 +1674,9 @@ export type CourseUncheckedCreateWithoutPaymentsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutPaymentsInput = {
@@ -1560,6 +1715,9 @@ export type CourseUpdateWithoutPaymentsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutPaymentsInput = {
@@ -1583,6 +1741,9 @@ export type CourseUncheckedUpdateWithoutPaymentsInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutCertificatesInput = {
@@ -1605,6 +1766,9 @@ export type CourseCreateWithoutCertificatesInput = {
   liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
   liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutCertificatesInput = {
@@ -1628,6 +1792,9 @@ export type CourseUncheckedCreateWithoutCertificatesInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
   liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCertificatesInput = {
@@ -1666,6 +1833,9 @@ export type CourseUpdateWithoutCertificatesInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
   liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutCertificatesInput = {
@@ -1689,6 +1859,363 @@ export type CourseUncheckedUpdateWithoutCertificatesInput = {
   liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
   liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutEnrollmentRequestItemsInput = {
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutEnrollmentRequestItemsInput = {
+  id?: number
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleUncheckedCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassUncheckedCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingUncheckedCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutEnrollmentRequestItemsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedCreateWithoutEnrollmentRequestItemsInput>
+}
+
+export type CourseUpsertWithoutEnrollmentRequestItemsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedUpdateWithoutEnrollmentRequestItemsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedCreateWithoutEnrollmentRequestItemsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutEnrollmentRequestItemsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutEnrollmentRequestItemsInput, Prisma.CourseUncheckedUpdateWithoutEnrollmentRequestItemsInput>
+}
+
+export type CourseUpdateWithoutEnrollmentRequestItemsInput = {
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutEnrollmentRequestItemsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUncheckedUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUncheckedUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutCourseCaptureAttemptsInput = {
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutCourseCaptureAttemptsInput = {
+  id?: number
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleUncheckedCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassUncheckedCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingUncheckedCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutCourseCaptureAttemptsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureAttemptsInput>
+}
+
+export type CourseUpsertWithoutCourseCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutCourseCaptureAttemptsInput, Prisma.CourseUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
+export type CourseUpdateWithoutCourseCaptureAttemptsInput = {
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutCourseCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUncheckedUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUncheckedUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutCourseCaptureRestrictionsInput = {
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutCourseCaptureRestrictionsInput = {
+  id?: number
+  courseCode?: string | null
+  title: string
+  description?: string | null
+  imageUrl?: string | null
+  icon?: string
+  durationDays: number
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CourseStatus
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedCreateNestedManyWithoutCourseInput
+  modules?: Prisma.ModuleUncheckedCreateNestedManyWithoutCourseInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput
+  liveClasses?: Prisma.LiveClassUncheckedCreateNestedManyWithoutCourseInput
+  recordings?: Prisma.RecordingUncheckedCreateNestedManyWithoutCourseInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedCreateNestedManyWithoutCourseInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedCreateNestedManyWithoutCourseInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCourseInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutCourseInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedCreateNestedManyWithoutCourseInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutCourseCaptureRestrictionsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+}
+
+export type CourseUpsertWithoutCourseCaptureRestrictionsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutCourseCaptureRestrictionsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutCourseCaptureRestrictionsInput, Prisma.CourseUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
+}
+
+export type CourseUpdateWithoutCourseCaptureRestrictionsInput = {
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutCourseCaptureRestrictionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  courseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  durationDays?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningPoints?: Prisma.CourseLearningPointUncheckedUpdateManyWithoutCourseNestedInput
+  modules?: Prisma.ModuleUncheckedUpdateManyWithoutCourseNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput
+  liveClasses?: Prisma.LiveClassUncheckedUpdateManyWithoutCourseNestedInput
+  recordings?: Prisma.RecordingUncheckedUpdateManyWithoutCourseNestedInput
+  liveClassSeries?: Prisma.LiveClassSeriesUncheckedUpdateManyWithoutCourseNestedInput
+  liveRecordings?: Prisma.LiveRecordingUncheckedUpdateManyWithoutCourseNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutCourseNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutCourseNestedInput
+  enrollmentRequestItems?: Prisma.EnrollmentRequestItemUncheckedUpdateManyWithoutCourseNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 
@@ -1706,6 +2233,9 @@ export type CourseCountOutputType = {
   liveRecordings: number
   payments: number
   certificates: number
+  enrollmentRequestItems: number
+  courseCaptureAttempts: number
+  courseCaptureRestrictions: number
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1718,6 +2248,9 @@ export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   liveRecordings?: boolean | CourseCountOutputTypeCountLiveRecordingsArgs
   payments?: boolean | CourseCountOutputTypeCountPaymentsArgs
   certificates?: boolean | CourseCountOutputTypeCountCertificatesArgs
+  enrollmentRequestItems?: boolean | CourseCountOutputTypeCountEnrollmentRequestItemsArgs
+  courseCaptureAttempts?: boolean | CourseCountOutputTypeCountCourseCaptureAttemptsArgs
+  courseCaptureRestrictions?: boolean | CourseCountOutputTypeCountCourseCaptureRestrictionsArgs
 }
 
 /**
@@ -1793,6 +2326,27 @@ export type CourseCountOutputTypeCountCertificatesArgs<ExtArgs extends runtime.T
   where?: Prisma.CertificateWhereInput
 }
 
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountEnrollmentRequestItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentRequestItemWhereInput
+}
+
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountCourseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
+}
+
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountCourseCaptureRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseCaptureRestrictionWhereInput
+}
+
 
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1816,6 +2370,9 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   liveRecordings?: boolean | Prisma.Course$liveRecordingsArgs<ExtArgs>
   payments?: boolean | Prisma.Course$paymentsArgs<ExtArgs>
   certificates?: boolean | Prisma.Course$certificatesArgs<ExtArgs>
+  enrollmentRequestItems?: boolean | Prisma.Course$enrollmentRequestItemsArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.Course$courseCaptureAttemptsArgs<ExtArgs>
+  courseCaptureRestrictions?: boolean | Prisma.Course$courseCaptureRestrictionsArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
@@ -1875,6 +2432,9 @@ export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   liveRecordings?: boolean | Prisma.Course$liveRecordingsArgs<ExtArgs>
   payments?: boolean | Prisma.Course$paymentsArgs<ExtArgs>
   certificates?: boolean | Prisma.Course$certificatesArgs<ExtArgs>
+  enrollmentRequestItems?: boolean | Prisma.Course$enrollmentRequestItemsArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.Course$courseCaptureAttemptsArgs<ExtArgs>
+  courseCaptureRestrictions?: boolean | Prisma.Course$courseCaptureRestrictionsArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CourseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1892,6 +2452,9 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     liveRecordings: Prisma.$LiveRecordingPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     certificates: Prisma.$CertificatePayload<ExtArgs>[]
+    enrollmentRequestItems: Prisma.$EnrollmentRequestItemPayload<ExtArgs>[]
+    courseCaptureAttempts: Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>[]
+    courseCaptureRestrictions: Prisma.$CourseCaptureRestrictionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2309,6 +2872,9 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
   liveRecordings<T extends Prisma.Course$liveRecordingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$liveRecordingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveRecordingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Course$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   certificates<T extends Prisma.Course$certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enrollmentRequestItems<T extends Prisma.Course$enrollmentRequestItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$enrollmentRequestItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentRequestItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseCaptureAttempts<T extends Prisma.Course$courseCaptureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$courseCaptureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseCaptureRestrictions<T extends Prisma.Course$courseCaptureRestrictionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$courseCaptureRestrictionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseCaptureRestrictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2951,6 +3517,78 @@ export type Course$certificatesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
+}
+
+/**
+ * Course.enrollmentRequestItems
+ */
+export type Course$enrollmentRequestItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentRequestItem
+   */
+  select?: Prisma.EnrollmentRequestItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentRequestItem
+   */
+  omit?: Prisma.EnrollmentRequestItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentRequestItemInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentRequestItemWhereInput
+  orderBy?: Prisma.EnrollmentRequestItemOrderByWithRelationInput | Prisma.EnrollmentRequestItemOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentRequestItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentRequestItemScalarFieldEnum | Prisma.EnrollmentRequestItemScalarFieldEnum[]
+}
+
+/**
+ * Course.courseCaptureAttempts
+ */
+export type Course$courseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseVideoCaptureAttempt
+   */
+  select?: Prisma.CourseVideoCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseVideoCaptureAttempt
+   */
+  omit?: Prisma.CourseVideoCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseVideoCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
+  orderBy?: Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput | Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.CourseVideoCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseVideoCaptureAttemptScalarFieldEnum | Prisma.CourseVideoCaptureAttemptScalarFieldEnum[]
+}
+
+/**
+ * Course.courseCaptureRestrictions
+ */
+export type Course$courseCaptureRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseCaptureRestriction
+   */
+  select?: Prisma.CourseCaptureRestrictionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseCaptureRestriction
+   */
+  omit?: Prisma.CourseCaptureRestrictionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseCaptureRestrictionInclude<ExtArgs> | null
+  where?: Prisma.CourseCaptureRestrictionWhereInput
+  orderBy?: Prisma.CourseCaptureRestrictionOrderByWithRelationInput | Prisma.CourseCaptureRestrictionOrderByWithRelationInput[]
+  cursor?: Prisma.CourseCaptureRestrictionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseCaptureRestrictionScalarFieldEnum | Prisma.CourseCaptureRestrictionScalarFieldEnum[]
 }
 
 /**

@@ -1,3 +1,2 @@
-import { route, ok } from "@/lib/api";
-import { verifyCodeSchema, verifyActivationCode } from "@/modules/auth";
-export const POST = route(async (req) => { const b = verifyCodeSchema.parse(await req.json()); return ok(await verifyActivationCode(b.identifier, b.code)); });
+// Route entry only — the implementation lives in shared/api/auth/activation/verify/route.ts
+export { POST } from "@/shared/api/auth/activation/verify/route";

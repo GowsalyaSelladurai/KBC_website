@@ -30,23 +30,34 @@ export type CertificateAvgAggregateOutputType = {
   id: number | null
   userId: number | null
   courseId: number | null
+  issuedById: number | null
 }
 
 export type CertificateSumAggregateOutputType = {
   id: number | null
   userId: number | null
   courseId: number | null
+  issuedById: number | null
 }
 
 export type CertificateMinAggregateOutputType = {
   id: number | null
   userId: number | null
   courseId: number | null
+  autoCompletionKey: string | null
+  issuanceSource: string | null
   certificateNumber: string | null
   verificationToken: string | null
   studentName: string | null
   courseTitle: string | null
+  subtitle: string | null
+  notes: string | null
   issuedAt: Date | null
+  expiresAt: Date | null
+  fileKey: string | null
+  fileMimeType: string | null
+  originalFileName: string | null
+  issuedById: number | null
   status: string | null
   revokedAt: Date | null
   revokeReason: string | null
@@ -57,11 +68,20 @@ export type CertificateMaxAggregateOutputType = {
   id: number | null
   userId: number | null
   courseId: number | null
+  autoCompletionKey: string | null
+  issuanceSource: string | null
   certificateNumber: string | null
   verificationToken: string | null
   studentName: string | null
   courseTitle: string | null
+  subtitle: string | null
+  notes: string | null
   issuedAt: Date | null
+  expiresAt: Date | null
+  fileKey: string | null
+  fileMimeType: string | null
+  originalFileName: string | null
+  issuedById: number | null
   status: string | null
   revokedAt: Date | null
   revokeReason: string | null
@@ -72,11 +92,20 @@ export type CertificateCountAggregateOutputType = {
   id: number
   userId: number
   courseId: number
+  autoCompletionKey: number
+  issuanceSource: number
   certificateNumber: number
   verificationToken: number
   studentName: number
   courseTitle: number
+  subtitle: number
+  notes: number
   issuedAt: number
+  expiresAt: number
+  fileKey: number
+  fileMimeType: number
+  originalFileName: number
+  issuedById: number
   status: number
   revokedAt: number
   revokeReason: number
@@ -89,23 +118,34 @@ export type CertificateAvgAggregateInputType = {
   id?: true
   userId?: true
   courseId?: true
+  issuedById?: true
 }
 
 export type CertificateSumAggregateInputType = {
   id?: true
   userId?: true
   courseId?: true
+  issuedById?: true
 }
 
 export type CertificateMinAggregateInputType = {
   id?: true
   userId?: true
   courseId?: true
+  autoCompletionKey?: true
+  issuanceSource?: true
   certificateNumber?: true
   verificationToken?: true
   studentName?: true
   courseTitle?: true
+  subtitle?: true
+  notes?: true
   issuedAt?: true
+  expiresAt?: true
+  fileKey?: true
+  fileMimeType?: true
+  originalFileName?: true
+  issuedById?: true
   status?: true
   revokedAt?: true
   revokeReason?: true
@@ -116,11 +156,20 @@ export type CertificateMaxAggregateInputType = {
   id?: true
   userId?: true
   courseId?: true
+  autoCompletionKey?: true
+  issuanceSource?: true
   certificateNumber?: true
   verificationToken?: true
   studentName?: true
   courseTitle?: true
+  subtitle?: true
+  notes?: true
   issuedAt?: true
+  expiresAt?: true
+  fileKey?: true
+  fileMimeType?: true
+  originalFileName?: true
+  issuedById?: true
   status?: true
   revokedAt?: true
   revokeReason?: true
@@ -131,11 +180,20 @@ export type CertificateCountAggregateInputType = {
   id?: true
   userId?: true
   courseId?: true
+  autoCompletionKey?: true
+  issuanceSource?: true
   certificateNumber?: true
   verificationToken?: true
   studentName?: true
   courseTitle?: true
+  subtitle?: true
+  notes?: true
   issuedAt?: true
+  expiresAt?: true
+  fileKey?: true
+  fileMimeType?: true
+  originalFileName?: true
+  issuedById?: true
   status?: true
   revokedAt?: true
   revokeReason?: true
@@ -232,12 +290,21 @@ export type CertificateGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type CertificateGroupByOutputType = {
   id: number
   userId: number
-  courseId: number
+  courseId: number | null
+  autoCompletionKey: string | null
+  issuanceSource: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle: string | null
+  notes: string | null
   issuedAt: Date
+  expiresAt: Date | null
+  fileKey: string | null
+  fileMimeType: string | null
+  originalFileName: string | null
+  issuedById: number | null
   status: string
   revokedAt: Date | null
   revokeReason: string | null
@@ -270,67 +337,105 @@ export type CertificateWhereInput = {
   NOT?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[]
   id?: Prisma.IntFilter<"Certificate"> | number
   userId?: Prisma.IntFilter<"Certificate"> | number
-  courseId?: Prisma.IntFilter<"Certificate"> | number
+  courseId?: Prisma.IntNullableFilter<"Certificate"> | number | null
+  autoCompletionKey?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  issuanceSource?: Prisma.StringFilter<"Certificate"> | string
   certificateNumber?: Prisma.StringFilter<"Certificate"> | string
   verificationToken?: Prisma.StringFilter<"Certificate"> | string
   studentName?: Prisma.StringFilter<"Certificate"> | string
   courseTitle?: Prisma.StringFilter<"Certificate"> | string
+  subtitle?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  notes?: Prisma.StringNullableFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
+  fileKey?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  fileMimeType?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  originalFileName?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  issuedById?: Prisma.IntNullableFilter<"Certificate"> | number | null
   status?: Prisma.StringFilter<"Certificate"> | string
   revokedAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
   revokeReason?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
+  course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  issuedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type CertificateOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  courseId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoCompletionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuanceSource?: Prisma.SortOrder
   certificateNumber?: Prisma.SortOrder
   verificationToken?: Prisma.SortOrder
   studentName?: Prisma.SortOrder
   courseTitle?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalFileName?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokeReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
+  issuedBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type CertificateWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  autoCompletionKey?: string
   certificateNumber?: string
   verificationToken?: string
-  userId_courseId?: Prisma.CertificateUserIdCourseIdCompoundUniqueInput
   AND?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[]
   OR?: Prisma.CertificateWhereInput[]
   NOT?: Prisma.CertificateWhereInput | Prisma.CertificateWhereInput[]
   userId?: Prisma.IntFilter<"Certificate"> | number
-  courseId?: Prisma.IntFilter<"Certificate"> | number
+  courseId?: Prisma.IntNullableFilter<"Certificate"> | number | null
+  issuanceSource?: Prisma.StringFilter<"Certificate"> | string
   studentName?: Prisma.StringFilter<"Certificate"> | string
   courseTitle?: Prisma.StringFilter<"Certificate"> | string
+  subtitle?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  notes?: Prisma.StringNullableFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
+  fileKey?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  fileMimeType?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  originalFileName?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  issuedById?: Prisma.IntNullableFilter<"Certificate"> | number | null
   status?: Prisma.StringFilter<"Certificate"> | string
   revokedAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
   revokeReason?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  course?: Prisma.XOR<Prisma.CourseScalarRelationFilter, Prisma.CourseWhereInput>
-}, "id" | "certificateNumber" | "verificationToken" | "userId_courseId">
+  course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
+  issuedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+}, "id" | "autoCompletionKey" | "certificateNumber" | "verificationToken">
 
 export type CertificateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  courseId?: Prisma.SortOrder
+  courseId?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoCompletionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuanceSource?: Prisma.SortOrder
   certificateNumber?: Prisma.SortOrder
   verificationToken?: Prisma.SortOrder
   studentName?: Prisma.SortOrder
   courseTitle?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  fileMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalFileName?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokeReason?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -348,12 +453,21 @@ export type CertificateScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CertificateScalarWhereWithAggregatesInput | Prisma.CertificateScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Certificate"> | number
   userId?: Prisma.IntWithAggregatesFilter<"Certificate"> | number
-  courseId?: Prisma.IntWithAggregatesFilter<"Certificate"> | number
+  courseId?: Prisma.IntNullableWithAggregatesFilter<"Certificate"> | number | null
+  autoCompletionKey?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  issuanceSource?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   certificateNumber?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   verificationToken?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   studentName?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   courseTitle?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
+  subtitle?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  notes?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeWithAggregatesFilter<"Certificate"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Certificate"> | Date | string | null
+  fileKey?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  fileMimeType?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  originalFileName?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
+  issuedById?: Prisma.IntNullableWithAggregatesFilter<"Certificate"> | number | null
   status?: Prisma.StringWithAggregatesFilter<"Certificate"> | string
   revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Certificate"> | Date | string | null
   revokeReason?: Prisma.StringNullableWithAggregatesFilter<"Certificate"> | string | null
@@ -361,28 +475,46 @@ export type CertificateScalarWhereWithAggregatesInput = {
 }
 
 export type CertificateCreateInput = {
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCertificatesInput
-  course: Prisma.CourseCreateNestedOneWithoutCertificatesInput
+  course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput
+  issuedBy?: Prisma.UserCreateNestedOneWithoutIssuedCertificatesInput
 }
 
 export type CertificateUncheckedCreateInput = {
   id?: number
   userId: number
-  courseId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -390,28 +522,46 @@ export type CertificateUncheckedCreateInput = {
 }
 
 export type CertificateUpdateInput = {
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCertificatesNestedInput
-  course?: Prisma.CourseUpdateOneRequiredWithoutCertificatesNestedInput
+  course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput
+  issuedBy?: Prisma.UserUpdateOneWithoutIssuedCertificatesNestedInput
 }
 
 export type CertificateUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -421,12 +571,21 @@ export type CertificateUncheckedUpdateInput = {
 export type CertificateCreateManyInput = {
   id?: number
   userId: number
-  courseId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -434,11 +593,19 @@ export type CertificateCreateManyInput = {
 }
 
 export type CertificateUpdateManyMutationInput = {
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -448,12 +615,21 @@ export type CertificateUpdateManyMutationInput = {
 export type CertificateUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -470,20 +646,24 @@ export type CertificateOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type CertificateUserIdCourseIdCompoundUniqueInput = {
-  userId: number
-  courseId: number
-}
-
 export type CertificateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  autoCompletionKey?: Prisma.SortOrder
+  issuanceSource?: Prisma.SortOrder
   certificateNumber?: Prisma.SortOrder
   verificationToken?: Prisma.SortOrder
   studentName?: Prisma.SortOrder
   courseTitle?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  fileKey?: Prisma.SortOrder
+  fileMimeType?: Prisma.SortOrder
+  originalFileName?: Prisma.SortOrder
+  issuedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
   revokeReason?: Prisma.SortOrder
@@ -494,17 +674,27 @@ export type CertificateAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  issuedById?: Prisma.SortOrder
 }
 
 export type CertificateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  autoCompletionKey?: Prisma.SortOrder
+  issuanceSource?: Prisma.SortOrder
   certificateNumber?: Prisma.SortOrder
   verificationToken?: Prisma.SortOrder
   studentName?: Prisma.SortOrder
   courseTitle?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  fileKey?: Prisma.SortOrder
+  fileMimeType?: Prisma.SortOrder
+  originalFileName?: Prisma.SortOrder
+  issuedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
   revokeReason?: Prisma.SortOrder
@@ -515,11 +705,20 @@ export type CertificateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  autoCompletionKey?: Prisma.SortOrder
+  issuanceSource?: Prisma.SortOrder
   certificateNumber?: Prisma.SortOrder
   verificationToken?: Prisma.SortOrder
   studentName?: Prisma.SortOrder
   courseTitle?: Prisma.SortOrder
+  subtitle?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
+  expiresAt?: Prisma.SortOrder
+  fileKey?: Prisma.SortOrder
+  fileMimeType?: Prisma.SortOrder
+  originalFileName?: Prisma.SortOrder
+  issuedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
   revokeReason?: Prisma.SortOrder
@@ -530,6 +729,7 @@ export type CertificateSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
+  issuedById?: Prisma.SortOrder
 }
 
 export type CertificateCreateNestedManyWithoutUserInput = {
@@ -539,10 +739,24 @@ export type CertificateCreateNestedManyWithoutUserInput = {
   connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
 }
 
+export type CertificateCreateNestedManyWithoutIssuedByInput = {
+  create?: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput> | Prisma.CertificateCreateWithoutIssuedByInput[] | Prisma.CertificateUncheckedCreateWithoutIssuedByInput[]
+  connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutIssuedByInput | Prisma.CertificateCreateOrConnectWithoutIssuedByInput[]
+  createMany?: Prisma.CertificateCreateManyIssuedByInputEnvelope
+  connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+}
+
 export type CertificateUncheckedCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.CertificateCreateWithoutUserInput, Prisma.CertificateUncheckedCreateWithoutUserInput> | Prisma.CertificateCreateWithoutUserInput[] | Prisma.CertificateUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutUserInput | Prisma.CertificateCreateOrConnectWithoutUserInput[]
   createMany?: Prisma.CertificateCreateManyUserInputEnvelope
+  connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+}
+
+export type CertificateUncheckedCreateNestedManyWithoutIssuedByInput = {
+  create?: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput> | Prisma.CertificateCreateWithoutIssuedByInput[] | Prisma.CertificateUncheckedCreateWithoutIssuedByInput[]
+  connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutIssuedByInput | Prisma.CertificateCreateOrConnectWithoutIssuedByInput[]
+  createMany?: Prisma.CertificateCreateManyIssuedByInputEnvelope
   connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
 }
 
@@ -560,6 +774,20 @@ export type CertificateUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.CertificateScalarWhereInput | Prisma.CertificateScalarWhereInput[]
 }
 
+export type CertificateUpdateManyWithoutIssuedByNestedInput = {
+  create?: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput> | Prisma.CertificateCreateWithoutIssuedByInput[] | Prisma.CertificateUncheckedCreateWithoutIssuedByInput[]
+  connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutIssuedByInput | Prisma.CertificateCreateOrConnectWithoutIssuedByInput[]
+  upsert?: Prisma.CertificateUpsertWithWhereUniqueWithoutIssuedByInput | Prisma.CertificateUpsertWithWhereUniqueWithoutIssuedByInput[]
+  createMany?: Prisma.CertificateCreateManyIssuedByInputEnvelope
+  set?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  disconnect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  delete?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  update?: Prisma.CertificateUpdateWithWhereUniqueWithoutIssuedByInput | Prisma.CertificateUpdateWithWhereUniqueWithoutIssuedByInput[]
+  updateMany?: Prisma.CertificateUpdateManyWithWhereWithoutIssuedByInput | Prisma.CertificateUpdateManyWithWhereWithoutIssuedByInput[]
+  deleteMany?: Prisma.CertificateScalarWhereInput | Prisma.CertificateScalarWhereInput[]
+}
+
 export type CertificateUncheckedUpdateManyWithoutUserNestedInput = {
   create?: Prisma.XOR<Prisma.CertificateCreateWithoutUserInput, Prisma.CertificateUncheckedCreateWithoutUserInput> | Prisma.CertificateCreateWithoutUserInput[] | Prisma.CertificateUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutUserInput | Prisma.CertificateCreateOrConnectWithoutUserInput[]
@@ -571,6 +799,20 @@ export type CertificateUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
   update?: Prisma.CertificateUpdateWithWhereUniqueWithoutUserInput | Prisma.CertificateUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.CertificateUpdateManyWithWhereWithoutUserInput | Prisma.CertificateUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CertificateScalarWhereInput | Prisma.CertificateScalarWhereInput[]
+}
+
+export type CertificateUncheckedUpdateManyWithoutIssuedByNestedInput = {
+  create?: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput> | Prisma.CertificateCreateWithoutIssuedByInput[] | Prisma.CertificateUncheckedCreateWithoutIssuedByInput[]
+  connectOrCreate?: Prisma.CertificateCreateOrConnectWithoutIssuedByInput | Prisma.CertificateCreateOrConnectWithoutIssuedByInput[]
+  upsert?: Prisma.CertificateUpsertWithWhereUniqueWithoutIssuedByInput | Prisma.CertificateUpsertWithWhereUniqueWithoutIssuedByInput[]
+  createMany?: Prisma.CertificateCreateManyIssuedByInputEnvelope
+  set?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  disconnect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  delete?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  connect?: Prisma.CertificateWhereUniqueInput | Prisma.CertificateWhereUniqueInput[]
+  update?: Prisma.CertificateUpdateWithWhereUniqueWithoutIssuedByInput | Prisma.CertificateUpdateWithWhereUniqueWithoutIssuedByInput[]
+  updateMany?: Prisma.CertificateUpdateManyWithWhereWithoutIssuedByInput | Prisma.CertificateUpdateManyWithWhereWithoutIssuedByInput[]
   deleteMany?: Prisma.CertificateScalarWhereInput | Prisma.CertificateScalarWhereInput[]
 }
 
@@ -617,26 +859,44 @@ export type CertificateUncheckedUpdateManyWithoutCourseNestedInput = {
 }
 
 export type CertificateCreateWithoutUserInput = {
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
   createdAt?: Date | string
-  course: Prisma.CourseCreateNestedOneWithoutCertificatesInput
+  course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput
+  issuedBy?: Prisma.UserCreateNestedOneWithoutIssuedCertificatesInput
 }
 
 export type CertificateUncheckedCreateWithoutUserInput = {
   id?: number
-  courseId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -650,6 +910,61 @@ export type CertificateCreateOrConnectWithoutUserInput = {
 
 export type CertificateCreateManyUserInputEnvelope = {
   data: Prisma.CertificateCreateManyUserInput | Prisma.CertificateCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type CertificateCreateWithoutIssuedByInput = {
+  autoCompletionKey?: string | null
+  issuanceSource?: string
+  certificateNumber: string
+  verificationToken: string
+  studentName: string
+  courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
+  issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  status?: string
+  revokedAt?: Date | string | null
+  revokeReason?: string | null
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCertificatesInput
+  course?: Prisma.CourseCreateNestedOneWithoutCertificatesInput
+}
+
+export type CertificateUncheckedCreateWithoutIssuedByInput = {
+  id?: number
+  userId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
+  certificateNumber: string
+  verificationToken: string
+  studentName: string
+  courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
+  issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  status?: string
+  revokedAt?: Date | string | null
+  revokeReason?: string | null
+  createdAt?: Date | string
+}
+
+export type CertificateCreateOrConnectWithoutIssuedByInput = {
+  where: Prisma.CertificateWhereUniqueInput
+  create: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput>
+}
+
+export type CertificateCreateManyIssuedByInputEnvelope = {
+  data: Prisma.CertificateCreateManyIssuedByInput | Prisma.CertificateCreateManyIssuedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -675,39 +990,82 @@ export type CertificateScalarWhereInput = {
   NOT?: Prisma.CertificateScalarWhereInput | Prisma.CertificateScalarWhereInput[]
   id?: Prisma.IntFilter<"Certificate"> | number
   userId?: Prisma.IntFilter<"Certificate"> | number
-  courseId?: Prisma.IntFilter<"Certificate"> | number
+  courseId?: Prisma.IntNullableFilter<"Certificate"> | number | null
+  autoCompletionKey?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  issuanceSource?: Prisma.StringFilter<"Certificate"> | string
   certificateNumber?: Prisma.StringFilter<"Certificate"> | string
   verificationToken?: Prisma.StringFilter<"Certificate"> | string
   studentName?: Prisma.StringFilter<"Certificate"> | string
   courseTitle?: Prisma.StringFilter<"Certificate"> | string
+  subtitle?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  notes?: Prisma.StringNullableFilter<"Certificate"> | string | null
   issuedAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
+  expiresAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
+  fileKey?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  fileMimeType?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  originalFileName?: Prisma.StringNullableFilter<"Certificate"> | string | null
+  issuedById?: Prisma.IntNullableFilter<"Certificate"> | number | null
   status?: Prisma.StringFilter<"Certificate"> | string
   revokedAt?: Prisma.DateTimeNullableFilter<"Certificate"> | Date | string | null
   revokeReason?: Prisma.StringNullableFilter<"Certificate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Certificate"> | Date | string
 }
 
+export type CertificateUpsertWithWhereUniqueWithoutIssuedByInput = {
+  where: Prisma.CertificateWhereUniqueInput
+  update: Prisma.XOR<Prisma.CertificateUpdateWithoutIssuedByInput, Prisma.CertificateUncheckedUpdateWithoutIssuedByInput>
+  create: Prisma.XOR<Prisma.CertificateCreateWithoutIssuedByInput, Prisma.CertificateUncheckedCreateWithoutIssuedByInput>
+}
+
+export type CertificateUpdateWithWhereUniqueWithoutIssuedByInput = {
+  where: Prisma.CertificateWhereUniqueInput
+  data: Prisma.XOR<Prisma.CertificateUpdateWithoutIssuedByInput, Prisma.CertificateUncheckedUpdateWithoutIssuedByInput>
+}
+
+export type CertificateUpdateManyWithWhereWithoutIssuedByInput = {
+  where: Prisma.CertificateScalarWhereInput
+  data: Prisma.XOR<Prisma.CertificateUpdateManyMutationInput, Prisma.CertificateUncheckedUpdateManyWithoutIssuedByInput>
+}
+
 export type CertificateCreateWithoutCourseInput = {
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCertificatesInput
+  issuedBy?: Prisma.UserCreateNestedOneWithoutIssuedCertificatesInput
 }
 
 export type CertificateUncheckedCreateWithoutCourseInput = {
   id?: number
   userId: number
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -742,12 +1100,44 @@ export type CertificateUpdateManyWithWhereWithoutCourseInput = {
 
 export type CertificateCreateManyUserInput = {
   id?: number
-  courseId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
+  status?: string
+  revokedAt?: Date | string | null
+  revokeReason?: string | null
+  createdAt?: Date | string
+}
+
+export type CertificateCreateManyIssuedByInput = {
+  id?: number
+  userId: number
+  courseId?: number | null
+  autoCompletionKey?: string | null
+  issuanceSource?: string
+  certificateNumber: string
+  verificationToken: string
+  studentName: string
+  courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
+  issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -755,26 +1145,44 @@ export type CertificateCreateManyUserInput = {
 }
 
 export type CertificateUpdateWithoutUserInput = {
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  course?: Prisma.CourseUpdateOneRequiredWithoutCertificatesNestedInput
+  course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput
+  issuedBy?: Prisma.UserUpdateOneWithoutIssuedCertificatesNestedInput
 }
 
 export type CertificateUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -783,12 +1191,89 @@ export type CertificateUncheckedUpdateWithoutUserInput = {
 
 export type CertificateUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  courseId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CertificateUpdateWithoutIssuedByInput = {
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
+  certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.StringFieldUpdateOperationsInput | string
+  courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCertificatesNestedInput
+  course?: Prisma.CourseUpdateOneWithoutCertificatesNestedInput
+}
+
+export type CertificateUncheckedUpdateWithoutIssuedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
+  certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.StringFieldUpdateOperationsInput | string
+  courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CertificateUncheckedUpdateManyWithoutIssuedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
+  certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
+  studentName?: Prisma.StringFieldUpdateOperationsInput | string
+  courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -798,11 +1283,20 @@ export type CertificateUncheckedUpdateManyWithoutUserInput = {
 export type CertificateCreateManyCourseInput = {
   id?: number
   userId: number
+  autoCompletionKey?: string | null
+  issuanceSource?: string
   certificateNumber: string
   verificationToken: string
   studentName: string
   courseTitle: string
+  subtitle?: string | null
+  notes?: string | null
   issuedAt?: Date | string
+  expiresAt?: Date | string | null
+  fileKey?: string | null
+  fileMimeType?: string | null
+  originalFileName?: string | null
+  issuedById?: number | null
   status?: string
   revokedAt?: Date | string | null
   revokeReason?: string | null
@@ -810,26 +1304,44 @@ export type CertificateCreateManyCourseInput = {
 }
 
 export type CertificateUpdateWithoutCourseInput = {
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCertificatesNestedInput
+  issuedBy?: Prisma.UserUpdateOneWithoutIssuedCertificatesNestedInput
 }
 
 export type CertificateUncheckedUpdateWithoutCourseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -839,11 +1351,20 @@ export type CertificateUncheckedUpdateWithoutCourseInput = {
 export type CertificateUncheckedUpdateManyWithoutCourseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  autoCompletionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuanceSource?: Prisma.StringFieldUpdateOperationsInput | string
   certificateNumber?: Prisma.StringFieldUpdateOperationsInput | string
   verificationToken?: Prisma.StringFieldUpdateOperationsInput | string
   studentName?: Prisma.StringFieldUpdateOperationsInput | string
   courseTitle?: Prisma.StringFieldUpdateOperationsInput | string
+  subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   issuedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fileKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -856,97 +1377,149 @@ export type CertificateSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   userId?: boolean
   courseId?: boolean
+  autoCompletionKey?: boolean
+  issuanceSource?: boolean
   certificateNumber?: boolean
   verificationToken?: boolean
   studentName?: boolean
   courseTitle?: boolean
+  subtitle?: boolean
+  notes?: boolean
   issuedAt?: boolean
+  expiresAt?: boolean
+  fileKey?: boolean
+  fileMimeType?: boolean
+  originalFileName?: boolean
+  issuedById?: boolean
   status?: boolean
   revokedAt?: boolean
   revokeReason?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }, ExtArgs["result"]["certificate"]>
 
 export type CertificateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   courseId?: boolean
+  autoCompletionKey?: boolean
+  issuanceSource?: boolean
   certificateNumber?: boolean
   verificationToken?: boolean
   studentName?: boolean
   courseTitle?: boolean
+  subtitle?: boolean
+  notes?: boolean
   issuedAt?: boolean
+  expiresAt?: boolean
+  fileKey?: boolean
+  fileMimeType?: boolean
+  originalFileName?: boolean
+  issuedById?: boolean
   status?: boolean
   revokedAt?: boolean
   revokeReason?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }, ExtArgs["result"]["certificate"]>
 
 export type CertificateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   courseId?: boolean
+  autoCompletionKey?: boolean
+  issuanceSource?: boolean
   certificateNumber?: boolean
   verificationToken?: boolean
   studentName?: boolean
   courseTitle?: boolean
+  subtitle?: boolean
+  notes?: boolean
   issuedAt?: boolean
+  expiresAt?: boolean
+  fileKey?: boolean
+  fileMimeType?: boolean
+  originalFileName?: boolean
+  issuedById?: boolean
   status?: boolean
   revokedAt?: boolean
   revokeReason?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }, ExtArgs["result"]["certificate"]>
 
 export type CertificateSelectScalar = {
   id?: boolean
   userId?: boolean
   courseId?: boolean
+  autoCompletionKey?: boolean
+  issuanceSource?: boolean
   certificateNumber?: boolean
   verificationToken?: boolean
   studentName?: boolean
   courseTitle?: boolean
+  subtitle?: boolean
+  notes?: boolean
   issuedAt?: boolean
+  expiresAt?: boolean
+  fileKey?: boolean
+  fileMimeType?: boolean
+  originalFileName?: boolean
+  issuedById?: boolean
   status?: boolean
   revokedAt?: boolean
   revokeReason?: boolean
   createdAt?: boolean
 }
 
-export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "certificateNumber" | "verificationToken" | "studentName" | "courseTitle" | "issuedAt" | "status" | "revokedAt" | "revokeReason" | "createdAt", ExtArgs["result"]["certificate"]>
+export type CertificateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseId" | "autoCompletionKey" | "issuanceSource" | "certificateNumber" | "verificationToken" | "studentName" | "courseTitle" | "subtitle" | "notes" | "issuedAt" | "expiresAt" | "fileKey" | "fileMimeType" | "originalFileName" | "issuedById" | "status" | "revokedAt" | "revokeReason" | "createdAt", ExtArgs["result"]["certificate"]>
 export type CertificateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }
 export type CertificateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }
 export type CertificateIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
+  course?: boolean | Prisma.Certificate$courseArgs<ExtArgs>
+  issuedBy?: boolean | Prisma.Certificate$issuedByArgs<ExtArgs>
 }
 
 export type $CertificatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Certificate"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    course: Prisma.$CoursePayload<ExtArgs>
+    course: Prisma.$CoursePayload<ExtArgs> | null
+    issuedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
-    courseId: number
+    courseId: number | null
+    autoCompletionKey: string | null
+    issuanceSource: string
     certificateNumber: string
     verificationToken: string
     studentName: string
     courseTitle: string
+    subtitle: string | null
+    notes: string | null
     issuedAt: Date
+    expiresAt: Date | null
+    fileKey: string | null
+    fileMimeType: string | null
+    originalFileName: string | null
+    issuedById: number | null
     status: string
     revokedAt: Date | null
     revokeReason: string | null
@@ -1346,7 +1919,8 @@ readonly fields: CertificateFieldRefs;
 export interface Prisma__CertificateClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  course<T extends Prisma.CourseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourseDefaultArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  course<T extends Prisma.Certificate$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Certificate$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  issuedBy<T extends Prisma.Certificate$issuedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Certificate$issuedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1379,11 +1953,20 @@ export interface CertificateFieldRefs {
   readonly id: Prisma.FieldRef<"Certificate", 'Int'>
   readonly userId: Prisma.FieldRef<"Certificate", 'Int'>
   readonly courseId: Prisma.FieldRef<"Certificate", 'Int'>
+  readonly autoCompletionKey: Prisma.FieldRef<"Certificate", 'String'>
+  readonly issuanceSource: Prisma.FieldRef<"Certificate", 'String'>
   readonly certificateNumber: Prisma.FieldRef<"Certificate", 'String'>
   readonly verificationToken: Prisma.FieldRef<"Certificate", 'String'>
   readonly studentName: Prisma.FieldRef<"Certificate", 'String'>
   readonly courseTitle: Prisma.FieldRef<"Certificate", 'String'>
+  readonly subtitle: Prisma.FieldRef<"Certificate", 'String'>
+  readonly notes: Prisma.FieldRef<"Certificate", 'String'>
   readonly issuedAt: Prisma.FieldRef<"Certificate", 'DateTime'>
+  readonly expiresAt: Prisma.FieldRef<"Certificate", 'DateTime'>
+  readonly fileKey: Prisma.FieldRef<"Certificate", 'String'>
+  readonly fileMimeType: Prisma.FieldRef<"Certificate", 'String'>
+  readonly originalFileName: Prisma.FieldRef<"Certificate", 'String'>
+  readonly issuedById: Prisma.FieldRef<"Certificate", 'Int'>
   readonly status: Prisma.FieldRef<"Certificate", 'String'>
   readonly revokedAt: Prisma.FieldRef<"Certificate", 'DateTime'>
   readonly revokeReason: Prisma.FieldRef<"Certificate", 'String'>
@@ -1781,6 +2364,44 @@ export type CertificateDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Certificates to delete.
    */
   limit?: number
+}
+
+/**
+ * Certificate.course
+ */
+export type Certificate$courseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Course
+   */
+  select?: Prisma.CourseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Course
+   */
+  omit?: Prisma.CourseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseInclude<ExtArgs> | null
+  where?: Prisma.CourseWhereInput
+}
+
+/**
+ * Certificate.issuedBy
+ */
+export type Certificate$issuedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

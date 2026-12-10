@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   id: number | null
+  blockedById: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
+  blockedById: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -47,6 +49,9 @@ export type UserMinAggregateOutputType = {
   phoneVerifiedAt: Date | null
   emailVerifiedAt: Date | null
   activatedAt: Date | null
+  blockedAt: Date | null
+  blockedById: number | null
+  blockReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,6 +69,9 @@ export type UserMaxAggregateOutputType = {
   phoneVerifiedAt: Date | null
   emailVerifiedAt: Date | null
   activatedAt: Date | null
+  blockedAt: Date | null
+  blockedById: number | null
+  blockReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -81,6 +89,9 @@ export type UserCountAggregateOutputType = {
   phoneVerifiedAt: number
   emailVerifiedAt: number
   activatedAt: number
+  blockedAt: number
+  blockedById: number
+  blockReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -89,10 +100,12 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   id?: true
+  blockedById?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
+  blockedById?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -108,6 +121,9 @@ export type UserMinAggregateInputType = {
   phoneVerifiedAt?: true
   emailVerifiedAt?: true
   activatedAt?: true
+  blockedAt?: true
+  blockedById?: true
+  blockReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -125,6 +141,9 @@ export type UserMaxAggregateInputType = {
   phoneVerifiedAt?: true
   emailVerifiedAt?: true
   activatedAt?: true
+  blockedAt?: true
+  blockedById?: true
+  blockReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -142,6 +161,9 @@ export type UserCountAggregateInputType = {
   phoneVerifiedAt?: true
   emailVerifiedAt?: true
   activatedAt?: true
+  blockedAt?: true
+  blockedById?: true
+  blockReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -246,6 +268,9 @@ export type UserGroupByOutputType = {
   phoneVerifiedAt: Date | null
   emailVerifiedAt: Date | null
   activatedAt: Date | null
+  blockedAt: Date | null
+  blockedById: number | null
+  blockReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -286,6 +311,9 @@ export type UserWhereInput = {
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  blockedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  blockedById?: Prisma.IntNullableFilter<"User"> | number | null
+  blockReason?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   enrollments?: Prisma.EnrollmentListRelationFilter
@@ -294,6 +322,16 @@ export type UserWhereInput = {
   otpCodes?: Prisma.OtpCodeListRelationFilter
   removedCredentials?: Prisma.RemovedCredentialListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  issuedCertificates?: Prisma.CertificateListRelationFilter
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  verifiedPayments?: Prisma.PaymentVerificationListRelationFilter
+  activationTokens?: Prisma.ActivationTokenListRelationFilter
+  issuedActivationTokens?: Prisma.ActivationTokenListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionListRelationFilter
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -309,6 +347,9 @@ export type UserOrderByWithRelationInput = {
   phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
@@ -317,6 +358,16 @@ export type UserOrderByWithRelationInput = {
   otpCodes?: Prisma.OtpCodeOrderByRelationAggregateInput
   removedCredentials?: Prisma.RemovedCredentialOrderByRelationAggregateInput
   certificates?: Prisma.CertificateOrderByRelationAggregateInput
+  issuedCertificates?: Prisma.CertificateOrderByRelationAggregateInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestOrderByRelationAggregateInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestOrderByRelationAggregateInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestOrderByRelationAggregateInput
+  verifiedPayments?: Prisma.PaymentVerificationOrderByRelationAggregateInput
+  activationTokens?: Prisma.ActivationTokenOrderByRelationAggregateInput
+  issuedActivationTokens?: Prisma.ActivationTokenOrderByRelationAggregateInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptOrderByRelationAggregateInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionOrderByRelationAggregateInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -335,6 +386,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   phoneVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  blockedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  blockedById?: Prisma.IntNullableFilter<"User"> | number | null
+  blockReason?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   enrollments?: Prisma.EnrollmentListRelationFilter
@@ -343,6 +397,16 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   otpCodes?: Prisma.OtpCodeListRelationFilter
   removedCredentials?: Prisma.RemovedCredentialListRelationFilter
   certificates?: Prisma.CertificateListRelationFilter
+  issuedCertificates?: Prisma.CertificateListRelationFilter
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  verifiedPayments?: Prisma.PaymentVerificationListRelationFilter
+  activationTokens?: Prisma.ActivationTokenListRelationFilter
+  issuedActivationTokens?: Prisma.ActivationTokenListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionListRelationFilter
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptListRelationFilter
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -358,6 +422,9 @@ export type UserOrderByWithAggregationInput = {
   phoneVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  blockReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -383,6 +450,9 @@ export type UserScalarWhereWithAggregatesInput = {
   phoneVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  blockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  blockedById?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  blockReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -399,6 +469,9 @@ export type UserCreateInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -407,6 +480,16 @@ export type UserCreateInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -422,6 +505,9 @@ export type UserUncheckedCreateInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -430,6 +516,16 @@ export type UserUncheckedCreateInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserUpdateInput = {
@@ -444,6 +540,9 @@ export type UserUpdateInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -452,6 +551,16 @@ export type UserUpdateInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -467,6 +576,9 @@ export type UserUncheckedUpdateInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -475,6 +587,16 @@ export type UserUncheckedUpdateInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -490,6 +612,9 @@ export type UserCreateManyInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -506,6 +631,9 @@ export type UserUpdateManyMutationInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -523,6 +651,9 @@ export type UserUncheckedUpdateManyInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -540,12 +671,16 @@ export type UserCountOrderByAggregateInput = {
   phoneVerifiedAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
+  blockedAt?: Prisma.SortOrder
+  blockedById?: Prisma.SortOrder
+  blockReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  blockedById?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -561,6 +696,9 @@ export type UserMaxOrderByAggregateInput = {
   phoneVerifiedAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
+  blockedAt?: Prisma.SortOrder
+  blockedById?: Prisma.SortOrder
+  blockReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -578,12 +716,16 @@ export type UserMinOrderByAggregateInput = {
   phoneVerifiedAt?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
+  blockedAt?: Prisma.SortOrder
+  blockedById?: Prisma.SortOrder
+  blockReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  blockedById?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -618,6 +760,14 @@ export type EnumUserStatusFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -712,12 +862,164 @@ export type UserCreateNestedOneWithoutCertificatesInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutIssuedCertificatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedCertificatesInput, Prisma.UserUncheckedCreateWithoutIssuedCertificatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedCertificatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneRequiredWithoutCertificatesNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCertificatesInput
   upsert?: Prisma.UserUpsertWithoutCertificatesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCertificatesInput, Prisma.UserUpdateWithoutCertificatesInput>, Prisma.UserUncheckedUpdateWithoutCertificatesInput>
+}
+
+export type UserUpdateOneWithoutIssuedCertificatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedCertificatesInput, Prisma.UserUncheckedCreateWithoutIssuedCertificatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedCertificatesInput
+  upsert?: Prisma.UserUpsertWithoutIssuedCertificatesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIssuedCertificatesInput, Prisma.UserUpdateWithoutIssuedCertificatesInput>, Prisma.UserUncheckedUpdateWithoutIssuedCertificatesInput>
+}
+
+export type UserCreateNestedOneWithoutMatchedEnrollmentRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutMatchedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchedEnrollmentRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedEnrollmentRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutApprovedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedEnrollmentRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRejectedEnrollmentRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutRejectedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRejectedEnrollmentRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMatchedEnrollmentRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutMatchedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMatchedEnrollmentRequestsInput
+  upsert?: Prisma.UserUpsertWithoutMatchedEnrollmentRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMatchedEnrollmentRequestsInput, Prisma.UserUpdateWithoutMatchedEnrollmentRequestsInput>, Prisma.UserUncheckedUpdateWithoutMatchedEnrollmentRequestsInput>
+}
+
+export type UserUpdateOneWithoutApprovedEnrollmentRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutApprovedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedEnrollmentRequestsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedEnrollmentRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedEnrollmentRequestsInput, Prisma.UserUpdateWithoutApprovedEnrollmentRequestsInput>, Prisma.UserUncheckedUpdateWithoutApprovedEnrollmentRequestsInput>
+}
+
+export type UserUpdateOneWithoutRejectedEnrollmentRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutRejectedEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRejectedEnrollmentRequestsInput
+  upsert?: Prisma.UserUpsertWithoutRejectedEnrollmentRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRejectedEnrollmentRequestsInput, Prisma.UserUpdateWithoutRejectedEnrollmentRequestsInput>, Prisma.UserUncheckedUpdateWithoutRejectedEnrollmentRequestsInput>
+}
+
+export type UserCreateNestedOneWithoutVerifiedPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedCreateWithoutVerifiedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVerifiedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutVerifiedPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedCreateWithoutVerifiedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVerifiedPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutVerifiedPaymentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVerifiedPaymentsInput, Prisma.UserUpdateWithoutVerifiedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutVerifiedPaymentsInput>
+}
+
+export type UserCreateNestedOneWithoutActivationTokensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivationTokensInput, Prisma.UserUncheckedCreateWithoutActivationTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivationTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutIssuedActivationTokensInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedCreateWithoutIssuedActivationTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedActivationTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutActivationTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivationTokensInput, Prisma.UserUncheckedCreateWithoutActivationTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivationTokensInput
+  upsert?: Prisma.UserUpsertWithoutActivationTokensInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivationTokensInput, Prisma.UserUpdateWithoutActivationTokensInput>, Prisma.UserUncheckedUpdateWithoutActivationTokensInput>
+}
+
+export type UserUpdateOneWithoutIssuedActivationTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedCreateWithoutIssuedActivationTokensInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIssuedActivationTokensInput
+  upsert?: Prisma.UserUpsertWithoutIssuedActivationTokensInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIssuedActivationTokensInput, Prisma.UserUpdateWithoutIssuedActivationTokensInput>, Prisma.UserUncheckedUpdateWithoutIssuedActivationTokensInput>
+}
+
+export type UserCreateNestedOneWithoutCourseCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCourseCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCourseCaptureAttemptsInput
+  upsert?: Prisma.UserUpsertWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput, Prisma.UserUpdateWithoutCourseCaptureAttemptsInput>, Prisma.UserUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
+export type UserCreateNestedOneWithoutCourseCaptureRestrictionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCourseCaptureRestrictionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCourseCaptureRestrictionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCourseCaptureRestrictionsInput
+  upsert?: Prisma.UserUpsertWithoutCourseCaptureRestrictionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCourseCaptureRestrictionsInput, Prisma.UserUpdateWithoutCourseCaptureRestrictionsInput>, Prisma.UserUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
+}
+
+export type UserCreateNestedOneWithoutLiveCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLiveCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLiveCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLiveCaptureAttemptsInput
+  upsert?: Prisma.UserUpsertWithoutLiveCaptureAttemptsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLiveCaptureAttemptsInput, Prisma.UserUpdateWithoutLiveCaptureAttemptsInput>, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
 }
 
 export type UserCreateWithoutEnrollmentsInput = {
@@ -732,6 +1034,9 @@ export type UserCreateWithoutEnrollmentsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
@@ -739,6 +1044,16 @@ export type UserCreateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -754,6 +1069,9 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
@@ -761,6 +1079,16 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -791,6 +1119,9 @@ export type UserUpdateWithoutEnrollmentsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
@@ -798,6 +1129,16 @@ export type UserUpdateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -813,6 +1154,9 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
@@ -820,6 +1164,16 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutVideoProgressInput = {
@@ -834,6 +1188,9 @@ export type UserCreateWithoutVideoProgressInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -841,6 +1198,16 @@ export type UserCreateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutVideoProgressInput = {
@@ -856,6 +1223,9 @@ export type UserUncheckedCreateWithoutVideoProgressInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -863,6 +1233,16 @@ export type UserUncheckedCreateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutVideoProgressInput = {
@@ -893,6 +1273,9 @@ export type UserUpdateWithoutVideoProgressInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -900,6 +1283,16 @@ export type UserUpdateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVideoProgressInput = {
@@ -915,6 +1308,9 @@ export type UserUncheckedUpdateWithoutVideoProgressInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -922,6 +1318,16 @@ export type UserUncheckedUpdateWithoutVideoProgressInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutPaymentsInput = {
@@ -936,6 +1342,9 @@ export type UserCreateWithoutPaymentsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -943,6 +1352,16 @@ export type UserCreateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutPaymentsInput = {
@@ -958,6 +1377,9 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -965,6 +1387,16 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutPaymentsInput = {
@@ -995,6 +1427,9 @@ export type UserUpdateWithoutPaymentsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -1002,6 +1437,16 @@ export type UserUpdateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentsInput = {
@@ -1017,6 +1462,9 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1024,6 +1472,16 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutOtpCodesInput = {
@@ -1038,6 +1496,9 @@ export type UserCreateWithoutOtpCodesInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -1045,6 +1506,16 @@ export type UserCreateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutOtpCodesInput = {
@@ -1060,6 +1531,9 @@ export type UserUncheckedCreateWithoutOtpCodesInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1067,6 +1541,16 @@ export type UserUncheckedCreateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutOtpCodesInput = {
@@ -1097,6 +1581,9 @@ export type UserUpdateWithoutOtpCodesInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -1104,6 +1591,16 @@ export type UserUpdateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOtpCodesInput = {
@@ -1119,6 +1616,9 @@ export type UserUncheckedUpdateWithoutOtpCodesInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1126,6 +1626,16 @@ export type UserUncheckedUpdateWithoutOtpCodesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutRemovedCredentialsInput = {
@@ -1140,6 +1650,9 @@ export type UserCreateWithoutRemovedCredentialsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -1147,6 +1660,16 @@ export type UserCreateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
@@ -1162,6 +1685,9 @@ export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1169,6 +1695,16 @@ export type UserUncheckedCreateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutRemovedCredentialsInput = {
@@ -1199,6 +1735,9 @@ export type UserUpdateWithoutRemovedCredentialsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -1206,6 +1745,16 @@ export type UserUpdateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
@@ -1221,6 +1770,9 @@ export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1228,6 +1780,16 @@ export type UserUncheckedUpdateWithoutRemovedCredentialsInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type UserCreateWithoutCertificatesInput = {
@@ -1242,6 +1804,9 @@ export type UserCreateWithoutCertificatesInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
@@ -1249,6 +1814,16 @@ export type UserCreateWithoutCertificatesInput = {
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
 }
 
 export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -1264,6 +1839,9 @@ export type UserUncheckedCreateWithoutCertificatesInput = {
   phoneVerifiedAt?: Date | string | null
   emailVerifiedAt?: Date | string | null
   activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
@@ -1271,11 +1849,95 @@ export type UserUncheckedCreateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
   otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type UserCreateOrConnectWithoutCertificatesInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutCertificatesInput, Prisma.UserUncheckedCreateWithoutCertificatesInput>
+}
+
+export type UserCreateWithoutIssuedCertificatesInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutIssuedCertificatesInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutIssuedCertificatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedCertificatesInput, Prisma.UserUncheckedCreateWithoutIssuedCertificatesInput>
 }
 
 export type UserUpsertWithoutCertificatesInput = {
@@ -1301,6 +1963,9 @@ export type UserUpdateWithoutCertificatesInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
@@ -1308,6 +1973,16 @@ export type UserUpdateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -1323,6 +1998,9 @@ export type UserUncheckedUpdateWithoutCertificatesInput = {
   phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
@@ -1330,6 +2008,1482 @@ export type UserUncheckedUpdateWithoutCertificatesInput = {
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
   otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
   removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUpsertWithoutIssuedCertificatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIssuedCertificatesInput, Prisma.UserUncheckedUpdateWithoutIssuedCertificatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedCertificatesInput, Prisma.UserUncheckedCreateWithoutIssuedCertificatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIssuedCertificatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIssuedCertificatesInput, Prisma.UserUncheckedUpdateWithoutIssuedCertificatesInput>
+}
+
+export type UserUpdateWithoutIssuedCertificatesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIssuedCertificatesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutMatchedEnrollmentRequestsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutMatchedEnrollmentRequestsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutMatchedEnrollmentRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutMatchedEnrollmentRequestsInput>
+}
+
+export type UserCreateWithoutApprovedEnrollmentRequestsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutApprovedEnrollmentRequestsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutApprovedEnrollmentRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutApprovedEnrollmentRequestsInput>
+}
+
+export type UserCreateWithoutRejectedEnrollmentRequestsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutRejectedEnrollmentRequestsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutRejectedEnrollmentRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutRejectedEnrollmentRequestsInput>
+}
+
+export type UserUpsertWithoutMatchedEnrollmentRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutMatchedEnrollmentRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutMatchedEnrollmentRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMatchedEnrollmentRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMatchedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutMatchedEnrollmentRequestsInput>
+}
+
+export type UserUpdateWithoutMatchedEnrollmentRequestsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMatchedEnrollmentRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUpsertWithoutApprovedEnrollmentRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutApprovedEnrollmentRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutApprovedEnrollmentRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedEnrollmentRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutApprovedEnrollmentRequestsInput>
+}
+
+export type UserUpdateWithoutApprovedEnrollmentRequestsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedEnrollmentRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUpsertWithoutRejectedEnrollmentRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutRejectedEnrollmentRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedCreateWithoutRejectedEnrollmentRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRejectedEnrollmentRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRejectedEnrollmentRequestsInput, Prisma.UserUncheckedUpdateWithoutRejectedEnrollmentRequestsInput>
+}
+
+export type UserUpdateWithoutRejectedEnrollmentRequestsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRejectedEnrollmentRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutVerifiedPaymentsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutVerifiedPaymentsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutVerifiedPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedCreateWithoutVerifiedPaymentsInput>
+}
+
+export type UserUpsertWithoutVerifiedPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedUpdateWithoutVerifiedPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedCreateWithoutVerifiedPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVerifiedPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVerifiedPaymentsInput, Prisma.UserUncheckedUpdateWithoutVerifiedPaymentsInput>
+}
+
+export type UserUpdateWithoutVerifiedPaymentsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVerifiedPaymentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutActivationTokensInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutActivationTokensInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutActivationTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivationTokensInput, Prisma.UserUncheckedCreateWithoutActivationTokensInput>
+}
+
+export type UserCreateWithoutIssuedActivationTokensInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutIssuedActivationTokensInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutIssuedActivationTokensInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedCreateWithoutIssuedActivationTokensInput>
+}
+
+export type UserUpsertWithoutActivationTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivationTokensInput, Prisma.UserUncheckedUpdateWithoutActivationTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivationTokensInput, Prisma.UserUncheckedCreateWithoutActivationTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivationTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivationTokensInput, Prisma.UserUncheckedUpdateWithoutActivationTokensInput>
+}
+
+export type UserUpdateWithoutActivationTokensInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivationTokensInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUpsertWithoutIssuedActivationTokensInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedUpdateWithoutIssuedActivationTokensInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedCreateWithoutIssuedActivationTokensInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIssuedActivationTokensInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIssuedActivationTokensInput, Prisma.UserUncheckedUpdateWithoutIssuedActivationTokensInput>
+}
+
+export type UserUpdateWithoutIssuedActivationTokensInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIssuedActivationTokensInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutCourseCaptureAttemptsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutCourseCaptureAttemptsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutCourseCaptureAttemptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureAttemptsInput>
+}
+
+export type UserUpsertWithoutCourseCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCourseCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
+export type UserUpdateWithoutCourseCaptureAttemptsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCourseCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutCourseCaptureRestrictionsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptCreateNestedManyWithoutStudentInput
+}
+
+export type UserUncheckedCreateWithoutCourseCaptureRestrictionsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type UserCreateOrConnectWithoutCourseCaptureRestrictionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+}
+
+export type UserUpsertWithoutCourseCaptureRestrictionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedCreateWithoutCourseCaptureRestrictionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCourseCaptureRestrictionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCourseCaptureRestrictionsInput, Prisma.UserUncheckedUpdateWithoutCourseCaptureRestrictionsInput>
+}
+
+export type UserUpdateWithoutCourseCaptureRestrictionsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUpdateManyWithoutStudentNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCourseCaptureRestrictionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  liveCaptureAttempts?: Prisma.LiveCaptureAttemptUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type UserCreateWithoutLiveCaptureAttemptsInput = {
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLiveCaptureAttemptsInput = {
+  id?: number
+  name: string
+  email: string
+  phone?: string | null
+  passwordHash?: string | null
+  role?: $Enums.UserRole
+  adminRole?: $Enums.AdminRole | null
+  sessionId?: string | null
+  status?: $Enums.UserStatus
+  phoneVerifiedAt?: Date | string | null
+  emailVerifiedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  blockedAt?: Date | string | null
+  blockedById?: number | null
+  blockReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutUserInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput
+  otpCodes?: Prisma.OtpCodeUncheckedCreateNestedManyWithoutUserInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedCreateNestedManyWithoutRemovedByInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  issuedCertificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutIssuedByInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutMatchedUserInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutApprovedByInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutRejectedByInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutVerifiedByInput
+  activationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutUserInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedCreateNestedManyWithoutCreatedByInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutUserInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLiveCaptureAttemptsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+}
+
+export type UserUpsertWithoutLiveCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedCreateWithoutLiveCaptureAttemptsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLiveCaptureAttemptsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLiveCaptureAttemptsInput, Prisma.UserUncheckedUpdateWithoutLiveCaptureAttemptsInput>
+}
+
+export type UserUpdateWithoutLiveCaptureAttemptsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLiveCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  adminRole?: Prisma.NullableEnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blockedById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  blockReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutUserNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput
+  otpCodes?: Prisma.OtpCodeUncheckedUpdateManyWithoutUserNestedInput
+  removedCredentials?: Prisma.RemovedCredentialUncheckedUpdateManyWithoutRemovedByNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  issuedCertificates?: Prisma.CertificateUncheckedUpdateManyWithoutIssuedByNestedInput
+  matchedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutMatchedUserNestedInput
+  approvedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutApprovedByNestedInput
+  rejectedEnrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutRejectedByNestedInput
+  verifiedPayments?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutVerifiedByNestedInput
+  activationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutUserNestedInput
+  issuedActivationTokens?: Prisma.ActivationTokenUncheckedUpdateManyWithoutCreatedByNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutUserNestedInput
+  courseCaptureRestrictions?: Prisma.CourseCaptureRestrictionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1344,6 +3498,16 @@ export type UserCountOutputType = {
   otpCodes: number
   removedCredentials: number
   certificates: number
+  issuedCertificates: number
+  matchedEnrollmentRequests: number
+  approvedEnrollmentRequests: number
+  rejectedEnrollmentRequests: number
+  verifiedPayments: number
+  activationTokens: number
+  issuedActivationTokens: number
+  courseCaptureAttempts: number
+  courseCaptureRestrictions: number
+  liveCaptureAttempts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1353,6 +3517,16 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   otpCodes?: boolean | UserCountOutputTypeCountOtpCodesArgs
   removedCredentials?: boolean | UserCountOutputTypeCountRemovedCredentialsArgs
   certificates?: boolean | UserCountOutputTypeCountCertificatesArgs
+  issuedCertificates?: boolean | UserCountOutputTypeCountIssuedCertificatesArgs
+  matchedEnrollmentRequests?: boolean | UserCountOutputTypeCountMatchedEnrollmentRequestsArgs
+  approvedEnrollmentRequests?: boolean | UserCountOutputTypeCountApprovedEnrollmentRequestsArgs
+  rejectedEnrollmentRequests?: boolean | UserCountOutputTypeCountRejectedEnrollmentRequestsArgs
+  verifiedPayments?: boolean | UserCountOutputTypeCountVerifiedPaymentsArgs
+  activationTokens?: boolean | UserCountOutputTypeCountActivationTokensArgs
+  issuedActivationTokens?: boolean | UserCountOutputTypeCountIssuedActivationTokensArgs
+  courseCaptureAttempts?: boolean | UserCountOutputTypeCountCourseCaptureAttemptsArgs
+  courseCaptureRestrictions?: boolean | UserCountOutputTypeCountCourseCaptureRestrictionsArgs
+  liveCaptureAttempts?: boolean | UserCountOutputTypeCountLiveCaptureAttemptsArgs
 }
 
 /**
@@ -1407,6 +3581,76 @@ export type UserCountOutputTypeCountCertificatesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.CertificateWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIssuedCertificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CertificateWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMatchedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRejectedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVerifiedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentVerificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivationTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivationTokenWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIssuedActivationTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ActivationTokenWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCourseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCourseCaptureRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseCaptureRestrictionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLiveCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LiveCaptureAttemptWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1421,6 +3665,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phoneVerifiedAt?: boolean
   emailVerifiedAt?: boolean
   activatedAt?: boolean
+  blockedAt?: boolean
+  blockedById?: boolean
+  blockReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
@@ -1429,6 +3676,16 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
   removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
+  issuedCertificates?: boolean | Prisma.User$issuedCertificatesArgs<ExtArgs>
+  matchedEnrollmentRequests?: boolean | Prisma.User$matchedEnrollmentRequestsArgs<ExtArgs>
+  approvedEnrollmentRequests?: boolean | Prisma.User$approvedEnrollmentRequestsArgs<ExtArgs>
+  rejectedEnrollmentRequests?: boolean | Prisma.User$rejectedEnrollmentRequestsArgs<ExtArgs>
+  verifiedPayments?: boolean | Prisma.User$verifiedPaymentsArgs<ExtArgs>
+  activationTokens?: boolean | Prisma.User$activationTokensArgs<ExtArgs>
+  issuedActivationTokens?: boolean | Prisma.User$issuedActivationTokensArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.User$courseCaptureAttemptsArgs<ExtArgs>
+  courseCaptureRestrictions?: boolean | Prisma.User$courseCaptureRestrictionsArgs<ExtArgs>
+  liveCaptureAttempts?: boolean | Prisma.User$liveCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1445,6 +3702,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phoneVerifiedAt?: boolean
   emailVerifiedAt?: boolean
   activatedAt?: boolean
+  blockedAt?: boolean
+  blockedById?: boolean
+  blockReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1462,6 +3722,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phoneVerifiedAt?: boolean
   emailVerifiedAt?: boolean
   activatedAt?: boolean
+  blockedAt?: boolean
+  blockedById?: boolean
+  blockReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1479,11 +3742,14 @@ export type UserSelectScalar = {
   phoneVerifiedAt?: boolean
   emailVerifiedAt?: boolean
   activatedAt?: boolean
+  blockedAt?: boolean
+  blockedById?: boolean
+  blockReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "role" | "adminRole" | "sessionId" | "status" | "phoneVerifiedAt" | "emailVerifiedAt" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "role" | "adminRole" | "sessionId" | "status" | "phoneVerifiedAt" | "emailVerifiedAt" | "activatedAt" | "blockedAt" | "blockedById" | "blockReason" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   videoProgress?: boolean | Prisma.User$videoProgressArgs<ExtArgs>
@@ -1491,6 +3757,16 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   otpCodes?: boolean | Prisma.User$otpCodesArgs<ExtArgs>
   removedCredentials?: boolean | Prisma.User$removedCredentialsArgs<ExtArgs>
   certificates?: boolean | Prisma.User$certificatesArgs<ExtArgs>
+  issuedCertificates?: boolean | Prisma.User$issuedCertificatesArgs<ExtArgs>
+  matchedEnrollmentRequests?: boolean | Prisma.User$matchedEnrollmentRequestsArgs<ExtArgs>
+  approvedEnrollmentRequests?: boolean | Prisma.User$approvedEnrollmentRequestsArgs<ExtArgs>
+  rejectedEnrollmentRequests?: boolean | Prisma.User$rejectedEnrollmentRequestsArgs<ExtArgs>
+  verifiedPayments?: boolean | Prisma.User$verifiedPaymentsArgs<ExtArgs>
+  activationTokens?: boolean | Prisma.User$activationTokensArgs<ExtArgs>
+  issuedActivationTokens?: boolean | Prisma.User$issuedActivationTokensArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.User$courseCaptureAttemptsArgs<ExtArgs>
+  courseCaptureRestrictions?: boolean | Prisma.User$courseCaptureRestrictionsArgs<ExtArgs>
+  liveCaptureAttempts?: boolean | Prisma.User$liveCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1505,6 +3781,16 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     otpCodes: Prisma.$OtpCodePayload<ExtArgs>[]
     removedCredentials: Prisma.$RemovedCredentialPayload<ExtArgs>[]
     certificates: Prisma.$CertificatePayload<ExtArgs>[]
+    issuedCertificates: Prisma.$CertificatePayload<ExtArgs>[]
+    matchedEnrollmentRequests: Prisma.$EnrollmentRequestPayload<ExtArgs>[]
+    approvedEnrollmentRequests: Prisma.$EnrollmentRequestPayload<ExtArgs>[]
+    rejectedEnrollmentRequests: Prisma.$EnrollmentRequestPayload<ExtArgs>[]
+    verifiedPayments: Prisma.$PaymentVerificationPayload<ExtArgs>[]
+    activationTokens: Prisma.$ActivationTokenPayload<ExtArgs>[]
+    issuedActivationTokens: Prisma.$ActivationTokenPayload<ExtArgs>[]
+    courseCaptureAttempts: Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>[]
+    courseCaptureRestrictions: Prisma.$CourseCaptureRestrictionPayload<ExtArgs>[]
+    liveCaptureAttempts: Prisma.$LiveCaptureAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1519,6 +3805,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     phoneVerifiedAt: Date | null
     emailVerifiedAt: Date | null
     activatedAt: Date | null
+    blockedAt: Date | null
+    blockedById: number | null
+    blockReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1921,6 +4210,16 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   otpCodes<T extends Prisma.User$otpCodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$otpCodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OtpCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   removedCredentials<T extends Prisma.User$removedCredentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$removedCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RemovedCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   certificates<T extends Prisma.User$certificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  issuedCertificates<T extends Prisma.User$issuedCertificatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issuedCertificatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchedEnrollmentRequests<T extends Prisma.User$matchedEnrollmentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$matchedEnrollmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedEnrollmentRequests<T extends Prisma.User$approvedEnrollmentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedEnrollmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rejectedEnrollmentRequests<T extends Prisma.User$rejectedEnrollmentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rejectedEnrollmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  verifiedPayments<T extends Prisma.User$verifiedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verifiedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activationTokens<T extends Prisma.User$activationTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activationTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  issuedActivationTokens<T extends Prisma.User$issuedActivationTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issuedActivationTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseCaptureAttempts<T extends Prisma.User$courseCaptureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$courseCaptureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseCaptureRestrictions<T extends Prisma.User$courseCaptureRestrictionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$courseCaptureRestrictionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseCaptureRestrictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  liveCaptureAttempts<T extends Prisma.User$liveCaptureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$liveCaptureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LiveCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1962,6 +4261,9 @@ export interface UserFieldRefs {
   readonly phoneVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly activatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly blockedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly blockedById: Prisma.FieldRef<"User", 'Int'>
+  readonly blockReason: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -2493,6 +4795,246 @@ export type User$certificatesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
+}
+
+/**
+ * User.issuedCertificates
+ */
+export type User$issuedCertificatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Certificate
+   */
+  select?: Prisma.CertificateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Certificate
+   */
+  omit?: Prisma.CertificateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CertificateInclude<ExtArgs> | null
+  where?: Prisma.CertificateWhereInput
+  orderBy?: Prisma.CertificateOrderByWithRelationInput | Prisma.CertificateOrderByWithRelationInput[]
+  cursor?: Prisma.CertificateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CertificateScalarFieldEnum | Prisma.CertificateScalarFieldEnum[]
+}
+
+/**
+ * User.matchedEnrollmentRequests
+ */
+export type User$matchedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentRequest
+   */
+  select?: Prisma.EnrollmentRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentRequest
+   */
+  omit?: Prisma.EnrollmentRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentRequestInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentRequestWhereInput
+  orderBy?: Prisma.EnrollmentRequestOrderByWithRelationInput | Prisma.EnrollmentRequestOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentRequestScalarFieldEnum | Prisma.EnrollmentRequestScalarFieldEnum[]
+}
+
+/**
+ * User.approvedEnrollmentRequests
+ */
+export type User$approvedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentRequest
+   */
+  select?: Prisma.EnrollmentRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentRequest
+   */
+  omit?: Prisma.EnrollmentRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentRequestInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentRequestWhereInput
+  orderBy?: Prisma.EnrollmentRequestOrderByWithRelationInput | Prisma.EnrollmentRequestOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentRequestScalarFieldEnum | Prisma.EnrollmentRequestScalarFieldEnum[]
+}
+
+/**
+ * User.rejectedEnrollmentRequests
+ */
+export type User$rejectedEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentRequest
+   */
+  select?: Prisma.EnrollmentRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentRequest
+   */
+  omit?: Prisma.EnrollmentRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentRequestInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentRequestWhereInput
+  orderBy?: Prisma.EnrollmentRequestOrderByWithRelationInput | Prisma.EnrollmentRequestOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentRequestScalarFieldEnum | Prisma.EnrollmentRequestScalarFieldEnum[]
+}
+
+/**
+ * User.verifiedPayments
+ */
+export type User$verifiedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentVerification
+   */
+  select?: Prisma.PaymentVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentVerification
+   */
+  omit?: Prisma.PaymentVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentVerificationInclude<ExtArgs> | null
+  where?: Prisma.PaymentVerificationWhereInput
+  orderBy?: Prisma.PaymentVerificationOrderByWithRelationInput | Prisma.PaymentVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentVerificationScalarFieldEnum | Prisma.PaymentVerificationScalarFieldEnum[]
+}
+
+/**
+ * User.activationTokens
+ */
+export type User$activationTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivationToken
+   */
+  select?: Prisma.ActivationTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivationToken
+   */
+  omit?: Prisma.ActivationTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivationTokenInclude<ExtArgs> | null
+  where?: Prisma.ActivationTokenWhereInput
+  orderBy?: Prisma.ActivationTokenOrderByWithRelationInput | Prisma.ActivationTokenOrderByWithRelationInput[]
+  cursor?: Prisma.ActivationTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivationTokenScalarFieldEnum | Prisma.ActivationTokenScalarFieldEnum[]
+}
+
+/**
+ * User.issuedActivationTokens
+ */
+export type User$issuedActivationTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ActivationToken
+   */
+  select?: Prisma.ActivationTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ActivationToken
+   */
+  omit?: Prisma.ActivationTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ActivationTokenInclude<ExtArgs> | null
+  where?: Prisma.ActivationTokenWhereInput
+  orderBy?: Prisma.ActivationTokenOrderByWithRelationInput | Prisma.ActivationTokenOrderByWithRelationInput[]
+  cursor?: Prisma.ActivationTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ActivationTokenScalarFieldEnum | Prisma.ActivationTokenScalarFieldEnum[]
+}
+
+/**
+ * User.courseCaptureAttempts
+ */
+export type User$courseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseVideoCaptureAttempt
+   */
+  select?: Prisma.CourseVideoCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseVideoCaptureAttempt
+   */
+  omit?: Prisma.CourseVideoCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseVideoCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
+  orderBy?: Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput | Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.CourseVideoCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseVideoCaptureAttemptScalarFieldEnum | Prisma.CourseVideoCaptureAttemptScalarFieldEnum[]
+}
+
+/**
+ * User.courseCaptureRestrictions
+ */
+export type User$courseCaptureRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseCaptureRestriction
+   */
+  select?: Prisma.CourseCaptureRestrictionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseCaptureRestriction
+   */
+  omit?: Prisma.CourseCaptureRestrictionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseCaptureRestrictionInclude<ExtArgs> | null
+  where?: Prisma.CourseCaptureRestrictionWhereInput
+  orderBy?: Prisma.CourseCaptureRestrictionOrderByWithRelationInput | Prisma.CourseCaptureRestrictionOrderByWithRelationInput[]
+  cursor?: Prisma.CourseCaptureRestrictionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseCaptureRestrictionScalarFieldEnum | Prisma.CourseCaptureRestrictionScalarFieldEnum[]
+}
+
+/**
+ * User.liveCaptureAttempts
+ */
+export type User$liveCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LiveCaptureAttempt
+   */
+  select?: Prisma.LiveCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LiveCaptureAttempt
+   */
+  omit?: Prisma.LiveCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LiveCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.LiveCaptureAttemptWhereInput
+  orderBy?: Prisma.LiveCaptureAttemptOrderByWithRelationInput | Prisma.LiveCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.LiveCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LiveCaptureAttemptScalarFieldEnum | Prisma.LiveCaptureAttemptScalarFieldEnum[]
 }
 
 /**

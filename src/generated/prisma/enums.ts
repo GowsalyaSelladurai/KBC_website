@@ -95,6 +95,24 @@ export const OtpChannel = {
 export type OtpChannel = (typeof OtpChannel)[keyof typeof OtpChannel]
 
 
+export const EnrollmentRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type EnrollmentRequestStatus = (typeof EnrollmentRequestStatus)[keyof typeof EnrollmentRequestStatus]
+
+
+export const PaymentVerificationStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type PaymentVerificationStatus = (typeof PaymentVerificationStatus)[keyof typeof PaymentVerificationStatus]
+
+
 export const LiveClassFrequency = {
   ONE_TIME: 'ONE_TIME',
   WEEKLY: 'WEEKLY',
@@ -113,6 +131,16 @@ export const LiveSessionStatus = {
 } as const
 
 export type LiveSessionStatus = (typeof LiveSessionStatus)[keyof typeof LiveSessionStatus]
+
+
+export const LiveCaptureStatus = {
+  WARNING: 'WARNING',
+  PAUSED: 'PAUSED',
+  RESUMED: 'RESUMED',
+  REMOVED: 'REMOVED'
+} as const
+
+export type LiveCaptureStatus = (typeof LiveCaptureStatus)[keyof typeof LiveCaptureStatus]
 
 
 export const LiveRecordingStatus = {

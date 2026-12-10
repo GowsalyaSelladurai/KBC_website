@@ -4,12 +4,12 @@ import {
   countValidUploadedVideos,
   validateCourseVideoReadinessForPublish,
   validateMinimumCourseVideos,
-} from "../src/lib/courses/validation.ts";
+} from "../src/portals/admin/services/courses/validation.ts";
 import {
   isBunnyVideoFailedStatus,
   mapBunnyStatusToVideoStatus,
-} from "../src/lib/bunnyStatus.ts";
-import { verifyBunnyWebhookAuth } from "../src/lib/bunnyWebhookAuth.ts";
+} from "../src/shared/services/bunnyStatus.ts";
+import { verifyBunnyWebhookAuth } from "../src/portals/admin/services/bunnyWebhookAuth.ts";
 
 describe("Bunny Stream status mapping", () => {
   it("maps 3 (Finished) and 4 (ResolutionFinished) to READY", () => {

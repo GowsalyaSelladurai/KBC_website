@@ -30,12 +30,22 @@ export type VideoProgressAvgAggregateOutputType = {
   id: number | null
   userId: number | null
   lessonId: number | null
+  watchedSeconds: number | null
+  watchSeq: number | null
+  lastHeartbeatSeq: number | null
+  lastHeartbeatCreditedSeconds: number | null
+  lastHeartbeatTickMs: number | null
 }
 
 export type VideoProgressSumAggregateOutputType = {
   id: number | null
   userId: number | null
   lessonId: number | null
+  watchedSeconds: number | null
+  watchSeq: number | null
+  lastHeartbeatSeq: number | null
+  lastHeartbeatCreditedSeconds: number | null
+  lastHeartbeatTickMs: bigint | null
 }
 
 export type VideoProgressMinAggregateOutputType = {
@@ -44,6 +54,15 @@ export type VideoProgressMinAggregateOutputType = {
   lessonId: number | null
   completed: boolean | null
   completedAt: Date | null
+  watchedSeconds: number | null
+  lastHeartbeatAt: Date | null
+  watchSessionId: string | null
+  watchSeq: number | null
+  lastHeartbeatSeq: number | null
+  lastHeartbeatCreditedSeconds: number | null
+  lastHeartbeatIsPlaying: boolean | null
+  lastHeartbeatIsSeeking: boolean | null
+  lastHeartbeatTickMs: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +73,15 @@ export type VideoProgressMaxAggregateOutputType = {
   lessonId: number | null
   completed: boolean | null
   completedAt: Date | null
+  watchedSeconds: number | null
+  lastHeartbeatAt: Date | null
+  watchSessionId: string | null
+  watchSeq: number | null
+  lastHeartbeatSeq: number | null
+  lastHeartbeatCreditedSeconds: number | null
+  lastHeartbeatIsPlaying: boolean | null
+  lastHeartbeatIsSeeking: boolean | null
+  lastHeartbeatTickMs: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,6 +92,15 @@ export type VideoProgressCountAggregateOutputType = {
   lessonId: number
   completed: number
   completedAt: number
+  watchedSeconds: number
+  lastHeartbeatAt: number
+  watchSessionId: number
+  watchSeq: number
+  lastHeartbeatSeq: number
+  lastHeartbeatCreditedSeconds: number
+  lastHeartbeatIsPlaying: number
+  lastHeartbeatIsSeeking: number
+  lastHeartbeatTickMs: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,12 +111,22 @@ export type VideoProgressAvgAggregateInputType = {
   id?: true
   userId?: true
   lessonId?: true
+  watchedSeconds?: true
+  watchSeq?: true
+  lastHeartbeatSeq?: true
+  lastHeartbeatCreditedSeconds?: true
+  lastHeartbeatTickMs?: true
 }
 
 export type VideoProgressSumAggregateInputType = {
   id?: true
   userId?: true
   lessonId?: true
+  watchedSeconds?: true
+  watchSeq?: true
+  lastHeartbeatSeq?: true
+  lastHeartbeatCreditedSeconds?: true
+  lastHeartbeatTickMs?: true
 }
 
 export type VideoProgressMinAggregateInputType = {
@@ -88,6 +135,15 @@ export type VideoProgressMinAggregateInputType = {
   lessonId?: true
   completed?: true
   completedAt?: true
+  watchedSeconds?: true
+  lastHeartbeatAt?: true
+  watchSessionId?: true
+  watchSeq?: true
+  lastHeartbeatSeq?: true
+  lastHeartbeatCreditedSeconds?: true
+  lastHeartbeatIsPlaying?: true
+  lastHeartbeatIsSeeking?: true
+  lastHeartbeatTickMs?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -98,6 +154,15 @@ export type VideoProgressMaxAggregateInputType = {
   lessonId?: true
   completed?: true
   completedAt?: true
+  watchedSeconds?: true
+  lastHeartbeatAt?: true
+  watchSessionId?: true
+  watchSeq?: true
+  lastHeartbeatSeq?: true
+  lastHeartbeatCreditedSeconds?: true
+  lastHeartbeatIsPlaying?: true
+  lastHeartbeatIsSeeking?: true
+  lastHeartbeatTickMs?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -108,6 +173,15 @@ export type VideoProgressCountAggregateInputType = {
   lessonId?: true
   completed?: true
   completedAt?: true
+  watchedSeconds?: true
+  lastHeartbeatAt?: true
+  watchSessionId?: true
+  watchSeq?: true
+  lastHeartbeatSeq?: true
+  lastHeartbeatCreditedSeconds?: true
+  lastHeartbeatIsPlaying?: true
+  lastHeartbeatIsSeeking?: true
+  lastHeartbeatTickMs?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -205,6 +279,15 @@ export type VideoProgressGroupByOutputType = {
   lessonId: number
   completed: boolean
   completedAt: Date | null
+  watchedSeconds: number
+  lastHeartbeatAt: Date | null
+  watchSessionId: string | null
+  watchSeq: number
+  lastHeartbeatSeq: number | null
+  lastHeartbeatCreditedSeconds: number | null
+  lastHeartbeatIsPlaying: boolean | null
+  lastHeartbeatIsSeeking: boolean | null
+  lastHeartbeatTickMs: bigint | null
   createdAt: Date
   updatedAt: Date
   _count: VideoProgressCountAggregateOutputType | null
@@ -238,6 +321,15 @@ export type VideoProgressWhereInput = {
   lessonId?: Prisma.IntFilter<"VideoProgress"> | number
   completed?: Prisma.BoolFilter<"VideoProgress"> | boolean
   completedAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchedSeconds?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchSessionId?: Prisma.StringNullableFilter<"VideoProgress"> | string | null
+  watchSeq?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatSeq?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatIsPlaying?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatTickMs?: Prisma.BigIntNullableFilter<"VideoProgress"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -250,6 +342,15 @@ export type VideoProgressOrderByWithRelationInput = {
   lessonId?: Prisma.SortOrder
   completed?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  lastHeartbeatAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatIsPlaying?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatIsSeeking?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -266,6 +367,15 @@ export type VideoProgressWhereUniqueInput = Prisma.AtLeast<{
   lessonId?: Prisma.IntFilter<"VideoProgress"> | number
   completed?: Prisma.BoolFilter<"VideoProgress"> | boolean
   completedAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchedSeconds?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchSessionId?: Prisma.StringNullableFilter<"VideoProgress"> | string | null
+  watchSeq?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatSeq?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatIsPlaying?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatTickMs?: Prisma.BigIntNullableFilter<"VideoProgress"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -278,6 +388,15 @@ export type VideoProgressOrderByWithAggregationInput = {
   lessonId?: Prisma.SortOrder
   completed?: Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  lastHeartbeatAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatIsPlaying?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatIsSeeking?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.VideoProgressCountOrderByAggregateInput
@@ -296,6 +415,15 @@ export type VideoProgressScalarWhereWithAggregatesInput = {
   lessonId?: Prisma.IntWithAggregatesFilter<"VideoProgress"> | number
   completed?: Prisma.BoolWithAggregatesFilter<"VideoProgress"> | boolean
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"VideoProgress"> | Date | string | null
+  watchedSeconds?: Prisma.IntWithAggregatesFilter<"VideoProgress"> | number
+  lastHeartbeatAt?: Prisma.DateTimeNullableWithAggregatesFilter<"VideoProgress"> | Date | string | null
+  watchSessionId?: Prisma.StringNullableWithAggregatesFilter<"VideoProgress"> | string | null
+  watchSeq?: Prisma.IntWithAggregatesFilter<"VideoProgress"> | number
+  lastHeartbeatSeq?: Prisma.IntNullableWithAggregatesFilter<"VideoProgress"> | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.IntNullableWithAggregatesFilter<"VideoProgress"> | number | null
+  lastHeartbeatIsPlaying?: Prisma.BoolNullableWithAggregatesFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.BoolNullableWithAggregatesFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatTickMs?: Prisma.BigIntNullableWithAggregatesFilter<"VideoProgress"> | bigint | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"VideoProgress"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"VideoProgress"> | Date | string
 }
@@ -303,6 +431,15 @@ export type VideoProgressScalarWhereWithAggregatesInput = {
 export type VideoProgressCreateInput = {
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutVideoProgressInput
@@ -315,6 +452,15 @@ export type VideoProgressUncheckedCreateInput = {
   lessonId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -322,6 +468,15 @@ export type VideoProgressUncheckedCreateInput = {
 export type VideoProgressUpdateInput = {
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutVideoProgressNestedInput
@@ -334,6 +489,15 @@ export type VideoProgressUncheckedUpdateInput = {
   lessonId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -344,6 +508,15 @@ export type VideoProgressCreateManyInput = {
   lessonId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -351,6 +524,15 @@ export type VideoProgressCreateManyInput = {
 export type VideoProgressUpdateManyMutationInput = {
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -361,6 +543,15 @@ export type VideoProgressUncheckedUpdateManyInput = {
   lessonId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -386,6 +577,15 @@ export type VideoProgressCountOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   completed?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  lastHeartbeatAt?: Prisma.SortOrder
+  watchSessionId?: Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrder
+  lastHeartbeatIsPlaying?: Prisma.SortOrder
+  lastHeartbeatIsSeeking?: Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -394,6 +594,11 @@ export type VideoProgressAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrder
 }
 
 export type VideoProgressMaxOrderByAggregateInput = {
@@ -402,6 +607,15 @@ export type VideoProgressMaxOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   completed?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  lastHeartbeatAt?: Prisma.SortOrder
+  watchSessionId?: Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrder
+  lastHeartbeatIsPlaying?: Prisma.SortOrder
+  lastHeartbeatIsSeeking?: Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -412,6 +626,15 @@ export type VideoProgressMinOrderByAggregateInput = {
   lessonId?: Prisma.SortOrder
   completed?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  lastHeartbeatAt?: Prisma.SortOrder
+  watchSessionId?: Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrder
+  lastHeartbeatIsPlaying?: Prisma.SortOrder
+  lastHeartbeatIsSeeking?: Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -420,6 +643,11 @@ export type VideoProgressSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   lessonId?: Prisma.SortOrder
+  watchedSeconds?: Prisma.SortOrder
+  watchSeq?: Prisma.SortOrder
+  lastHeartbeatSeq?: Prisma.SortOrder
+  lastHeartbeatCreditedSeconds?: Prisma.SortOrder
+  lastHeartbeatTickMs?: Prisma.SortOrder
 }
 
 export type VideoProgressCreateNestedManyWithoutUserInput = {
@@ -506,9 +734,30 @@ export type VideoProgressUncheckedUpdateManyWithoutLessonNestedInput = {
   deleteMany?: Prisma.VideoProgressScalarWhereInput | Prisma.VideoProgressScalarWhereInput[]
 }
 
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type VideoProgressCreateWithoutUserInput = {
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   lesson: Prisma.LessonCreateNestedOneWithoutVideoProgressInput
@@ -519,6 +768,15 @@ export type VideoProgressUncheckedCreateWithoutUserInput = {
   lessonId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -558,6 +816,15 @@ export type VideoProgressScalarWhereInput = {
   lessonId?: Prisma.IntFilter<"VideoProgress"> | number
   completed?: Prisma.BoolFilter<"VideoProgress"> | boolean
   completedAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchedSeconds?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatAt?: Prisma.DateTimeNullableFilter<"VideoProgress"> | Date | string | null
+  watchSessionId?: Prisma.StringNullableFilter<"VideoProgress"> | string | null
+  watchSeq?: Prisma.IntFilter<"VideoProgress"> | number
+  lastHeartbeatSeq?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.IntNullableFilter<"VideoProgress"> | number | null
+  lastHeartbeatIsPlaying?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.BoolNullableFilter<"VideoProgress"> | boolean | null
+  lastHeartbeatTickMs?: Prisma.BigIntNullableFilter<"VideoProgress"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"VideoProgress"> | Date | string
 }
@@ -565,6 +832,15 @@ export type VideoProgressScalarWhereInput = {
 export type VideoProgressCreateWithoutLessonInput = {
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutVideoProgressInput
@@ -575,6 +851,15 @@ export type VideoProgressUncheckedCreateWithoutLessonInput = {
   userId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -610,6 +895,15 @@ export type VideoProgressCreateManyUserInput = {
   lessonId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -617,6 +911,15 @@ export type VideoProgressCreateManyUserInput = {
 export type VideoProgressUpdateWithoutUserInput = {
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lesson?: Prisma.LessonUpdateOneRequiredWithoutVideoProgressNestedInput
@@ -627,6 +930,15 @@ export type VideoProgressUncheckedUpdateWithoutUserInput = {
   lessonId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -636,6 +948,15 @@ export type VideoProgressUncheckedUpdateManyWithoutUserInput = {
   lessonId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -645,6 +966,15 @@ export type VideoProgressCreateManyLessonInput = {
   userId: number
   completed?: boolean
   completedAt?: Date | string | null
+  watchedSeconds?: number
+  lastHeartbeatAt?: Date | string | null
+  watchSessionId?: string | null
+  watchSeq?: number
+  lastHeartbeatSeq?: number | null
+  lastHeartbeatCreditedSeconds?: number | null
+  lastHeartbeatIsPlaying?: boolean | null
+  lastHeartbeatIsSeeking?: boolean | null
+  lastHeartbeatTickMs?: bigint | number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -652,6 +982,15 @@ export type VideoProgressCreateManyLessonInput = {
 export type VideoProgressUpdateWithoutLessonInput = {
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutVideoProgressNestedInput
@@ -662,6 +1001,15 @@ export type VideoProgressUncheckedUpdateWithoutLessonInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -671,6 +1019,15 @@ export type VideoProgressUncheckedUpdateManyWithoutLessonInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   completed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  watchSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  watchSeq?: Prisma.IntFieldUpdateOperationsInput | number
+  lastHeartbeatSeq?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatCreditedSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lastHeartbeatIsPlaying?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatIsSeeking?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  lastHeartbeatTickMs?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -683,6 +1040,15 @@ export type VideoProgressSelect<ExtArgs extends runtime.Types.Extensions.Interna
   lessonId?: boolean
   completed?: boolean
   completedAt?: boolean
+  watchedSeconds?: boolean
+  lastHeartbeatAt?: boolean
+  watchSessionId?: boolean
+  watchSeq?: boolean
+  lastHeartbeatSeq?: boolean
+  lastHeartbeatCreditedSeconds?: boolean
+  lastHeartbeatIsPlaying?: boolean
+  lastHeartbeatIsSeeking?: boolean
+  lastHeartbeatTickMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -695,6 +1061,15 @@ export type VideoProgressSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   lessonId?: boolean
   completed?: boolean
   completedAt?: boolean
+  watchedSeconds?: boolean
+  lastHeartbeatAt?: boolean
+  watchSessionId?: boolean
+  watchSeq?: boolean
+  lastHeartbeatSeq?: boolean
+  lastHeartbeatCreditedSeconds?: boolean
+  lastHeartbeatIsPlaying?: boolean
+  lastHeartbeatIsSeeking?: boolean
+  lastHeartbeatTickMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -707,6 +1082,15 @@ export type VideoProgressSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   lessonId?: boolean
   completed?: boolean
   completedAt?: boolean
+  watchedSeconds?: boolean
+  lastHeartbeatAt?: boolean
+  watchSessionId?: boolean
+  watchSeq?: boolean
+  lastHeartbeatSeq?: boolean
+  lastHeartbeatCreditedSeconds?: boolean
+  lastHeartbeatIsPlaying?: boolean
+  lastHeartbeatIsSeeking?: boolean
+  lastHeartbeatTickMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -719,11 +1103,20 @@ export type VideoProgressSelectScalar = {
   lessonId?: boolean
   completed?: boolean
   completedAt?: boolean
+  watchedSeconds?: boolean
+  lastHeartbeatAt?: boolean
+  watchSessionId?: boolean
+  watchSeq?: boolean
+  lastHeartbeatSeq?: boolean
+  lastHeartbeatCreditedSeconds?: boolean
+  lastHeartbeatIsPlaying?: boolean
+  lastHeartbeatIsSeeking?: boolean
+  lastHeartbeatTickMs?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type VideoProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "lessonId" | "completed" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["videoProgress"]>
+export type VideoProgressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "lessonId" | "completed" | "completedAt" | "watchedSeconds" | "lastHeartbeatAt" | "watchSessionId" | "watchSeq" | "lastHeartbeatSeq" | "lastHeartbeatCreditedSeconds" | "lastHeartbeatIsPlaying" | "lastHeartbeatIsSeeking" | "lastHeartbeatTickMs" | "createdAt" | "updatedAt", ExtArgs["result"]["videoProgress"]>
 export type VideoProgressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   lesson?: boolean | Prisma.LessonDefaultArgs<ExtArgs>
@@ -749,6 +1142,15 @@ export type $VideoProgressPayload<ExtArgs extends runtime.Types.Extensions.Inter
     lessonId: number
     completed: boolean
     completedAt: Date | null
+    watchedSeconds: number
+    lastHeartbeatAt: Date | null
+    watchSessionId: string | null
+    watchSeq: number
+    lastHeartbeatSeq: number | null
+    lastHeartbeatCreditedSeconds: number | null
+    lastHeartbeatIsPlaying: boolean | null
+    lastHeartbeatIsSeeking: boolean | null
+    lastHeartbeatTickMs: bigint | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["videoProgress"]>
@@ -1181,6 +1583,15 @@ export interface VideoProgressFieldRefs {
   readonly lessonId: Prisma.FieldRef<"VideoProgress", 'Int'>
   readonly completed: Prisma.FieldRef<"VideoProgress", 'Boolean'>
   readonly completedAt: Prisma.FieldRef<"VideoProgress", 'DateTime'>
+  readonly watchedSeconds: Prisma.FieldRef<"VideoProgress", 'Int'>
+  readonly lastHeartbeatAt: Prisma.FieldRef<"VideoProgress", 'DateTime'>
+  readonly watchSessionId: Prisma.FieldRef<"VideoProgress", 'String'>
+  readonly watchSeq: Prisma.FieldRef<"VideoProgress", 'Int'>
+  readonly lastHeartbeatSeq: Prisma.FieldRef<"VideoProgress", 'Int'>
+  readonly lastHeartbeatCreditedSeconds: Prisma.FieldRef<"VideoProgress", 'Int'>
+  readonly lastHeartbeatIsPlaying: Prisma.FieldRef<"VideoProgress", 'Boolean'>
+  readonly lastHeartbeatIsSeeking: Prisma.FieldRef<"VideoProgress", 'Boolean'>
+  readonly lastHeartbeatTickMs: Prisma.FieldRef<"VideoProgress", 'BigInt'>
   readonly createdAt: Prisma.FieldRef<"VideoProgress", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"VideoProgress", 'DateTime'>
 }

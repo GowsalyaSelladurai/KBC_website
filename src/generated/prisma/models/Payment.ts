@@ -343,6 +343,8 @@ export type PaymentWhereInput = {
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
+  enrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  paymentVerifications?: Prisma.PaymentVerificationListRelationFilter
 }
 
 export type PaymentOrderByWithRelationInput = {
@@ -368,6 +370,8 @@ export type PaymentOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   course?: Prisma.CourseOrderByWithRelationInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
+  enrollmentRequests?: Prisma.EnrollmentRequestOrderByRelationAggregateInput
+  paymentVerifications?: Prisma.PaymentVerificationOrderByRelationAggregateInput
 }
 
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -396,6 +400,8 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   course?: Prisma.XOR<Prisma.CourseNullableScalarRelationFilter, Prisma.CourseWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
+  enrollmentRequests?: Prisma.EnrollmentRequestListRelationFilter
+  paymentVerifications?: Prisma.PaymentVerificationListRelationFilter
 }, "id">
 
 export type PaymentOrderByWithAggregationInput = {
@@ -470,6 +476,8 @@ export type PaymentCreateInput = {
   user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
   course?: Prisma.CourseCreateNestedOneWithoutPaymentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateInput = {
@@ -493,6 +501,8 @@ export type PaymentUncheckedCreateInput = {
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentUpdateInput = {
@@ -515,6 +525,8 @@ export type PaymentUpdateInput = {
   user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
   course?: Prisma.CourseUpdateOneWithoutPaymentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateInput = {
@@ -538,6 +550,8 @@ export type PaymentUncheckedUpdateInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentCreateManyInput = {
@@ -802,6 +816,38 @@ export type EnumPaymentProviderFieldUpdateOperationsInput = {
   set?: $Enums.PaymentProvider
 }
 
+export type PaymentCreateNestedOneWithoutEnrollmentRequestsInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedCreateWithoutEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutEnrollmentRequestsInput
+  connect?: Prisma.PaymentWhereUniqueInput
+}
+
+export type PaymentUpdateOneWithoutEnrollmentRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedCreateWithoutEnrollmentRequestsInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutEnrollmentRequestsInput
+  upsert?: Prisma.PaymentUpsertWithoutEnrollmentRequestsInput
+  disconnect?: Prisma.PaymentWhereInput | boolean
+  delete?: Prisma.PaymentWhereInput | boolean
+  connect?: Prisma.PaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutEnrollmentRequestsInput, Prisma.PaymentUpdateWithoutEnrollmentRequestsInput>, Prisma.PaymentUncheckedUpdateWithoutEnrollmentRequestsInput>
+}
+
+export type PaymentCreateNestedOneWithoutPaymentVerificationsInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedCreateWithoutPaymentVerificationsInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentVerificationsInput
+  connect?: Prisma.PaymentWhereUniqueInput
+}
+
+export type PaymentUpdateOneWithoutPaymentVerificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedCreateWithoutPaymentVerificationsInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutPaymentVerificationsInput
+  upsert?: Prisma.PaymentUpsertWithoutPaymentVerificationsInput
+  disconnect?: Prisma.PaymentWhereInput | boolean
+  delete?: Prisma.PaymentWhereInput | boolean
+  connect?: Prisma.PaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutPaymentVerificationsInput, Prisma.PaymentUpdateWithoutPaymentVerificationsInput>, Prisma.PaymentUncheckedUpdateWithoutPaymentVerificationsInput>
+}
+
 export type PaymentCreateWithoutUserInput = {
   payerName: string
   payerEmail: string
@@ -821,6 +867,8 @@ export type PaymentCreateWithoutUserInput = {
   fulfilledAt?: Date | string | null
   course?: Prisma.CourseCreateNestedOneWithoutPaymentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutUserInput = {
@@ -843,6 +891,8 @@ export type PaymentUncheckedCreateWithoutUserInput = {
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutUserInput = {
@@ -915,6 +965,8 @@ export type PaymentCreateWithoutCourseInput = {
   fulfilledAt?: Date | string | null
   user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutCourseInput = {
@@ -937,6 +989,8 @@ export type PaymentUncheckedCreateWithoutCourseInput = {
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutCourseInput = {
@@ -984,6 +1038,8 @@ export type PaymentCreateWithoutEnrollmentsInput = {
   fulfilledAt?: Date | string | null
   user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
   course?: Prisma.CourseCreateNestedOneWithoutPaymentsInput
+  enrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutEnrollmentsInput = {
@@ -1006,6 +1062,8 @@ export type PaymentUncheckedCreateWithoutEnrollmentsInput = {
   createdAt?: Date | string
   paidAt?: Date | string | null
   fulfilledAt?: Date | string | null
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutEnrollmentsInput = {
@@ -1043,6 +1101,8 @@ export type PaymentUpdateWithoutEnrollmentsInput = {
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
   course?: Prisma.CourseUpdateOneWithoutPaymentsNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1065,6 +1125,228 @@ export type PaymentUncheckedUpdateWithoutEnrollmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutPaymentNestedInput
+}
+
+export type PaymentCreateWithoutEnrollmentRequestsInput = {
+  payerName: string
+  payerEmail: string
+  payerPhone: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  provider: $Enums.PaymentProvider
+  providerOrderId?: string | null
+  providerPaymentId?: string | null
+  status?: string
+  source?: $Enums.EnrollmentSource
+  reference?: string | null
+  failureReason?: string | null
+  accountCreated?: boolean
+  createdAt?: Date | string
+  paidAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
+  course?: Prisma.CourseCreateNestedOneWithoutPaymentsInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentUncheckedCreateWithoutEnrollmentRequestsInput = {
+  id?: number
+  userId?: number | null
+  courseId?: number | null
+  payerName: string
+  payerEmail: string
+  payerPhone: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  provider: $Enums.PaymentProvider
+  providerOrderId?: string | null
+  providerPaymentId?: string | null
+  status?: string
+  source?: $Enums.EnrollmentSource
+  reference?: string | null
+  failureReason?: string | null
+  accountCreated?: boolean
+  createdAt?: Date | string
+  paidAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutPaymentInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentCreateOrConnectWithoutEnrollmentRequestsInput = {
+  where: Prisma.PaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedCreateWithoutEnrollmentRequestsInput>
+}
+
+export type PaymentUpsertWithoutEnrollmentRequestsInput = {
+  update: Prisma.XOR<Prisma.PaymentUpdateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedUpdateWithoutEnrollmentRequestsInput>
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedCreateWithoutEnrollmentRequestsInput>
+  where?: Prisma.PaymentWhereInput
+}
+
+export type PaymentUpdateToOneWithWhereWithoutEnrollmentRequestsInput = {
+  where?: Prisma.PaymentWhereInput
+  data: Prisma.XOR<Prisma.PaymentUpdateWithoutEnrollmentRequestsInput, Prisma.PaymentUncheckedUpdateWithoutEnrollmentRequestsInput>
+}
+
+export type PaymentUpdateWithoutEnrollmentRequestsInput = {
+  payerName?: Prisma.StringFieldUpdateOperationsInput | string
+  payerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  payerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumEnrollmentSourceFieldUpdateOperationsInput | $Enums.EnrollmentSource
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountCreated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
+  course?: Prisma.CourseUpdateOneWithoutPaymentsNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUpdateManyWithoutPaymentNestedInput
+}
+
+export type PaymentUncheckedUpdateWithoutEnrollmentRequestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  payerName?: Prisma.StringFieldUpdateOperationsInput | string
+  payerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  payerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumEnrollmentSourceFieldUpdateOperationsInput | $Enums.EnrollmentSource
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountCreated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutPaymentNestedInput
+}
+
+export type PaymentCreateWithoutPaymentVerificationsInput = {
+  payerName: string
+  payerEmail: string
+  payerPhone: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  provider: $Enums.PaymentProvider
+  providerOrderId?: string | null
+  providerPaymentId?: string | null
+  status?: string
+  source?: $Enums.EnrollmentSource
+  reference?: string | null
+  failureReason?: string | null
+  accountCreated?: boolean
+  createdAt?: Date | string
+  paidAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  user?: Prisma.UserCreateNestedOneWithoutPaymentsInput
+  course?: Prisma.CourseCreateNestedOneWithoutPaymentsInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentUncheckedCreateWithoutPaymentVerificationsInput = {
+  id?: number
+  userId?: number | null
+  courseId?: number | null
+  payerName: string
+  payerEmail: string
+  payerPhone: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  provider: $Enums.PaymentProvider
+  providerOrderId?: string | null
+  providerPaymentId?: string | null
+  status?: string
+  source?: $Enums.EnrollmentSource
+  reference?: string | null
+  failureReason?: string | null
+  accountCreated?: boolean
+  createdAt?: Date | string
+  paidAt?: Date | string | null
+  fulfilledAt?: Date | string | null
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutPaymentInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentCreateOrConnectWithoutPaymentVerificationsInput = {
+  where: Prisma.PaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedCreateWithoutPaymentVerificationsInput>
+}
+
+export type PaymentUpsertWithoutPaymentVerificationsInput = {
+  update: Prisma.XOR<Prisma.PaymentUpdateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedUpdateWithoutPaymentVerificationsInput>
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedCreateWithoutPaymentVerificationsInput>
+  where?: Prisma.PaymentWhereInput
+}
+
+export type PaymentUpdateToOneWithWhereWithoutPaymentVerificationsInput = {
+  where?: Prisma.PaymentWhereInput
+  data: Prisma.XOR<Prisma.PaymentUpdateWithoutPaymentVerificationsInput, Prisma.PaymentUncheckedUpdateWithoutPaymentVerificationsInput>
+}
+
+export type PaymentUpdateWithoutPaymentVerificationsInput = {
+  payerName?: Prisma.StringFieldUpdateOperationsInput | string
+  payerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  payerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumEnrollmentSourceFieldUpdateOperationsInput | $Enums.EnrollmentSource
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountCreated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
+  course?: Prisma.CourseUpdateOneWithoutPaymentsNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutPaymentNestedInput
+}
+
+export type PaymentUncheckedUpdateWithoutPaymentVerificationsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  payerName?: Prisma.StringFieldUpdateOperationsInput | string
+  payerEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  payerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderFieldUpdateOperationsInput | $Enums.PaymentProvider
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerPaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  source?: Prisma.EnumEnrollmentSourceFieldUpdateOperationsInput | $Enums.EnrollmentSource
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountCreated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentCreateManyUserInput = {
@@ -1107,6 +1389,8 @@ export type PaymentUpdateWithoutUserInput = {
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   course?: Prisma.CourseUpdateOneWithoutPaymentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutUserInput = {
@@ -1129,6 +1413,8 @@ export type PaymentUncheckedUpdateWithoutUserInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutUserInput = {
@@ -1192,6 +1478,8 @@ export type PaymentUpdateWithoutCourseInput = {
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneWithoutPaymentsNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutCourseInput = {
@@ -1214,6 +1502,8 @@ export type PaymentUncheckedUpdateWithoutCourseInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   fulfilledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutPaymentNestedInput
+  enrollmentRequests?: Prisma.EnrollmentRequestUncheckedUpdateManyWithoutPaymentNestedInput
+  paymentVerifications?: Prisma.PaymentVerificationUncheckedUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutCourseInput = {
@@ -1244,10 +1534,14 @@ export type PaymentUncheckedUpdateManyWithoutCourseInput = {
 
 export type PaymentCountOutputType = {
   enrollments: number
+  enrollmentRequests: number
+  paymentVerifications: number
 }
 
 export type PaymentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   enrollments?: boolean | PaymentCountOutputTypeCountEnrollmentsArgs
+  enrollmentRequests?: boolean | PaymentCountOutputTypeCountEnrollmentRequestsArgs
+  paymentVerifications?: boolean | PaymentCountOutputTypeCountPaymentVerificationsArgs
 }
 
 /**
@@ -1265,6 +1559,20 @@ export type PaymentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  */
 export type PaymentCountOutputTypeCountEnrollmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EnrollmentWhereInput
+}
+
+/**
+ * PaymentCountOutputType without action
+ */
+export type PaymentCountOutputTypeCountEnrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnrollmentRequestWhereInput
+}
+
+/**
+ * PaymentCountOutputType without action
+ */
+export type PaymentCountOutputTypeCountPaymentVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentVerificationWhereInput
 }
 
 
@@ -1291,6 +1599,8 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   course?: boolean | Prisma.Payment$courseArgs<ExtArgs>
   enrollments?: boolean | Prisma.Payment$enrollmentsArgs<ExtArgs>
+  enrollmentRequests?: boolean | Prisma.Payment$enrollmentRequestsArgs<ExtArgs>
+  paymentVerifications?: boolean | Prisma.Payment$paymentVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
@@ -1369,6 +1679,8 @@ export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   user?: boolean | Prisma.Payment$userArgs<ExtArgs>
   course?: boolean | Prisma.Payment$courseArgs<ExtArgs>
   enrollments?: boolean | Prisma.Payment$enrollmentsArgs<ExtArgs>
+  enrollmentRequests?: boolean | Prisma.Payment$enrollmentRequestsArgs<ExtArgs>
+  paymentVerifications?: boolean | Prisma.Payment$paymentVerificationsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1386,6 +1698,8 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     user: Prisma.$UserPayload<ExtArgs> | null
     course: Prisma.$CoursePayload<ExtArgs> | null
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
+    enrollmentRequests: Prisma.$EnrollmentRequestPayload<ExtArgs>[]
+    paymentVerifications: Prisma.$PaymentVerificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1804,6 +2118,8 @@ export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends runtime.
   user<T extends Prisma.Payment$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   course<T extends Prisma.Payment$courseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$courseArgs<ExtArgs>>): Prisma.Prisma__CourseClient<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   enrollments<T extends Prisma.Payment$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  enrollmentRequests<T extends Prisma.Payment$enrollmentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$enrollmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentVerifications<T extends Prisma.Payment$paymentVerificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$paymentVerificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2307,6 +2623,54 @@ export type Payment$enrollmentsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.EnrollmentScalarFieldEnum | Prisma.EnrollmentScalarFieldEnum[]
+}
+
+/**
+ * Payment.enrollmentRequests
+ */
+export type Payment$enrollmentRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnrollmentRequest
+   */
+  select?: Prisma.EnrollmentRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnrollmentRequest
+   */
+  omit?: Prisma.EnrollmentRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnrollmentRequestInclude<ExtArgs> | null
+  where?: Prisma.EnrollmentRequestWhereInput
+  orderBy?: Prisma.EnrollmentRequestOrderByWithRelationInput | Prisma.EnrollmentRequestOrderByWithRelationInput[]
+  cursor?: Prisma.EnrollmentRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnrollmentRequestScalarFieldEnum | Prisma.EnrollmentRequestScalarFieldEnum[]
+}
+
+/**
+ * Payment.paymentVerifications
+ */
+export type Payment$paymentVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentVerification
+   */
+  select?: Prisma.PaymentVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentVerification
+   */
+  omit?: Prisma.PaymentVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentVerificationInclude<ExtArgs> | null
+  where?: Prisma.PaymentVerificationWhereInput
+  orderBy?: Prisma.PaymentVerificationOrderByWithRelationInput | Prisma.PaymentVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentVerificationScalarFieldEnum | Prisma.PaymentVerificationScalarFieldEnum[]
 }
 
 /**

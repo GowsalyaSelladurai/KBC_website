@@ -310,6 +310,7 @@ export type LessonWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   videoProgress?: Prisma.VideoProgressListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
 }
 
 export type LessonOrderByWithRelationInput = {
@@ -329,6 +330,7 @@ export type LessonOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   module?: Prisma.ModuleOrderByWithRelationInput
   videoProgress?: Prisma.VideoProgressOrderByRelationAggregateInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptOrderByRelationAggregateInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -351,6 +353,7 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   videoProgress?: Prisma.VideoProgressListRelationFilter
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptListRelationFilter
 }, "id">
 
 export type LessonOrderByWithAggregationInput = {
@@ -410,6 +413,7 @@ export type LessonCreateInput = {
   updatedAt?: Date | string
   module?: Prisma.ModuleCreateNestedOneWithoutLessonsInput
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutLessonInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateInput = {
@@ -428,6 +432,7 @@ export type LessonUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutLessonInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUpdateInput = {
@@ -445,6 +450,7 @@ export type LessonUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   module?: Prisma.ModuleUpdateOneWithoutLessonsNestedInput
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutLessonNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
@@ -463,6 +469,7 @@ export type LessonUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutLessonNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyInput = {
@@ -640,14 +647,6 @@ export type LessonUncheckedUpdateManyWithoutModuleNestedInput = {
   deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumVideoStatusFieldUpdateOperationsInput = {
   set?: $Enums.VideoStatus
 }
@@ -666,6 +665,20 @@ export type LessonUpdateOneRequiredWithoutVideoProgressNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutVideoProgressInput, Prisma.LessonUpdateWithoutVideoProgressInput>, Prisma.LessonUncheckedUpdateWithoutVideoProgressInput>
 }
 
+export type LessonCreateNestedOneWithoutCourseCaptureAttemptsInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.LessonWhereUniqueInput
+}
+
+export type LessonUpdateOneRequiredWithoutCourseCaptureAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutCourseCaptureAttemptsInput
+  upsert?: Prisma.LessonUpsertWithoutCourseCaptureAttemptsInput
+  connect?: Prisma.LessonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LessonUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput, Prisma.LessonUpdateWithoutCourseCaptureAttemptsInput>, Prisma.LessonUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
 export type LessonCreateWithoutModuleInput = {
   title: string
   description?: string | null
@@ -680,6 +693,7 @@ export type LessonCreateWithoutModuleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutLessonInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutModuleInput = {
@@ -697,6 +711,7 @@ export type LessonUncheckedCreateWithoutModuleInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutLessonInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutModuleInput = {
@@ -759,6 +774,7 @@ export type LessonCreateWithoutVideoProgressInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   module?: Prisma.ModuleCreateNestedOneWithoutLessonsInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptCreateNestedManyWithoutLessonInput
 }
 
 export type LessonUncheckedCreateWithoutVideoProgressInput = {
@@ -776,6 +792,7 @@ export type LessonUncheckedCreateWithoutVideoProgressInput = {
   moduleId?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedCreateNestedManyWithoutLessonInput
 }
 
 export type LessonCreateOrConnectWithoutVideoProgressInput = {
@@ -808,6 +825,7 @@ export type LessonUpdateWithoutVideoProgressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   module?: Prisma.ModuleUpdateOneWithoutLessonsNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutVideoProgressInput = {
@@ -825,6 +843,93 @@ export type LessonUncheckedUpdateWithoutVideoProgressInput = {
   moduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonCreateWithoutCourseCaptureAttemptsInput = {
+  title: string
+  description?: string | null
+  sortOrder?: number
+  durationSeconds?: number | null
+  durationMinutes?: number | null
+  isPreview?: boolean
+  bunnyVideoId?: string | null
+  videoStatus?: $Enums.VideoStatus
+  pendingVideoId?: string | null
+  courseId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  module?: Prisma.ModuleCreateNestedOneWithoutLessonsInput
+  videoProgress?: Prisma.VideoProgressCreateNestedManyWithoutLessonInput
+}
+
+export type LessonUncheckedCreateWithoutCourseCaptureAttemptsInput = {
+  id?: number
+  title: string
+  description?: string | null
+  sortOrder?: number
+  durationSeconds?: number | null
+  durationMinutes?: number | null
+  isPreview?: boolean
+  bunnyVideoId?: string | null
+  videoStatus?: $Enums.VideoStatus
+  pendingVideoId?: string | null
+  courseId?: number | null
+  moduleId?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  videoProgress?: Prisma.VideoProgressUncheckedCreateNestedManyWithoutLessonInput
+}
+
+export type LessonCreateOrConnectWithoutCourseCaptureAttemptsInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedCreateWithoutCourseCaptureAttemptsInput>
+}
+
+export type LessonUpsertWithoutCourseCaptureAttemptsInput = {
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedCreateWithoutCourseCaptureAttemptsInput>
+  where?: Prisma.LessonWhereInput
+}
+
+export type LessonUpdateToOneWithWhereWithoutCourseCaptureAttemptsInput = {
+  where?: Prisma.LessonWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutCourseCaptureAttemptsInput, Prisma.LessonUncheckedUpdateWithoutCourseCaptureAttemptsInput>
+}
+
+export type LessonUpdateWithoutCourseCaptureAttemptsInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isPreview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bunnyVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoStatus?: Prisma.EnumVideoStatusFieldUpdateOperationsInput | $Enums.VideoStatus
+  pendingVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  module?: Prisma.ModuleUpdateOneWithoutLessonsNestedInput
+  videoProgress?: Prisma.VideoProgressUpdateManyWithoutLessonNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutCourseCaptureAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isPreview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bunnyVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoStatus?: Prisma.EnumVideoStatusFieldUpdateOperationsInput | $Enums.VideoStatus
+  pendingVideoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courseId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  moduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonCreateManyModuleInput = {
@@ -857,6 +962,7 @@ export type LessonUpdateWithoutModuleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videoProgress?: Prisma.VideoProgressUpdateManyWithoutLessonNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutModuleInput = {
@@ -874,6 +980,7 @@ export type LessonUncheckedUpdateWithoutModuleInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   videoProgress?: Prisma.VideoProgressUncheckedUpdateManyWithoutLessonNestedInput
+  courseCaptureAttempts?: Prisma.CourseVideoCaptureAttemptUncheckedUpdateManyWithoutLessonNestedInput
 }
 
 export type LessonUncheckedUpdateManyWithoutModuleInput = {
@@ -899,10 +1006,12 @@ export type LessonUncheckedUpdateManyWithoutModuleInput = {
 
 export type LessonCountOutputType = {
   videoProgress: number
+  courseCaptureAttempts: number
 }
 
 export type LessonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   videoProgress?: boolean | LessonCountOutputTypeCountVideoProgressArgs
+  courseCaptureAttempts?: boolean | LessonCountOutputTypeCountCourseCaptureAttemptsArgs
 }
 
 /**
@@ -920,6 +1029,13 @@ export type LessonCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type LessonCountOutputTypeCountVideoProgressArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.VideoProgressWhereInput
+}
+
+/**
+ * LessonCountOutputType without action
+ */
+export type LessonCountOutputTypeCountCourseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
 }
 
 
@@ -940,6 +1056,7 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   videoProgress?: boolean | Prisma.Lesson$videoProgressArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.Lesson$courseCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
@@ -1000,6 +1117,7 @@ export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   module?: boolean | Prisma.Lesson$moduleArgs<ExtArgs>
   videoProgress?: boolean | Prisma.Lesson$videoProgressArgs<ExtArgs>
+  courseCaptureAttempts?: boolean | Prisma.Lesson$courseCaptureAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.LessonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1014,6 +1132,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     module: Prisma.$ModulePayload<ExtArgs> | null
     videoProgress: Prisma.$VideoProgressPayload<ExtArgs>[]
+    courseCaptureAttempts: Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1426,6 +1545,7 @@ export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   module<T extends Prisma.Lesson$moduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$moduleArgs<ExtArgs>>): Prisma.Prisma__ModuleClient<runtime.Types.Result.GetResult<Prisma.$ModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   videoProgress<T extends Prisma.Lesson$videoProgressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$videoProgressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VideoProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseCaptureAttempts<T extends Prisma.Lesson$courseCaptureAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$courseCaptureAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseVideoCaptureAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1905,6 +2025,30 @@ export type Lesson$videoProgressArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.VideoProgressScalarFieldEnum | Prisma.VideoProgressScalarFieldEnum[]
+}
+
+/**
+ * Lesson.courseCaptureAttempts
+ */
+export type Lesson$courseCaptureAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseVideoCaptureAttempt
+   */
+  select?: Prisma.CourseVideoCaptureAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseVideoCaptureAttempt
+   */
+  omit?: Prisma.CourseVideoCaptureAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseVideoCaptureAttemptInclude<ExtArgs> | null
+  where?: Prisma.CourseVideoCaptureAttemptWhereInput
+  orderBy?: Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput | Prisma.CourseVideoCaptureAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.CourseVideoCaptureAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseVideoCaptureAttemptScalarFieldEnum | Prisma.CourseVideoCaptureAttemptScalarFieldEnum[]
 }
 
 /**

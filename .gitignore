@@ -12,3 +12,9 @@ pnpm-debug.log*
 .vercel/
 *.tsbuildinfo
 src/generated/prisma/query_engine-windows.dll.node.tmp*
+storage/certificates/
+public/uploads/courses/
+
+# Local database and migration backups
+/init_courses_migration_backup.sql
+/prisma/migrations_archive_pre_kbc_academy/
