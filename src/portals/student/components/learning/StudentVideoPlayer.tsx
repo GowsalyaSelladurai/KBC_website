@@ -251,9 +251,13 @@ export default function StudentVideoPlayer({
       if (eventName === "ready") {
         subscribeToPlayerEvents();
       } else if (eventName === "play" || eventName === "playing") {
+        const wasPlaying = stateRef.current.isPlaying;
         clearSeekTimer();
         setPlayerError(null);
         updateState({ isPlaying: true, isSeeking: false });
+        if (!wasPlaying && document.activeElement === iframeRef.current) {
+          containerRef.current?.focus({ preventScroll: true });
+        }
       } else if (eventName === "pause" || eventName === "ended") {
         clearSeekTimer();
         updateState({ isPlaying: false, isSeeking: false });
@@ -496,8 +500,9 @@ export default function StudentVideoPlayer({
     <div className="space-y-2">
       <div
         ref={containerRef}
+        tabIndex={-1}
         onContextMenu={(e) => e.preventDefault()}
-        className={`relative flex flex-col overflow-hidden border border-[#DCCBB7] bg-[#1C1814] shadow-[0_18px_46px_rgba(75,55,30,.14)] ${
+        className={`relative flex flex-col overflow-hidden border border-[#DCCBB7] bg-[#1C1814] shadow-[0_18px_46px_rgba(75,55,30,.14)] focus:outline-none ${
           isFullscreen ? "h-screen w-screen rounded-none border-0" : "rounded-[24px]"
         }`}
       >

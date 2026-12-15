@@ -25,7 +25,10 @@ import StudentVideoPlayer, {
 
 /** Client mirror of the server quiet period before a student may confirm. */
 const CAPTURE_SIGNAL_QUIET_MS = 5000;
-const WARNING_MESSAGE = "Stop screen recording to continue watching your lesson.";
+const WARNING_MESSAGE =
+  "Stop screen recording to continue watching your lesson.";
+const CAPTURE_REPORT_FAILED_MESSAGE =
+  "The screen-capture incident could not be reported. Please contact support if this continues.";
 const RESTRICTED_MESSAGE =
   "Repeated screen-recording attempts detected. Please contact the administrator.";
 
@@ -152,7 +155,9 @@ export default function CourseLearningWorkspace({
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   // Course-level capture block. Server is the source of truth; this only
   // mirrors it so the player can go black immediately.
-  const [captureBlock, setCaptureBlock] = useState<CaptureBlockView | null>(null);
+  const [captureBlock, setCaptureBlock] = useState<CaptureBlockView | null>(
+    null,
+  );
   const [captureSignalActive, setCaptureSignalActive] = useState(false);
   const [captureResuming, setCaptureResuming] = useState(false);
   const [captureResumeError, setCaptureResumeError] = useState<string | null>(
@@ -588,12 +593,25 @@ export default function CourseLearningWorkspace({
         });
         const data = await res.json().catch(() => ({}));
         const blocked = readCaptureBlock(data);
+        if (!res.ok) {
+          console.error(
+            `Capture incident report failed: HTTP ${res.status} ${res.statusText}`,
+          );
+        }
         if (blocked?.kind === "RESTRICTED") {
           setCaptureBlock(blocked);
+        } else if (!res.ok) {
+          // Not recorded as a successful report: tell the student, keep the
+          // local black warning (fail closed).
+          setCaptureResumeError(CAPTURE_REPORT_FAILED_MESSAGE);
         }
-        // Network/server failure: keep the local black warning (fail closed).
-      } catch {
-        // Keep the local black warning.
+      } catch (error) {
+        console.error(
+          "Capture incident report request failed:",
+          error instanceof Error ? error.message : "unknown error",
+        );
+        // Keep the local black warning (fail closed) and surface the failure.
+        setCaptureResumeError(CAPTURE_REPORT_FAILED_MESSAGE);
       }
     },
     [captureUrl, selectedLesson, selectedCanPlay, enrollmentExpired],
@@ -603,9 +621,9 @@ export default function CourseLearningWorkspace({
   // seen. Only a server-confirmed restriction turns it off.
   const captureGuardEnabled = Boolean(
     selectedLesson &&
-      selectedCanPlay &&
-      !enrollmentExpired &&
-      captureBlock?.kind !== "RESTRICTED",
+    selectedCanPlay &&
+    !enrollmentExpired &&
+    captureBlock?.kind !== "RESTRICTED",
   );
 
   useCaptureGuard(captureGuardEnabled, handleCaptureAttempt);
@@ -975,43 +993,45 @@ export default function CourseLearningWorkspace({
                   </p>
                 )}
 
-                {!selectedLesson.isCompleted && selectedCanPlay && watchState && (
-                  <div className="rounded-2xl border border-[#E8DDCE] bg-[#FAF5ED]/80 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="text-[#777067]">
-                        {watchState.canComplete
-                          ? "Watch requirement met — ready to mark as completed."
-                          : `Watch progress: ${watchState.watchedSeconds}s / ${watchState.requiredSeconds}s required`}
-                      </span>
-                      <span className="font-semibold text-[#94651F]">
-                        {Math.min(
-                          100,
-                          Math.round(
-                            (watchState.watchedSeconds /
-                              Math.max(1, watchState.requiredSeconds)) *
-                              100,
-                          ),
-                        )}
-                        %
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE0D0]">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#B89970] to-[#A77B32] transition-all duration-300"
-                        style={{
-                          width: `${Math.min(
+                {!selectedLesson.isCompleted &&
+                  selectedCanPlay &&
+                  watchState && (
+                    <div className="rounded-2xl border border-[#E8DDCE] bg-[#FAF5ED]/80 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="text-[#777067]">
+                          {watchState.canComplete
+                            ? "Watch requirement met — ready to mark as completed."
+                            : `Watch progress: ${watchState.watchedSeconds}s / ${watchState.requiredSeconds}s required`}
+                        </span>
+                        <span className="font-semibold text-[#94651F]">
+                          {Math.min(
                             100,
                             Math.round(
                               (watchState.watchedSeconds /
                                 Math.max(1, watchState.requiredSeconds)) *
                                 100,
                             ),
-                          )}%`,
-                        }}
-                      />
+                          )}
+                          %
+                        </span>
+                      </div>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE0D0]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#B89970] to-[#A77B32] transition-all duration-300"
+                          style={{
+                            width: `${Math.min(
+                              100,
+                              Math.round(
+                                (watchState.watchedSeconds /
+                                  Math.max(1, watchState.requiredSeconds)) *
+                                  100,
+                              ),
+                            )}%`,
+                          }}
+                        />
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {actionError && (
                   <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-700">
@@ -1055,7 +1075,9 @@ export default function CourseLearningWorkspace({
                       onClick={handleMarkComplete}
                       className="inline-flex items-center gap-2 rounded-full bg-[#292522] px-6 py-2.5 text-xs font-semibold text-[#F5F0E8] shadow-sm transition hover:bg-[#B89970] hover:text-[#292522] disabled:cursor-not-allowed disabled:opacity-45"
                     >
-                      <span>{completing ? "Saving..." : "Mark as Completed"}</span>
+                      <span>
+                        {completing ? "Saving..." : "Mark as Completed"}
+                      </span>
                       {!completing && <span>✓</span>}
                     </button>
                   )}

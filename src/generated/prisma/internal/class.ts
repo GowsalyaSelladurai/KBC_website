@@ -23,7 +23,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "F:\\KBC_Restructure\\KBC_Restructure\\src\\generated\\prisma",
+      "value": "C:\\Users\\Admin\\Desktop\\KBC_Project\\KBC_Restructure_narmatha\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -37,7 +37,7 @@ const config: runtime.GetPrismaClientConfig = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "F:\\KBC_Restructure\\KBC_Restructure\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\Admin\\Desktop\\KBC_Project\\KBC_Restructure_narmatha\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../../../prisma",

@@ -8,7 +8,6 @@ import EnrollmentExpiredModal from "@/portals/student/components/learning/Enroll
 import { buildAutoCompletionKey } from "@/portals/student/services/certificates/issueCertificate";
 import { verifyCourseLearningAccess } from "@/shared/services/learning/accessBoundary";
 import { prisma } from "@/shared/services/prisma";
-import { maskEmail } from "@/shared/modules/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -148,7 +147,7 @@ export default async function LearnCoursePage({
     );
   }
 
-  const [existingCertificate, course, studentRecord] = await Promise.all([
+  const [existingCertificate, course] = await Promise.all([
     prisma.certificate.findUnique({
       where: {
         autoCompletionKey: buildAutoCompletionKey(
@@ -178,10 +177,6 @@ export default async function LearnCoursePage({
         imageUrl: true,
         durationDays: true,
       },
-    }),
-    prisma.user.findUnique({
-      where: { id: access.userId },
-      select: { email: true },
     }),
   ]);
 
@@ -215,9 +210,7 @@ export default async function LearnCoursePage({
       }
     : null;
 
-  const watermarkLabel = studentRecord?.email
-    ? maskEmail(studentRecord.email)
-    : "Authorized Student";
+  const watermarkLabel = "KBC ACADEMY";
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-[#F5F0E8] text-[#292522]">

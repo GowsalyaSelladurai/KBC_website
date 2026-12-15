@@ -38,7 +38,7 @@ export default async function Watch({ params }: { params: { id: string } }) {
       <VideoPlayer
         videos={c.videos}
         doneIds={done.map((d: any) => d.video_id)}
-        watermark={`${u.email}${u.phone ? " · " + u.phone : ""}`}
+        watermark="KBC ACADEMY"
       />
     </div>
   );

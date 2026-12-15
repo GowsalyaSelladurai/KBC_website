@@ -22,13 +22,13 @@ function getInitialIndex(seed: string): number {
 }
 
 export default function VideoWatermarkOverlay({
-  watermarkText,
+  watermarkText = "KBC ACADEMY",
   active = true,
 }: {
   watermarkText?: string | null;
   active?: boolean;
 }) {
-  const cleanText = watermarkText?.trim() || "";
+  const cleanText = watermarkText?.trim() || "KBC ACADEMY";
   const initialIndex = useMemo(
     () => (cleanText ? getInitialIndex(cleanText) : 0),
     [cleanText],
@@ -58,7 +58,7 @@ export default function VideoWatermarkOverlay({
       aria-hidden="true"
       className={`pointer-events-none absolute z-20 select-none transition-all duration-700 ease-in-out ${SAFE_POSITIONS[positionIndex]}`}
     >
-      <span className="inline-block rounded-md border border-[#C9A45C]/25 bg-[#121414]/45 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#FAF5ED]/80 shadow-sm backdrop-blur-[1px]">
+      <span className="inline-block rounded-md border border-[#C9A45C]/30 bg-[#121414]/50 px-3 py-1 font-serif text-[11px] font-semibold tracking-[0.22em] text-[#EFE8A8]/85 shadow-sm backdrop-blur-[2px]">
         {cleanText}
       </span>
     </div>

@@ -6,6 +6,7 @@ import {
 } from "livekit-server-sdk";
 import { randomUUID } from "crypto";
 import { prisma } from "@/shared/services/prisma";
+import { getUser } from "@/shared/services/auth";
 
 export const runtime = "nodejs";
 
@@ -35,16 +36,33 @@ export async function POST(
     const { publicId } = await params;
     const body = await request.json();
 
-    // LOCAL DEVELOPMENT ONLY.
-    // Production: verify admin role using server-side authentication.
-    const isAdmin = body.isAdmin === true;
+    // --------------------------------------
+    // SERVER-SIDE AUTHENTICATION
+    // --------------------------------------
+
+    const user = await getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please log in again.",
+        },
+        { status: 401 }
+      );
+    }
+
+    // Never trust isAdmin from frontend.
+    // Verify the role using the authenticated user.
+    const isAdmin = user.role === "admin";
+
     const action = body.action || "join";
 
     const participantName = isAdmin
       ? "KBC Admin"
-      : typeof body.participantName === "string"
-        ? body.participantName.trim()
-        : "";
+      : typeof user.name === "string"
+        ? user.name.trim()
+        : "Student";
 
     // --------------------------------------
     // VALIDATE REQUEST
@@ -259,11 +277,7 @@ export async function POST(
         success: true,
         message: "Live class ended successfully.",
         status: "COMPLETED",
-
-        // Permanent class URL ID.
         publicId: series.publicId,
-
-        // Current occurrence ID.
         sessionPublicId: session.publicId,
       });
     }
@@ -475,13 +489,8 @@ export async function POST(
       serverUrl: livekitUrl,
       roomName: session.roomName,
       sessionTitle: session.title,
-
-      // Same permanent URL ID for every occurrence.
       publicId: series.publicId,
-
-      // Different ID for each scheduled occurrence.
       sessionPublicId: session.publicId,
-
       participantName,
       participantRole: isAdmin ? "ADMIN" : "STUDENT",
       status: session.status,
