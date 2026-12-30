@@ -5,6 +5,7 @@ build/
 coverage/
 .env
 .env.*
+*.dump
 !.env.example
 npm-debug.log*
 yarn-debug.log*

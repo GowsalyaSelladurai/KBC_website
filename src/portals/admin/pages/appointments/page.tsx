@@ -50,6 +50,11 @@ type AppointmentStatus =
 
 type Appointment = {
   id: string;
+  appointmentNumber?: string;
+  customerId?: string;
+  serviceId?: string;
+  staffId?: string | null;
+
   customer: string;
   phone: string;
   service: string;
@@ -63,6 +68,22 @@ type Appointment = {
 };
 
 type AppointmentDraft = Omit<Appointment, "id">;
+type SalonService = {
+  id: string;
+  name: string;
+  category: string;
+  price: number | string;
+  duration: number;
+  status: string;
+};
+
+type SalonStaff = {
+  id: string;
+  name: string;
+  phone: string;
+  designation: string;
+  status: string;
+};
 type CalendarView = "Day" | "Week" | "Month";
 
 // =====================================================
@@ -123,8 +144,9 @@ const statusBadgeStyles: Record<AppointmentStatus, string> = {
     "border-red-400/25 bg-red-400/15 text-red-200",
 };
 
+// Reusable panel with deep charcoal default and champagne hover/touch state.
 const panel =
-  "gold-ambient-card rounded-2xl border border-[#EFE8A8]/15 bg-[#121414]";
+  "rounded-2xl border border-[#EFE8A8]/15 bg-[#121414]";
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-[#EFE8A8]/20 bg-[#121414] px-4 py-3 text-sm text-[#F5F3E8] outline-none transition placeholder:text-[#73766E] focus:border-[#EFE8A8]/60";
@@ -216,7 +238,7 @@ function formatDuration(minutes: number) {
 }
 
 function formatCurrency(amount: number) {
-  return `₹${Number(amount || 0).toLocaleString("en-IN")}`;
+  return `${Number(amount || 0).toLocaleString("en-IN")}`;
 }
 
 // =====================================================
@@ -345,7 +367,7 @@ const emptyDraft: AppointmentDraft = {
   customer: "",
   phone: "",
   service: "Hair Styling",
-  staff: "Kavya",
+  staff: "",
   date: dateKey(new Date()),
   time: "09:00",
   amount: 0,
@@ -516,7 +538,7 @@ function CalendarDateCell({
           <button
             key={item.id}
             onClick={onSelect}
-            title={`${item.customer} – ${item.service}`}
+            title={`${item.customer} â€“ ${item.service}`}
             className="gold-card-subitem flex w-full items-center gap-1.5 truncate rounded-md bg-white/[0.04] px-1.5 py-1 text-left text-[10px] text-[#D8D6C8] transition hover:bg-black/15"
           >
             <span
@@ -673,6 +695,9 @@ function AppointmentRow({
 export default function AppointmentsPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [storageLoaded, setStorageLoaded] = useState(false);
+  const [dbServices, setDbServices] = useState<SalonService[]>([]);
+  const [dbStaff, setDbStaff] = useState<SalonStaff[]>([]);
+  const [referenceDataLoaded, setReferenceDataLoaded] = useState(false);
 
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarView, setCalendarView] =
@@ -689,35 +714,126 @@ export default function AppointmentsPage() {
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [calendarAnimation, setCalendarAnimation] = useState(0);
 
-  // ---------------------------------------------------
-  // LOAD DATA
-  // ---------------------------------------------------
+ // ---------------------------------------------------
+// LOAD DATA
+// ---------------------------------------------------
 
-  useEffect(() => {
+// NEW: LOAD SERVICES AND STAFF FROM DATABASE
+useEffect(() => {
+  async function loadReferenceData() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const [servicesResponse, staffResponse] = await Promise.all([
+        fetch("/api/admin/salon-services"),
+        fetch("/api/admin/salon-staff"),
+      ]);
 
-      if (saved) {
-        const parsed = JSON.parse(saved) as Appointment[];
+      const servicesResult = await servicesResponse.json();
+      const staffResult = await staffResponse.json();
 
-        setAppointments(
-          parsed.map((item) => ({
-            ...item,
-            durationMinutes:
-              item.durationMinutes ||
-              serviceDurations[item.service] ||
-              60,
-          }))
+      if (!servicesResponse.ok) {
+        throw new Error(
+          servicesResult.error || "Failed to load salon services"
         );
-      } else {
+      }
+
+      if (!staffResponse.ok) {
+        throw new Error(
+          staffResult.error || "Failed to load salon staff"
+        );
+      }
+
+      setDbServices(
+        (servicesResult.services || []).filter(
+          (service: SalonService) => service.status === "ACTIVE"
+        )
+      );
+
+      setDbStaff(staffResult.staff || []);
+    } catch (error) {
+      console.error("Reference data loading failed:", error);
+      alert("Unable to load salon services or staff. Please refresh.");
+    } finally {
+      setReferenceDataLoaded(true);
+    }
+  }
+
+  loadReferenceData();
+}, []);
+
+
+// LOAD APPOINTMENTS FROM DATABASE
+useEffect(() => {
+  async function loadAppointments() {
+    try {
+      const response = await fetch("/api/admin/appointments");
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Failed to load appointments"
+        );
+      }
+
+      const statusMap: Record<string, AppointmentStatus> = {
+        PENDING: "Pending",
+        CONFIRMED: "Confirmed",
+        COMPLETED: "Completed",
+        CANCELLED: "Cancelled",
+      };
+
+      const databaseAppointments: Appointment[] = (
+        result.appointments || []
+      ).map((item: any) => ({
+        id: item.id,
+        appointmentNumber: item.appointmentNumber,
+        customerId: item.customerId,
+        serviceId: item.serviceId,
+        staffId: item.staffId ?? null,
+
+        customer:
+          item.customerName || item.customer?.name || "",
+        phone:
+          item.customerPhone || item.customer?.phone || "",
+        service:
+          item.serviceName || item.service?.name || "",
+        staff: item.staff?.name || "",
+
+        date: item.appointmentDate,
+        time: item.startTime,
+        amount: Number(item.amount || 0),
+        status: statusMap[item.status] || "Pending",
+        notes: item.notes || "",
+        durationMinutes: item.durationMinutes || 60,
+      }));
+
+      setAppointments(databaseAppointments);
+    } catch (error) {
+      console.error("Database appointment loading failed:", error);
+
+      // Temporary fallback to existing local appointments.
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+          setAppointments(JSON.parse(saved) as Appointment[]);
+        } else {
+          setAppointments(getInitialAppointments());
+        }
+      } catch {
         setAppointments(getInitialAppointments());
       }
-    } catch {
-      setAppointments(getInitialAppointments());
-    }
 
-    setStorageLoaded(true);
-  }, []);
+      alert(
+        "Unable to load appointments from the database. Showing saved local appointments temporarily."
+      );
+    } finally {
+      setStorageLoaded(true);
+    }
+  }
+
+  loadAppointments();
+}, []);
+
 
   // ---------------------------------------------------
   // SAVE DATA
@@ -822,12 +938,12 @@ export default function AppointmentsPage() {
   }, [appointments, search, statusFilter]);
 
   const appointmentsForDate = (date: Date) => {
-    const key = dateKey(date);
+  const key = dateKey(date);
 
-    return filteredAppointments.filter(
-      (item) => item.date === key
-    );
-  };
+  return appointments
+    .filter((item) => item.date === key)
+    .sort((a, b) => a.time.localeCompare(b.time));
+};
 
   // ---------------------------------------------------
   // CALENDAR ARRAYS
@@ -925,16 +1041,26 @@ export default function AppointmentsPage() {
   // CREATE
   // ---------------------------------------------------
 
-  const openCreateModal = (date?: Date) => {
-    setEditingId(null);
 
-    setDraft({
-      ...emptyDraft,
-      date: date ? dateKey(date) : dateKey(selectedDate),
-    });
+const openCreateModal = (date?: Date) => {
+  setEditingId(null);
 
-    setModalOpen(true);
-  };
+  const firstService = dbServices[0];
+
+  setDraft({
+    ...emptyDraft,
+    service: firstService?.name || "",
+    serviceId: firstService?.id,
+    durationMinutes: firstService?.duration || 60,
+    amount: Number(firstService?.price) || 0,
+    staff: "",
+    staffId: null,
+    date: date ? dateKey(date) : dateKey(selectedDate),
+  });
+
+  setModalOpen(true);
+};
+
 
   // ---------------------------------------------------
   // EDIT
@@ -947,7 +1073,9 @@ export default function AppointmentsPage() {
       customer: appointment.customer,
       phone: appointment.phone,
       service: appointment.service,
+      serviceId: appointment.serviceId,
       staff: appointment.staff,
+      staffId: appointment.staffId ?? null,
       date: appointment.date,
       time: appointment.time,
       amount: appointment.amount,
@@ -963,108 +1091,328 @@ export default function AppointmentsPage() {
   // SAVE
   // ---------------------------------------------------
 
-  const saveAppointment = (
-    event: FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault();
+const saveAppointment = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
 
-    if (
-      !draft.customer.trim() ||
-      !draft.phone.trim() ||
-      !draft.date ||
-      !draft.time ||
-      !draft.service ||
-      !draft.staff
-    ) {
-      alert("Please complete all required fields.");
-      return;
-    }
+  // 1. Validate required fields
+  if (
+    !draft.customer.trim() ||
+    !draft.phone.trim() ||
+    !draft.date ||
+    !draft.time ||
+    !draft.service
+  ) {
+    alert("Please complete all required fields.");
+    return;
+  }
 
-    if (!/^[0-9+\-\s]{7,15}$/.test(draft.phone.trim())) {
-      alert("Please enter a valid phone number.");
-      return;
-    }
+  if (!/^[0-9+\-\s]{7,15}$/.test(draft.phone.trim())) {
+    alert("Please enter a valid phone number.");
+    return;
+  }
 
-    if (Number(draft.amount) < 0) {
-      alert("Amount cannot be negative.");
-      return;
-    }
+  if (Number(draft.amount) < 0) {
+    alert("Amount cannot be negative.");
+    return;
+  }
 
-    const conflict = findStaffConflict(
-      appointments,
-      draft,
-      editingId
+  // 2. Find actual database service and staff
+  const selectedService = dbServices.find(
+    (item) =>
+      item.id === draft.serviceId ||
+      item.name === draft.service
+  );
+
+  if (!selectedService) {
+    alert("Please select a valid salon service.");
+    return;
+  }
+
+  const selectedStaff = dbStaff.find(
+    (item) =>
+      item.id === draft.staffId ||
+      item.name === draft.staff
+  );
+
+  // 3. Check existing staff conflict
+  const conflict = selectedStaff
+    ? findStaffConflict(
+        appointments,
+        {
+          ...draft,
+          staff: selectedStaff.name,
+        },
+        editingId
+      )
+    : null;
+
+  if (conflict) {
+    alert(
+      `Booking conflict! ${selectedStaff.name} already has an appointment with ${conflict.customer} at ${formatTime(conflict.time)}. Please select another time or assign a different staff member.`
     );
+    return;
+  }
 
-    if (conflict) {
-      alert(
-        `Booking conflict! ${draft.staff} already has an appointment with ${conflict.customer} at ${formatTime(conflict.time)}. Please select another time or assign a different staff member.`
-      );
-      return;
-    }
+  const statusMap: Record<AppointmentStatus, string> = {
+    Pending: "PENDING",
+    Confirmed: "CONFIRMED",
+    Completed: "COMPLETED",
+    Cancelled: "CANCELLED",
+  };
 
-    const cleanDraft: AppointmentDraft = {
-      ...draft,
-      customer: draft.customer.trim(),
-      phone: draft.phone.trim(),
-      amount: Number(draft.amount) || 0,
-      durationMinutes: Number(draft.durationMinutes) || 60,
-    };
+  const cleanDraft: AppointmentDraft = {
+    ...draft,
+    service: selectedService.name,
+    serviceId: selectedService.id,
+    staff: selectedStaff?.name || "",
+    staffId: selectedStaff?.id ?? null,
+    customer: draft.customer.trim(),
+    phone: draft.phone.trim(),
+    amount: Number(draft.amount) || 0,
+    durationMinutes: Number(draft.durationMinutes) || 60,
+  };
 
+  try {
+    let response: Response;
+
+    // 4. Update existing appointment
     if (editingId) {
-      setAppointments((current) =>
-        current.map((item) =>
-          item.id === editingId
-            ? { ...cleanDraft, id: editingId }
-            : item
-        )
+      response = await fetch(
+        `/api/admin/appointments/${editingId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            staffId: selectedStaff?.id ?? null,
+            appointmentDate: cleanDraft.date,
+            startTime: cleanDraft.time,
+            durationMinutes: cleanDraft.durationMinutes,
+            amount: cleanDraft.amount,
+            status: statusMap[cleanDraft.status],
+            notes: cleanDraft.notes,
+          }),
+        }
       );
     } else {
-      const newAppointment: Appointment = {
-        ...cleanDraft,
-        id: `KBC-${Date.now()}`,
-      };
-
-      setAppointments((current) => [
-        ...current,
-        newAppointment,
-      ]);
+      // 5. Create new appointment
+      response = await fetch("/api/admin/appointments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer: {
+            name: cleanDraft.customer,
+            phone: cleanDraft.phone,
+            notes: cleanDraft.notes || "",
+          },
+          serviceId: selectedService.id,
+          staffId: selectedStaff?.id ?? null,
+          appointmentDate: cleanDraft.date,
+          startTime: cleanDraft.time,
+          durationMinutes: cleanDraft.durationMinutes,
+          amount: cleanDraft.amount,
+          status: statusMap[cleanDraft.status],
+          notes: cleanDraft.notes,
+        }),
+      });
     }
 
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error ||
+        result.message ||
+        "Unable to save appointment."
+      );
+    }
+
+    // 6. Close the form after successful database save
     setModalOpen(false);
     setEditingId(null);
-  };
+
+    alert(
+      editingId
+        ? "Appointment updated successfully!"
+        : "Appointment created successfully!"
+    );
+
+    // 7. Reload appointments from PostgreSQL
+    try {
+      const refreshResponse = await fetch(
+        "/api/admin/appointments"
+      );
+
+      const refreshResult = await refreshResponse.json();
+
+      if (!refreshResponse.ok) {
+        throw new Error("Unable to refresh appointments.");
+      }
+
+      const databaseAppointments: Appointment[] = (
+        refreshResult.appointments || []
+      ).map((item: any) => ({
+        id: item.id,
+        appointmentNumber: item.appointmentNumber,
+        customerId: item.customerId,
+        serviceId: item.serviceId,
+        staffId: item.staffId ?? null,
+        customer:
+          item.customerName || item.customer?.name || "",
+        phone:
+          item.customerPhone || item.customer?.phone || "",
+        service:
+          item.serviceName || item.service?.name || "",
+        staff: item.staff?.name || "",
+        date: item.appointmentDate,
+        time: item.startTime,
+        amount: Number(item.amount || 0),
+        status: ({
+          PENDING: "Pending",
+          CONFIRMED: "Confirmed",
+          COMPLETED: "Completed",
+          CANCELLED: "Cancelled",
+        } as Record<string, AppointmentStatus>)[item.status]
+          || "Pending",
+        notes: item.notes || "",
+        durationMinutes: item.durationMinutes || 60,
+      }));
+
+      setAppointments(databaseAppointments);
+    } catch (refreshError) {
+      console.error(
+        "Appointment saved, but refresh failed:",
+        refreshError
+      );
+
+      alert(
+        "Appointment was saved, but the list could not refresh. Please refresh the page."
+      );
+    }
+  } catch (error) {
+    console.error("Appointment save failed:", error);
+
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Unable to save appointment."
+    );
+  }
+};
+
 
   // ---------------------------------------------------
   // STATUS UPDATE
   // ---------------------------------------------------
 
-  const updateStatus = (
+  const updateStatus = async (
     id: string,
     status: AppointmentStatus
   ) => {
-    setAppointments((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, status } : item
-      )
-    );
+    const statusMap: Record<AppointmentStatus, string> = {
+      Pending: "PENDING",
+      Confirmed: "CONFIRMED",
+      Completed: "COMPLETED",
+      Cancelled: "CANCELLED",
+    };
+
+    try {
+      const response = await fetch(
+        `/api/admin/appointments/${id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            status: statusMap[status],
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error ||
+          result.message ||
+          "Unable to update appointment status."
+        );
+      }
+
+      setAppointments((current) =>
+        current.map((item) =>
+          item.id === id ? { ...item, status } : item
+        )
+      );
+
+      alert("Appointment status updated successfully!");
+    } catch (error) {
+      console.error("Status update failed:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Unable to update appointment status."
+      );
+    }
   };
 
   // ---------------------------------------------------
   // DELETE
   // ---------------------------------------------------
 
-  const deleteAppointment = (id: string) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this appointment?"
+
+const deleteAppointment = async (id: string) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to cancel this appointment?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const response = await fetch(
+      `/api/admin/appointments/${id}`,
+      {
+        method: "DELETE",
+      }
     );
 
-    if (!confirmed) return;
+    const result = await response.json();
 
+    if (!response.ok) {
+      throw new Error(
+        result.error ||
+        result.message ||
+        "Unable to cancel appointment."
+      );
+    }
+
+    // Reflect the database cancellation in the UI.
     setAppointments((current) =>
-      current.filter((item) => item.id !== id)
+      current.map((item) =>
+        item.id === id
+          ? { ...item, status: "Cancelled" }
+          : item
+      )
     );
-  };
+
+    alert("Appointment cancelled successfully!");
+  } catch (error) {
+    console.error("Appointment cancellation failed:", error);
+
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Unable to cancel appointment."
+    );
+  }
+};
 
   // ---------------------------------------------------
   // HEADING
@@ -1074,24 +1422,10 @@ export default function AppointmentsPage() {
     calendarView === "Day"
       ? formatDate(selectedDate)
       : calendarView === "Week"
-        ? `${formatDate(weekDays[0])} – ${formatDate(weekDays[6])}`
+        ? `${formatDate(weekDays[0])} â€“ ${formatDate(weekDays[6])}`
         : formatMonth(selectedDate);
 
-  // ---------------------------------------------------
-  // LOADING
-  // ---------------------------------------------------
-
-  if (!storageLoaded) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#FAF5ED] text-[#17140D]">
-        <div className="flex items-center gap-3 font-medium">
-          <RefreshCw size={18} className="animate-spin" />
-          Loading appointment command center...
-        </div>
-      </div>
-    );
-  }
-
+ 
   // =====================================================
   // PAGE UI
   // =====================================================
@@ -1107,7 +1441,7 @@ export default function AppointmentsPage() {
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
 
               <p className="gold-card-muted text-[10px] font-semibold uppercase tracking-[0.25em] text-[#EFE8A8]/75 transition-colors duration-300">
-                Kavyas Beauty Centre / Operations
+                KBC Salon Academy / Operations
               </p>
             </div>
 
@@ -1120,7 +1454,7 @@ export default function AppointmentsPage() {
 
             <p className="gold-card-muted mt-3 max-w-xl text-sm leading-6 text-[#A5A79D] transition-colors duration-300">
               Your salon schedule, customer bookings and team
-              appointments — organised in one place.
+              appointments â€” organised in one place.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-[#B8BAAF]">
@@ -1373,9 +1707,13 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* CALENDAR + SELECTED DAY PANEL */}
+      {/* ================================================
+          CALENDAR + SELECTED DAY PANEL
+      ================================================ */}
 
       <section className={`${panel}`}>
+        {/* CALENDAR HEADER */}
+
         <div className="border-b border-[#EFE8A8]/10 p-5 sm:p-6">
           <div className="flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
             <SectionHeading
@@ -1776,7 +2114,9 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* APPOINTMENT MANAGEMENT TABLE */}
+      {/* ================================================
+          APPOINTMENT MANAGEMENT TABLE
+      ================================================ */}
 
       <section className={`${panel}`}>
         <div className="flex flex-col justify-between gap-4 border-b border-[#EFE8A8]/10 p-5 sm:p-6 xl:flex-row xl:items-center">
@@ -1895,7 +2235,9 @@ export default function AppointmentsPage() {
         </div>
       </section>
 
-      {/* CREATE / EDIT MODAL */}
+      {/* ================================================
+          CREATE / EDIT MODAL
+      ================================================ */}
 
       {modalOpen && (
         <div
@@ -1906,9 +2248,7 @@ export default function AppointmentsPage() {
             }
           }}
         >
-          {/* FIXED MODAL: REMOVED gold-ambient-card */}
-
-          <div className="appointment-modal my-auto w-full max-w-2xl rounded-2xl border border-[#EFE8A8]/20 bg-[#121414] text-[#F5F3E8] shadow-2xl animate-modalIn">
+          <div className=" my-auto w-full max-w-2xl rounded-2xl border border-[#EFE8A8]/20 bg-[#121414] shadow-2xl animate-modalIn">
             {/* MODAL HEADER */}
 
             <div className="relative overflow-hidden rounded-t-2xl border-b border-[#EFE8A8]/10 bg-[#121414] px-5 py-5 sm:px-7">
@@ -1918,7 +2258,7 @@ export default function AppointmentsPage() {
                     <Sparkles size={13} className="text-[#EFE8A8]" />
 
                     <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#EFE8A8]/70">
-                      Kavyas beauty centre
+                      KBC Salon Academy
                     </p>
                   </div>
 
@@ -1993,27 +2333,40 @@ export default function AppointmentsPage() {
                     Service *
                   </label>
 
-                  <select
-                    required
-                    value={draft.service}
-                    onChange={(event) => {
-                      const service = event.target.value;
 
-                      setDraft({
-                        ...draft,
-                        service,
-                        durationMinutes:
-                          serviceDurations[service] || 60,
-                      });
-                    }}
-                    className={inputClass}
-                  >
-                    {services.map((service) => (
-                      <option key={service} value={service}>
-                        {service}
-                      </option>
-                    ))}
-                  </select>
+<select
+  required
+  value={
+    draft.serviceId ||
+    dbServices.find((item) => item.name === draft.service)?.id ||
+    ""
+  }
+  onChange={(event) => {
+    const selectedService = dbServices.find(
+      (item) => item.id === event.target.value
+    );
+
+    setDraft({
+      ...draft,
+      service: selectedService?.name || "",
+      serviceId: selectedService?.id,
+      durationMinutes: selectedService?.duration || 60,
+      amount: Number(selectedService?.price) || 0,
+    });
+  }}
+  className={inputClass}
+>
+  {dbServices.length === 0 ? (
+    <option value="">No services available</option>
+  ) : (
+    dbServices.map((service) => (
+      <option key={service.id} value={service.id}>
+        {service.name}
+      </option>
+    ))
+  )}
+</select>
+
                 </div>
 
                 <div>
@@ -2021,23 +2374,35 @@ export default function AppointmentsPage() {
                     Assigned staff *
                   </label>
 
-                  <select
-                    required
-                    value={draft.staff}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        staff: event.target.value,
-                      })
-                    }
-                    className={inputClass}
-                  >
-                    {staffMembers.map((staff) => (
-                      <option key={staff} value={staff}>
-                        {staff}
-                      </option>
-                    ))}
-                  </select>
+
+<select
+  value={
+    draft.staffId ||
+    dbStaff.find((item) => item.name === draft.staff)?.id ||
+    ""
+  }
+  onChange={(event) => {
+    const selectedStaff = dbStaff.find(
+      (item) => item.id === event.target.value
+    );
+
+    setDraft({
+      ...draft,
+      staff: selectedStaff?.name || "",
+      staffId: selectedStaff?.id ?? null,
+    });
+  }}
+  className={inputClass}
+>
+  <option value="">Unassigned</option>
+
+  {dbStaff.map((staff) => (
+    <option key={staff.id} value={staff.id}>
+      {staff.name}
+    </option>
+  ))}
+</select>
+
                 </div>
 
                 <div>
@@ -2080,7 +2445,7 @@ export default function AppointmentsPage() {
 
                 <div>
                   <label className={labelClass}>
-                    Amount (₹)
+                    Amount *
                   </label>
 
                   <input
@@ -2229,7 +2594,9 @@ export default function AppointmentsPage() {
         </div>
       )}
 
-      {/* ANIMATIONS + CHAMPAGNE HOVER & GOLDEN GLOW */}
+      {/* ================================================
+          ANIMATIONS + CHAMPAGNE HOVER & GOLDEN GLOW
+      ================================================ */}
 
       <style jsx global>{`
         .gold-ambient-card {
@@ -2329,7 +2696,7 @@ export default function AppointmentsPage() {
         }
 
         /* Table rows champagne hover & mobile touch */
-
+        
         .gold-table-row {
           -webkit-tap-highlight-color: transparent;
           touch-action: manipulation;
@@ -2382,7 +2749,9 @@ export default function AppointmentsPage() {
           transform: scale(0.99);
         }
 
-        /* PAGE ANIMATIONS */
+        /* ---------------------------------------------
+           PAGE ANIMATIONS
+        --------------------------------------------- */
 
         @keyframes fadeInUp {
           from {

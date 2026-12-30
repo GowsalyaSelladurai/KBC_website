@@ -1,70 +1,140 @@
+
 "use client";
 
-export default function AdminHeader({
-  onMenuClick,
-}: {
-  onMenuClick?: () => void;
-}) {
+import { useState } from "react";
+import {
+  Bell,
+  Search,
+  UserCircle,
+  ChevronDown,
+  Settings,
+  LogOut,
+} from "lucide-react";
+
+export default function AdminHeader() {
+  const [showProfile, setShowProfile] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[#D6AD65]/20 bg-[#090807]/90 px-4 backdrop-blur-md sm:px-6">
-      <div className="flex flex-1 items-center gap-3">
-        <button
-          type="button"
-          onClick={onMenuClick}
-          aria-label="Open navigation menu"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D6AD65]/25 bg-[#15120F] text-[#F1D69A] transition hover:border-[#D6AD65]/50 md:hidden"
-        >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-        </button>
+    <header className="sticky top-0 z-40 w-full border-b border-[#393d36] bg-[#171a18] text-[#f5f3e8]">
+      <div className="flex min-h-20 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
 
-        <div className="relative w-full max-w-md">
-          <svg
-            className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#BDB4A7]/70"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-            />
-          </svg>
-          <input
-            type="text"
-            placeholder="Search courses..."
-            className="w-full rounded-full border border-[#D6AD65]/25 bg-[#15120F] py-2 pl-10 pr-4 text-xs text-white outline-none placeholder:text-[#BDB4A7]/60 transition focus:border-[#D6AD65]"
-          />
+        {/* Left Section */}
+        <div className="min-w-0 flex-1 pl-12 sm:pl-12 lg:pl-0">
+          <h1 className="truncate font-serif text-sm font-semibold tracking-wide text-[#EFE8A8] sm:text-lg lg:text-xl">
+            KBC SALOON ACADEMY
+          </h1>
+
+          <p className="mt-1 hidden text-xs text-[#aaa995] sm:block">
+            Admin Control Panel
+          </p>
         </div>
-      </div>
 
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#D6AD65]/25 bg-[#15120F] text-[#BDB4A7] transition hover:border-[#D6AD65]/60 hover:text-[#F1D69A]"
-        >
-          <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-[#D6AD65]" />
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+        {/* Right Section */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+
+          {/* Search */}
+          <div className="hidden items-center gap-2 rounded-lg border border-[#393d36] bg-[#222522] px-3 py-2 lg:flex">
+            <Search size={17} className="text-[#aaa995]" />
+            <input
+              type="text"
+              placeholder="Search..."
+              aria-label="Search"
+              className="w-36 bg-transparent text-sm text-[#f5f3e8] outline-none placeholder:text-[#aaa995] xl:w-48"
             />
-          </svg>
-        </button>
-
-        <div className="flex items-center gap-2.5 rounded-full border border-[#D6AD65]/25 bg-[#15120F] py-1 pl-1.5 pr-3">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-[#D6AD65] to-[#F1D69A] text-xs font-bold text-[#090807]">
-            A
           </div>
-          <span className="hidden text-xs font-medium text-white sm:inline">Admin</span>
-          <svg className="h-3.5 w-3.5 text-[#BDB4A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
+
+          {/* Notifications */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setShowNotifications(!showNotifications);
+                setShowProfile(false);
+              }}
+              className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-[#393d36] bg-[#222522] text-[#EFE8A8] transition hover:bg-[#30352e]"
+              aria-label="Notifications"
+              aria-expanded={showNotifications}
+            >
+              <Bell size={19} />
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[#b9d69b]" />
+            </button>
+
+            {showNotifications && (
+              <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-1.5rem))] rounded-xl border border-[#393d36] bg-[#1b1e1c] p-4 shadow-xl">
+                <h3 className="mb-3 font-semibold text-[#EFE8A8]">
+                  Notifications
+                </h3>
+                <p className="text-sm text-[#aaa995]">
+                  You are all caught up!
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Profile */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setShowProfile(!showProfile);
+                setShowNotifications(false);
+              }}
+              className="flex items-center gap-1.5 rounded-lg border border-[#393d36] bg-[#222522] px-2 py-2 transition hover:bg-[#30352e] sm:gap-2 sm:px-3"
+              aria-label="Admin profile"
+              aria-expanded={showProfile}
+            >
+              <UserCircle size={24} className="shrink-0 text-[#EFE8A8]" />
+
+              <div className="hidden text-left sm:block">
+                <p className="text-sm font-medium text-[#f5f3e8]">
+                  Admin
+                </p>
+                <p className="text-xs text-[#aaa995]">
+                  Administrator
+                </p>
+              </div>
+
+              <ChevronDown size={15} className="hidden text-[#aaa995] sm:block" />
+            </button>
+
+            {showProfile && (
+              <div className="absolute right-0 top-14 z-50 w-52 overflow-hidden rounded-xl border border-[#393d36] bg-[#1b1e1c] shadow-xl">
+                <div className="border-b border-[#393d36] p-3">
+                  <p className="text-sm font-semibold text-[#EFE8A8]">
+                    Admin Account
+                  </p>
+                  <p className="text-xs text-[#aaa995]">
+                    KBC Saloon Academy
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowProfile(false);
+                    window.location.href = "/admin/settings";
+                  }}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#f5f3e8] transition hover:bg-[#30352e]"
+                >
+                  <Settings size={16} className="text-[#EFE8A8]" />
+                  Settings
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowProfile(false);
+                    window.location.href = "/";
+                  }}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-sm text-[#e6a39a] transition hover:bg-[#30352e]"
+                >
+                  <LogOut size={16} />
+                  Back to Website
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>
