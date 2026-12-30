@@ -4,6 +4,7 @@ import { prisma } from "@/shared/services/prisma";
 import { getUser } from "@/shared/services/auth";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const MAX_DURATION_MINUTES = 600;
 
